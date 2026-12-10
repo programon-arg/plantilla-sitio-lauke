@@ -1,0 +1,77 @@
+/*
+ * Paquetes (Figma "Paquetes 01/02"). Reusa tour.css (ficha) y catalog.css (encabezado del listado). Solo tokens.
+ */
+.packages__grid { margin-bottom: var(--space-16); }
+
+/* Consulta (listado) */
+.consult-block { display: grid; grid-template-columns: minmax(0, 1.4fr) auto; gap: var(--space-8); align-items: center; margin-bottom: var(--space-16); padding: var(--space-12); border-radius: var(--radius-feature); background: var(--color-surface-warm); }
+.consult-block h2 { font-size: var(--type-h2-size); line-height: var(--type-h2-line); letter-spacing: -.03em; margin: var(--space-3) 0; }
+.consult-block .lead { margin: 0; max-width: 55ch; }
+
+/* Panel de cotización (ficha) */
+.consult-panel { background: var(--color-surface-warm); border-color: transparent; }
+.consult-panel .eyebrow { margin: 0 0 var(--space-2); }
+.consult-panel__title { font-size: var(--type-h3-size); line-height: var(--type-h3-line); margin: 0 0 var(--space-3); letter-spacing: -.02em; }
+.consult-panel__text { margin: 0 0 var(--space-4); color: var(--color-text-secondary); }
+.consult-panel__points { list-style: none; margin: 0 0 var(--space-5); padding: var(--space-4) 0; display: grid; gap: var(--space-2); border-block: var(--border-default); font-size: var(--type-small-size); font-weight: var(--font-weight-semibold); }
+.consult-panel__points li { display: flex; align-items: center; gap: var(--space-2); }
+.consult-panel__points svg { width: 18px; height: 18px; color: var(--color-brand-primary); }
+.consult-panel__note { margin: var(--space-3) 0 0; text-align: center; color: var(--color-text-secondary); }
+
+/* Ficha */
+.package-intro { color: var(--color-text-secondary); font-size: var(--type-body-large-size); line-height: 1.75; }
+.timeline__detail { margin-top: var(--space-2); color: var(--color-text-secondary); }
+.timeline__detail ul { padding-left: var(--space-5); }
+.check-list__title { display: block; color: var(--color-text-primary); font-weight: var(--font-weight-semibold); }
+.check-list__text { display: block; }
+
+@media (max-width: 700px) {
+	.consult-block { grid-template-columns: minmax(0, 1fr); padding: var(--space-8) var(--space-5); }
+}
+.timeline__detail .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: var(--space-2); margin: var(--space-4) 0; }
+.timeline__detail .gallery br { display: none; }
+.timeline__detail .gallery-item { margin: 0 !important; width: auto !important; }
+.timeline__detail .gallery img { width: 100%; aspect-ratio: 1; object-fit: cover; border: 0 !important; border-radius: var(--radius-control); }
+
+/* Bodegas: navegación por zona (enlaces, la zona actual con aria-current) */
+.zone-nav { margin: 0 0 var(--space-8); }
+.zone-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.zone-nav__link { display: inline-flex; align-items: center; min-height: var(--touch-target); padding-inline: var(--space-4); border: var(--border-default); border-radius: var(--radius-pill); color: var(--color-text-primary); font-weight: var(--font-weight-semibold); text-decoration: none; }
+.zone-nav__link:hover { border-color: var(--color-text-primary); }
+.zone-nav__link[aria-current="page"] { background: var(--color-text-primary); border-color: var(--color-text-primary); color: var(--color-surface-base); }
+
+/* Itinerario compacto (revisión del cliente #1, P4–P6). */
+.itinerary__details > summary { list-style: none; cursor: pointer; }
+.itinerary__details > summary::-webkit-details-marker { display: none; }
+.itinerary__summary { display: flex; align-items: flex-start; gap: var(--space-4); justify-content: space-between; border-radius: var(--radius-control); }
+.itinerary__summary:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+.itinerary__head { display: grid; gap: var(--space-1); min-width: 0; }
+.itinerary__head .timeline__text { margin: 0; }
+.itinerary__key, .itinerary__excerpt { display: block; margin: 0; font-size: var(--type-small-size); color: var(--color-text-secondary); }
+.itinerary__key { font-weight: var(--font-weight-semibold); color: var(--color-text-primary); }
+.itinerary__details[open] .itinerary__excerpt { display: none; }
+.itinerary__more { display: inline-flex; align-items: center; gap: var(--space-1); margin-top: var(--space-1); font-size: var(--type-small-size); font-weight: var(--font-weight-semibold); text-decoration: underline; text-underline-offset: 3px; }
+.itinerary__more svg { width: 14px; height: 14px; transition: transform var(--motion-control); }
+.itinerary__more-close, .itinerary__details[open] .itinerary__more-open { display: none; }
+.itinerary__details[open] .itinerary__more-close { display: inline; }
+.itinerary__details[open] .itinerary__more svg { transform: rotate(180deg); }
+.itinerary__thumb { flex: none; width: 88px; height: 66px; border-radius: var(--radius-control); overflow: hidden; background: var(--color-surface-warm); }
+.itinerary__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.itinerary__details[open] .itinerary__thumb { display: none; }
+.itinerary__content { padding-top: var(--space-3); }
+.itinerary__facts { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin: 0 0 var(--space-3); font-size: var(--type-small-size); }
+.itinerary__facts div { display: flex; gap: var(--space-1); }
+.itinerary__facts dt { color: var(--color-text-secondary); }
+.itinerary__facts dt::after { content: ":"; }
+.itinerary__facts dd { margin: 0; font-weight: var(--font-weight-semibold); }
+.itinerary__hotels { margin-top: var(--space-4); }
+.itinerary__stars { margin: 0 0 var(--space-2); color: var(--color-text-primary); }
+.itinerary__stars svg { width: 16px; height: 16px; }
+.itinerary__hotel-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.itinerary__hotel-list li { padding: var(--space-1) var(--space-3); border: var(--border-default); border-radius: var(--radius-pill); font-size: var(--type-small-size); }
+.itinerary__photos { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: var(--space-2); }
+.itinerary__photos a { display: block; border-radius: var(--radius-control); overflow: hidden; }
+.itinerary__photos img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform var(--motion-card); }
+.itinerary__photos a:hover img { transform: scale(1.03); }
+.itinerary__photos a:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+@media (max-width: 700px) { .itinerary__thumb { width: 64px; height: 48px; } .itinerary__photos { grid-template-columns: repeat(2, 1fr); } }

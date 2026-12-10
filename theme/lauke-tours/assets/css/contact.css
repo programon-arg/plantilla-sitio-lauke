@@ -1,0 +1,79 @@
+/*
+ * Contacto (Figma "Contacto") y formularios de consulta (form/consult-form: Contacto y /hoteles/).
+ * Solo tokens; los oscuros son los del pie (texto primario como fondo).
+ */
+
+/* ---------- Formulario de consulta ---------- */
+.consult-form--card { margin-top: var(--space-8); padding: var(--space-8); border: var(--border-default); border-radius: var(--radius-feature); background: var(--color-surface-base); box-shadow: var(--shadow-overlay); }
+.consult-form__footer { display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); margin-top: var(--space-6); padding-top: var(--space-6); border-top: var(--border-default); }
+.consult-form__note { margin: 0; max-width: 34ch; font-size: var(--type-small-size); color: var(--color-text-secondary); }
+.consult-form__footer .button { flex-shrink: 0; }
+.form-field__optional { font-weight: var(--font-weight-regular); color: var(--color-text-secondary); }
+.consult-form__success { display: flex; gap: var(--space-4); align-items: flex-start; padding: var(--space-6); border-radius: var(--radius-card); background: var(--color-surface-warm); border-left: 4px solid var(--color-success); }
+.consult-form__success:focus { outline: none; }
+.consult-form__success:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
+.consult-form__success-icon { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: var(--touch-target); height: var(--touch-target); border-radius: var(--radius-pill); background: var(--color-success); color: var(--color-surface-base); }
+.consult-form__success-title { margin: 0 0 var(--space-2); font-weight: var(--font-weight-bold); font-size: var(--type-body-large-size); }
+.consult-form__success .small { margin: 0; color: var(--color-text-secondary); }
+.consult-form__success a { color: var(--color-text-primary); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Contacto: bloque superior ---------- */
+.contact-hero { padding-block: var(--space-24); background: var(--color-surface-warm); }
+.contact-hero__grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: var(--space-16); align-items: start; }
+.contact-hero__title { font-size: var(--type-h2-size); line-height: var(--type-h2-line); font-weight: var(--font-weight-bold); margin-bottom: var(--space-3); } /* Figma: bold, no extrabold */
+.contact-hero .lead { margin: 0; }
+
+.contact-direct { --contact-raised: color-mix(in srgb, var(--color-surface-base) 10%, var(--color-text-primary)); /* derivado de tokens, como el pie */
+	padding: var(--space-8); border-radius: var(--radius-feature); background: var(--color-text-primary); color: var(--color-surface-base); }
+.contact-direct .eyebrow { color: var(--color-brand-on-dark, var(--color-brand-primary)); } /* naranja sobre oscuro: 8.6:1 */
+.contact-direct__title { max-width: 12ch; font-size: var(--type-h2-size); line-height: var(--type-h2-line); margin-bottom: var(--space-6); }
+.contact-direct__list { list-style: none; margin: 0; padding: 0; }
+.contact-direct__list li + li { border-top: 1px solid var(--contact-raised); }
+.contact-direct__item { display: flex; gap: var(--space-4); align-items: center; padding-block: var(--space-4); color: inherit; text-decoration: none; }
+a.contact-direct__item:hover .contact-direct__value { text-decoration: underline; text-underline-offset: 4px; }
+.contact-direct__icon { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: var(--touch-target); height: var(--touch-target); border-radius: var(--radius-control); background: var(--contact-raised); color: var(--color-brand-primary); }
+.contact-direct__icon svg { width: 20px; height: 20px; }
+.contact-direct__label { display: block; font-size: var(--type-small-size); opacity: .8; }
+.contact-direct__value { display: block; font-weight: var(--font-weight-bold); overflow-wrap: anywhere; }
+.contact-direct__note { display: flex; gap: var(--space-4); align-items: flex-start; margin-top: var(--space-6); padding: var(--space-5); border-radius: var(--radius-card); background: var(--color-surface-base); color: var(--color-text-primary); }
+.contact-direct__note-icon { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: var(--touch-target); height: var(--touch-target); border-radius: var(--radius-control); background: var(--color-surface-warm); color: var(--color-brand-primary); } /* ícono decorativo */
+.contact-direct__note-icon svg { width: 20px; height: 20px; }
+.contact-direct__note-title { margin: 0 0 var(--space-1); font-weight: var(--font-weight-bold); }
+.contact-direct__note p:last-child { margin: 0; font-size: var(--type-small-size); color: var(--color-text-secondary); }
+
+/* ---------- Contacto: "Estamos para ayudarte" + "¿Preferís hablar?" ---------- */
+.contact-help__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--space-16); align-items: start; }
+.contact-help__text { padding-top: var(--space-16); } /* Figma: texto arriba, no centrado con la tarjeta */
+.contact-help h2 { margin-bottom: var(--space-4); }
+.contact-help .lead { margin: 0; max-width: 48ch; }
+.contact-call { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: 440px; padding: var(--space-10); border-radius: var(--radius-feature); overflow: hidden; color: var(--color-surface-base); background: var(--color-text-primary); }
+.contact-call__image { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.contact-call__overlay { position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, var(--color-overlay-dark) 0%, var(--color-overlay-dark) 55%, transparent 100%); }
+.contact-call__icon { display: inline-flex; align-items: center; justify-content: center; width: var(--touch-target); height: var(--touch-target); margin-bottom: var(--space-6); border-radius: var(--radius-control); background: var(--color-surface-base); color: var(--color-text-primary); }
+.contact-call__icon svg { width: 22px; height: 22px; }
+.contact-call .eyebrow { color: var(--color-brand-on-dark, var(--color-brand-primary)); }
+.contact-call__title { font-size: var(--type-h3-size); line-height: var(--type-h3-line); margin-bottom: var(--space-3); }
+.contact-call__body > p:not(.eyebrow) { margin: 0 0 var(--space-6); max-width: 48ch; }
+.contact-call__button { background: var(--color-surface-base); border-color: var(--color-surface-base); }
+.contact-call__button:hover { background: var(--color-surface-warm); }
+
+/* ---------- /hoteles/: "Encontrá tu alojamiento ideal" (Figma "Hoteles") ---------- */
+.inquiry-panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-12); margin-bottom: var(--space-16); padding: var(--space-12) var(--space-8); border-radius: var(--radius-feature); background: var(--color-surface-warm); }
+.inquiry-panel h2 { margin-bottom: var(--space-4); }
+.inquiry-panel__text .lead { margin: 0; max-width: 38ch; font-size: var(--type-body-size); color: var(--color-text-primary); }
+.inquiry-panel .consult-form__footer { flex-direction: column; align-items: flex-start; border-top: 0; padding-top: 0; } /* Figma: botón debajo, a la izquierda */
+.inquiry-panel .consult-form__footer .button { order: -1; }
+
+@media (max-width: 1150px) {
+	.contact-hero__grid, .contact-help__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-10); }
+	.inquiry-panel { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
+}
+@media (max-width: 700px) {
+	.contact-hero { padding-block: var(--space-12); }
+	.consult-form--card { padding: var(--space-5); border-radius: var(--radius-card); }
+	.consult-form__footer { flex-direction: column; align-items: stretch; }
+	.consult-form__footer .button { width: 100%; justify-content: center; }
+	.contact-direct { padding: var(--space-6) var(--space-5); border-radius: var(--radius-card); }
+	.contact-call { min-height: 420px; padding: var(--space-6); border-radius: var(--radius-card); }
+	.inquiry-panel { padding: var(--space-6) var(--space-5); border-radius: var(--radius-card); }
+}

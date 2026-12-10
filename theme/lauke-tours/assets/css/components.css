@@ -1,0 +1,405 @@
+/* Títulos de las cards de listado (excursiones, paquetes, hoteles, blog): un 10% más chicos que el token de título de
+   card, iguales en todas (pedido 2026-10-15). Derivado del token, sin tocar los tokens. */
+:root { --card-title-size: calc(var(--type-card-title-size) * .9); }
+/*
+ * Componentes reutilizables: encabezado de sección, cards (handoff §6.3), enlace de card completa.
+ */
+
+/* Encabezado de sección */
+.section-heading { margin-bottom: var(--space-8); }
+.section-heading--center { text-align: center; margin-inline: auto; max-width: 720px; }
+.section-heading .lead { margin: var(--space-3) 0 0; }
+.section-head-row { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-6); flex-wrap: wrap; margin-bottom: var(--space-8); }
+.section-head-row .section-heading { margin-bottom: 0; }
+
+/* Card enlazable completa: el <a> del título cubre toda la card */
+.card-link { color: inherit; text-decoration: none; }
+.card-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: 1; }
+.card-link:focus-visible { outline: none; }
+:is(.tour-card, .post-card, .category-card):has(.card-link:focus-visible) { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+
+/* Imagen faltante (estado obligatorio §6.3) */
+.media-missing { display: block; width: 100%; height: 100%; background: var(--color-surface-warm); }
+
+/* Grillas */
+.card-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
+.card-grid--4 { grid-template-columns: repeat(4, 1fr); }
+.card-grid--3 { grid-template-columns: repeat(3, 1fr); gap: var(--space-6); }
+@media (max-width: 1150px) { .card-grid--4 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 700px) { .card-grid--4, .card-grid--3 { grid-template-columns: 1fr; } }
+
+/* TourCard */
+.tour-card {
+	position: relative; display: flex; flex-direction: column; height: 100%;
+	background: var(--color-surface-base); border: var(--border-default); border-radius: var(--radius-card); overflow: hidden;
+	transition: transform var(--motion-card), box-shadow var(--motion-card);
+}
+.tour-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-raised); }
+.tour-card__media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
+.tour-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--motion-card); }
+.tour-card:hover .tour-card__media img { transform: scale(1.03); }
+/* Fotos deslizables (H17). Encima del enlace de la tarjeta (z-index) para poder deslizarlas; cada foto enlaza a la
+   ficha igual que la tarjeta. Flechas al pasar el mouse; puntos de posición; la última diapositiva lleva a la galería. */
+.tour-card__media:has(.tour-card__photos) { contain: inline-size; } /* la fila de fotos no define el ancho de la tarjeta (sin esto, en grillas flexibles medía la suma de las fotos) */
+.tour-card__photos { position: relative; z-index: 2; display: flex; width: 100%; height: 100%; margin: 0; padding: 0; list-style: none; overflow-x: auto; overflow-y: hidden; /* solo de costado: sin el rebote vertical de iOS dentro de la foto */ scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.tour-card__photos::-webkit-scrollbar { display: none; }
+.tour-card__photos > li { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+.tour-card__photos a { display: block; height: 100%; color: inherit; text-decoration: none; }
+.tour-card__all a { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2); overflow: hidden; background: var(--color-text-primary); color: var(--color-surface-base); font-weight: var(--font-weight-semibold); text-shadow: 0 1px 2px var(--color-overlay-dark); }
+/* Última diapositiva: la foto anterior desenfocada y oscurecida, con el texto encima (blanco sobre overlay: AA). */
+.tour-card__all img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(10px); transform: scale(1.15); }
+.tour-card__all a::before { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--color-overlay-dark); }
+.tour-card__all svg, .tour-card__all span { position: relative; z-index: 2; }
+.tour-card__all svg { width: 28px; height: 28px; }
+.tour-card:hover .tour-card__all img { transform: scale(1.15); } /* sin el zoom de hover (pisaba la escala del desenfoque) */
+/* Cada foto se superpone 2px sobre la anterior: el ancho de la tarjeta no es entero y, por redondeo, asomaba un borde
+   de la foto previa. */
+.tour-card__photos > li + li { margin-left: -2px; flex-basis: calc(100% + 2px); }
+.tour-card__step { position: absolute; top: 50%; z-index: 3; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: var(--radius-pill); background: var(--color-surface-base); color: var(--color-text-primary); box-shadow: var(--shadow-overlay); transform: translateY(-50%); opacity: 0; transition: opacity var(--motion-control); cursor: pointer; }
+.tour-card__step svg { width: 16px; height: 16px; }
+.tour-card__step--prev { left: var(--space-2); }
+.tour-card__step--next { right: var(--space-2); }
+.tour-card:hover .tour-card__step:not([disabled]) { opacity: 1; }
+.tour-card__step[disabled] { pointer-events: none; }
+@media (hover: none) { .tour-card__step { display: none; } } /* táctil: se desliza con el dedo */
+.tour-card__dots { position: absolute; left: 0; right: 0; bottom: var(--space-2); z-index: 3; display: flex; justify-content: center; gap: 5px; pointer-events: none; }
+.tour-card__dots i { width: 6px; height: 6px; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--color-surface-base) 55%, transparent); box-shadow: 0 0 2px var(--color-overlay-dark); }
+.tour-card__dots i.is-current { background: var(--color-surface-base); }
+.tour-card:has(.tour-card__photos) .tour-card__badge { bottom: var(--space-6); z-index: 3; } /* sobre los puntos */
+.tour-card__badge {
+	position: absolute; left: var(--space-3); bottom: var(--space-3); padding: var(--space-1) var(--space-3);
+	background: var(--color-surface-base); border-radius: var(--radius-pill); font-size: 12px; font-weight: var(--font-weight-semibold);
+}
+.tour-card__body { display: flex; flex-direction: column; flex: 1; padding: var(--space-4); }
+.tour-card__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); margin: 0 0 var(--space-2); font-size: 12px; color: var(--color-text-secondary); }
+.tour-card__meta span { display: inline-flex; align-items: center; gap: var(--space-1); }
+.tour-card__meta svg { width: 14px; height: 14px; }
+.tour-card__title {
+	font-size: var(--card-title-size); line-height: var(--type-card-title-line); letter-spacing: -.01em; font-weight: var(--font-weight-bold); text-wrap: pretty;
+	display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.tour-card__foot { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-3); margin-top: auto; padding-top: var(--space-4); border-top: var(--border-default); }
+/* Pie siempre abajo: separador, precio y flecha alineados entre tarjetas de la misma fila (revisión 2026-10-26). Antes
+   un `margin-block-start` posterior anulaba el `margin-top: auto`. El espacio mínimo sobre el pie lo da el título. */
+.tour-card__title { margin-bottom: var(--space-4); }
+.tour-card__price { margin: 0; display: flex; flex-direction: column; }
+.tour-card__price-label { font-size: 12px; color: var(--color-text-secondary); }
+.tour-card__price strong { font-size: var(--type-card-title-size); font-weight: var(--font-weight-extrabold); }
+.tour-card__go { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: var(--radius-pill); background: var(--color-brand-primary); color: var(--color-on-brand, var(--color-text-primary)); }
+.tour-card__go svg { width: 18px; height: 18px; }
+
+/* Card de categoría (foto + overlay + nombre) */
+.category-card { position: relative; aspect-ratio: 5 / 6; border-radius: var(--radius-card); overflow: hidden; background: var(--color-text-primary); }
+.category-card img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--motion-card); }
+.category-card:hover img { transform: scale(1.04); }
+.category-card::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--color-overlay-dark), transparent 60%); z-index: 1; pointer-events: none; }
+.category-card__link { /* el enlace cubre toda la card (handoff §6.3: la card completa es un enlace) */
+	position: absolute; inset: 0; z-index: 2; display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-2); padding: var(--space-4);
+	color: var(--color-surface-base); font-weight: var(--font-weight-bold); font-size: var(--type-body-size);
+}
+.category-card__link svg { width: 18px; height: 18px; }
+
+/* PostCard */
+.post-card { position: relative; display: flex; flex-direction: column; height: 100%; } /* "Leer artículo" al pie aunque el título ocupe 1 o 2 líneas */
+.post-card__media { aspect-ratio: 16 / 10; border-radius: var(--radius-card); overflow: hidden; margin-bottom: var(--space-4); }
+.post-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--motion-card); }
+.post-card:hover .post-card__media img { transform: scale(1.03); }
+.post-card .eyebrow { margin-bottom: var(--space-2); }
+.post-card__title { font-size: var(--card-title-size); line-height: var(--type-card-title-line); letter-spacing: -.01em; text-wrap: pretty; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } /* máx. 2 líneas con "…" (pedido 2026-10-15) */
+.post-card__more { display: inline-flex; align-items: center; gap: var(--space-4); margin-top: auto; padding-top: var(--space-3); font-size: var(--type-small-size); }
+.post-card__more svg { width: 20px; height: 20px; }
+
+/* Botón claro sobre fotografía */
+.button--on-dark { background: var(--color-surface-base); border-color: var(--color-surface-base); color: var(--color-text-primary); }
+.category-card .media-missing { background: transparent; } /* sin foto: fondo oscuro de la card, texto blanco legible */
+
+/* Breadcrumb */
+.breadcrumb { padding-block: var(--space-6) var(--space-8); font-size: var(--type-small-size); color: var(--color-text-secondary); }
+.breadcrumb ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.breadcrumb li + li::before { content: "›"; margin-right: var(--space-3); }
+.breadcrumb a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Accordion FAQ (handoff §6.5) — ficha de tour y catálogo */
+.faq { border-top: var(--border-default); }
+.faq__item { border-bottom: var(--border-default); }
+.faq__item summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: 64px; padding-block: var(--space-4); cursor: pointer; list-style: none; font-weight: var(--font-weight-semibold); font-size: var(--type-body-large-size); }
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
+.faq__icon { color: var(--color-brand-primary); transition: transform var(--motion-control); }
+.faq__item[open] .faq__icon { transform: rotate(45deg); }
+.faq__answer { padding-bottom: var(--space-5); color: var(--color-text-secondary); }
+.faq__answer ul { margin: 0; padding-left: var(--space-5); display: grid; gap: var(--space-2); }
+.faq__answer p { margin: 0; }
+
+/* ---------- Formularios propios (viajeros, consultas). Handoff §6.4: label visible, 48px, error debajo. ---------- */
+/* Campo trampa antispam (formularios de consulta y Mis reservas): fuera de la vista y del lector de pantalla. */
+.consult-form__trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); } /* 6 columnas: mitades y tercios */
+.form-field { display: grid; gap: var(--space-2); margin: 0; grid-column: 1 / -1; align-content: start; }
+.form-field--half { grid-column: span 3; }
+.form-field--third { grid-column: span 2; }
+.form-field label { font-weight: var(--font-weight-semibold); font-size: var(--type-small-size); }
+.form-field .required { color: var(--color-error); text-decoration: none; border: 0; }
+.form-field input, .form-field textarea, .form-field select {
+	width: 100%; min-height: var(--control-height); padding: var(--space-3) var(--space-4);
+	border: 1px solid var(--color-border-default); border-radius: var(--radius-control); background: var(--color-surface-base);
+	color: var(--color-text-primary); font: inherit;
+}
+.form-field input::placeholder, .form-field textarea::placeholder { color: var(--color-text-secondary); }
+.form-field textarea { min-height: 120px; resize: vertical; }
+.form-field input:focus-visible, .form-field textarea:focus-visible, .form-field select:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
+.form-field.has-error :is(input, textarea, select) { border-color: var(--color-error); }
+.form-field__error { color: var(--color-error); font-size: var(--type-small-size); }
+.form-field__help { color: var(--color-text-secondary); font-size: var(--type-small-size); }
+.form-errors { margin: 0 0 var(--space-6); padding: var(--space-4) var(--space-5); border-radius: var(--radius-control); background: var(--color-surface-warm); border-left: 4px solid var(--color-error); }
+.form-errors:focus { outline: none; }
+.form-errors:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
+.form-errors p { margin: 0 0 var(--space-2); }
+.form-errors ul { margin: 0; padding-left: var(--space-5); }
+.form-errors a { color: inherit; }
+@media (max-width: 700px) {
+	.form-grid { grid-template-columns: minmax(0, 1fr); }
+	.form-field--half, .form-field--third { grid-column: 1 / -1; }
+}
+
+/* Botón "Ver todos" de las secciones del home: arriba a la derecha en desktop, debajo de la grilla en mobile (Figma). */
+.section-end--mobile { display: none; margin: var(--space-8) 0 0; text-align: center; }
+@media (max-width: 700px) {
+	.section-head-row__action { display: none; }
+	.section-end--mobile { display: block; }
+	.home-tours__grid > li[data-mobile-extra] { display: none; } /* handoff §5: hasta 4 tours en mobile. No nth-child: contaba las tarjetas ocultas de otras pestañas y al filtrar no quedaba ninguna (2026-11-02) */
+}
+
+/* Botón de ícono con marco (compartir, carruseles). */
+.icon-button--framed { border: var(--border-default); border-radius: var(--radius-control); background: var(--color-surface-base); }
+.icon-button--framed:hover { background: var(--color-surface-warm); }
+.icon-button--framed svg { width: 20px; height: 20px; }
+.icon-button--framed:disabled { opacity: .4; cursor: default; }
+
+/* ---------- Primitives compartidas: PackageCard, HotelCard y carrusel (antes en package/hotel/institutional.css; el home también las usa) ---------- */
+.package-card { position: relative; display: flex; flex-direction: column; height: 100%; background: var(--color-surface-base); border: var(--border-default); border-radius: var(--radius-card); overflow: hidden; transition: transform var(--motion-card), box-shadow var(--motion-card); }
+.package-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-raised); }
+.package-card:has(.card-link:focus-visible) { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+.package-card__media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; }
+.package-card__media img { width: 100%; height: 100%; object-fit: cover; }
+.package-card__body { display: flex; flex-direction: column; gap: var(--space-2); flex: 1; padding: var(--space-5); }
+.package-card__body .eyebrow { margin: 0; }
+.package-card__title { margin: 0; font-size: var(--card-title-size); line-height: var(--type-card-title-line); }
+.package-card__attr { margin: 0; font-size: var(--type-small-size); color: var(--color-text-secondary); }
+.package-card__more { display: flex; justify-content: space-between; align-items: center; margin: auto 0 0; padding-top: var(--space-4); border-top: var(--border-default); font-size: var(--type-small-size); font-weight: var(--font-weight-bold); }
+.package-card__more svg { width: 18px; height: 18px; }
+.hotel-card { position: relative; display: flex; flex-direction: column; gap: var(--space-2); height: 100%; border-radius: var(--radius-card); }
+.hotel-card:has(.card-link:focus-visible) { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+.hotel-card__media { aspect-ratio: 227 / 179; overflow: hidden; border-radius: var(--radius-card); background: var(--color-surface-warm); margin-bottom: var(--space-2); }
+.hotel-card__media img, .hotel-card__media .media-missing { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform var(--motion-card); }
+.hotel-card:hover .hotel-card__media img { transform: scale(1.03); }
+.hotel-card__title { font-size: var(--card-title-size); line-height: var(--type-card-title-line); font-weight: var(--font-weight-bold); letter-spacing: -.01em; }
+.hotel-card__stars { display: flex; gap: 2px; margin: 0; color: var(--color-text-primary); } /* H7; oscuras: naranja sobre el fondo cálido no llega a 3:1 */
+.hotel-card__stars svg { width: 14px; height: 14px; }
+.hotel-card__meta { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin: var(--space-2) 0 0; font-size: var(--type-small-size); color: var(--color-text-secondary); }
+.hotel-card__meta svg { width: 18px; height: 18px; flex-shrink: 0; color: var(--color-text-primary); transition: transform var(--motion-control); }
+.hotel-card:hover .hotel-card__meta svg { transform: translateX(3px); }
+/* Carrusel (lista con scroll horizontal y snap; flechas en carousel.js) */
+.carousel { list-style: none; margin: 0; padding: 0 0 var(--space-2); display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 2 * var(--space-4)) / 3); gap: var(--space-4); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.carousel::-webkit-scrollbar { display: none; }
+.carousel:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+.carousel__item { scroll-snap-align: start; display: flex; min-width: 0; } /* sin esto una imagen ancha agranda la columna */
+.carousel__item > * { flex: 1; }
+.carousel--4 { grid-auto-columns: calc((100% - 3 * var(--space-4)) / 4); }
+.carousel-controls { display: flex; gap: var(--space-2); }
+/* Hoteles del home (revisión cliente #1, H8): flechas a los costados, a la altura del centro de la foto (227:179).
+   Afuera de la grilla si hay margen (≥1400px); si no, medio botón sobre la foto; en celular, adentro. */
+.home-hotels__rail { position: relative; container-type: inline-size; --rail-media-mid: calc((100cqw - 3 * var(--space-4)) / 4 * 179 / 227 / 2); }
+.home-hotels__rail .carousel-controls { position: absolute; top: var(--rail-media-mid); inset-inline: calc(var(--touch-target) / -2); justify-content: space-between; transform: translateY(-50%); pointer-events: none; }
+.home-hotels__rail .carousel-controls__btn { pointer-events: auto; background: var(--color-surface-base); box-shadow: var(--shadow-overlay); }
+.home-hotels__rail .carousel-controls__btn:disabled { visibility: hidden; } /* en el extremo no hay hacia dónde ir */
+@media (min-width: 1400px) { .home-hotels__rail .carousel-controls { inset-inline: calc(-1 * (var(--touch-target) + var(--space-4))); } .home-hotels__rail .carousel-controls__btn { box-shadow: none; } }
+@media (max-width: 1150px) { .home-hotels__rail { --rail-media-mid: calc((100cqw - var(--space-4)) / 2 * 179 / 227 / 2); } }
+@media (max-width: 700px) { .home-hotels__rail { --rail-media-mid: calc(85cqw * 179 / 227 / 2); } .home-hotels__rail .carousel-controls { inset-inline: var(--space-2); } }
+.carousel-controls[hidden] { display: none; }
+@media (max-width: 1150px) { .carousel { grid-auto-columns: calc((100% - var(--space-4)) / 2); } }
+@media (max-width: 700px) { .carousel { grid-auto-columns: 85%; } }
+
+/* ---------- Newsletter (form/newsletter.php; Figma Home y Blog) ---------- */
+.newsletter-wrap { padding-block: 0 var(--section-padding); }
+.newsletter { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-6) var(--space-10); padding: var(--space-8) var(--space-10); border-radius: var(--radius-card); background: var(--color-surface-warm); }
+.newsletter__title { margin: 0 0 var(--space-1); font-size: var(--type-h3-size); }
+.newsletter__text p { margin: 0; max-width: 32ch; color: var(--color-text-secondary); }
+.newsletter__form { position: relative; display: flex; flex-wrap: wrap; gap: var(--space-3); flex: 1 1 360px; max-width: 520px; }
+.newsletter__input { flex: 1 1 220px; min-height: var(--control-height); padding: 0 var(--space-5); border: var(--border-default); border-radius: var(--radius-pill); background: var(--color-surface-base); font: inherit; color: var(--color-text-primary); }
+.newsletter__input::placeholder { color: var(--color-text-secondary); }
+.newsletter__input:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
+.newsletter__input[aria-invalid="true"] { border-color: var(--color-error); }
+.newsletter__error { flex-basis: 100%; margin: 0; color: var(--color-error); font-size: var(--type-small-size); }
+.newsletter__success { display: flex; align-items: center; gap: var(--space-2); margin: 0; font-weight: var(--font-weight-bold); }
+.newsletter__success svg { width: 20px; height: 20px; color: var(--color-success); }
+@media (max-width: 700px) {
+	.newsletter { padding: var(--space-6); }
+	.newsletter__form .button { flex: 1 1 100%; justify-content: center; }
+}
+
+/* Fila de beneficios (ReasonCard simple: home y Alquiler de autos) */
+.benefits__list { list-style: none; margin-block: 0; padding: var(--space-6) 0; display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: var(--border-default); }
+.benefit { display: flex; gap: var(--space-4); align-items: flex-start; padding-inline: var(--space-6); }
+.benefit + .benefit { border-left: var(--border-default); }
+.benefit:first-child { padding-left: 0; }
+.benefit svg { flex: none; width: var(--icon-size); height: var(--icon-size); color: var(--color-brand-primary); margin-top: 2px; } /* decorativo: Figma naranja */
+.benefit__title { font-size: var(--type-body-size); line-height: 1.3; letter-spacing: 0; }
+.benefit p { margin: var(--space-1) 0 0; color: var(--color-text-secondary); }
+@media (max-width: 700px) {
+	.benefits__list { grid-template-columns: 1fr; gap: var(--space-4); }
+	.benefit, .benefit:first-child { padding-inline: 0; }
+	.benefit + .benefit { border-left: 0; }
+}
+
+/* Alquiler de autos: motor de BookingCars embebido. Su app no informa la altura (usa zoid/post-robot y espera el SDK de
+   BookingCars), así que no se puede adaptar al contenido. Como en el sitio actual: ocupa el alto de la pantalla, sin
+   caja, y al llegar a él el scroll interno pasa a ser el único visible (revisión cliente #1, A1). */
+.car-rental__head { padding-block: var(--space-6) var(--space-8); }
+.car-rental__head h1 { margin: var(--space-4) 0 0; }
+.car-rental__engine { display: block; width: 100%; height: 100vh; height: 100dvh; min-height: 560px; border: 0; background: var(--color-surface-warm); scroll-margin-top: 0; }
+.car-rental__faq h2 { margin: 0 0 var(--space-6); }
+.car-rental__engine:focus-visible, .car-rental__engine:focus { outline: var(--focus-ring); outline-offset: calc(-1 * var(--focus-offset) - 2px); } /* foco al entrar con Tab al buscador */
+.car-rental .benefits { margin-top: var(--space-4); }
+
+/* Avisos de Woo (éxito, info, error) en todo el sitio. Se pisan también los restos de las hojas de Woo/Elementor
+   (borde superior verde, ícono, tipografía con serifa en los enlaces). Éxito = verde, info = marca, error = rojo. */
+.woocommerce-notices-wrapper:empty { display: none; }
+body .woocommerce-error, body .woocommerce-message, body .woocommerce-info { position: static; list-style: none; margin: 0 0 var(--space-4); padding: var(--space-4) var(--space-5); border: 0; border-left: 4px solid var(--color-success); border-radius: var(--radius-control); background: var(--color-surface-warm); color: var(--color-text-primary); font: inherit; font-size: var(--type-body-size); line-height: var(--type-body-line); }
+body .woocommerce-info { border-left-color: var(--color-brand-primary); }
+body .woocommerce-error { border-left-color: var(--color-error); }
+body .woocommerce-error::before, body .woocommerce-message::before, body .woocommerce-info::before { content: none; display: none; }
+body .woocommerce-error li + li { margin-top: var(--space-2); }
+body .woocommerce-error a:not(.button), body .woocommerce-message a:not(.button), body .woocommerce-info a:not(.button) { margin-left: var(--space-2); font: inherit; font-weight: var(--font-weight-bold); color: var(--color-text-primary); text-decoration: underline; text-underline-offset: 4px; }
+body .woocommerce-message .button { float: right; margin-left: var(--space-4); }
+
+/* Select con flecha propia (el chevron del sitio, centrado en alto) en todos los select del sitio: la nativa quedaba
+   desalineada con el texto. --block: el select ocupa todo el ancho (buscadores y formularios). */
+.select-wrap { position: relative; display: inline-flex; align-items: center; }
+.select-wrap--block { display: flex; width: 100%; }
+.select-wrap--block select { flex: 1; width: 100%; }
+body .select-wrap select { appearance: none; -webkit-appearance: none; padding-right: calc(var(--space-4) + 20px + var(--space-2)); text-align: left; cursor: pointer; }
+.select-wrap__icon { position: absolute; right: var(--space-4); top: 50%; width: 20px; height: 20px; transform: translateY(-50%); pointer-events: none; color: var(--color-text-primary); }
+
+/* Política de cancelación en caja suave, igual en tours y paquetes (revisión cliente #1, P3). */
+.policy-box { padding: var(--space-6); border: var(--border-default); border-radius: var(--radius-card); background: var(--color-surface-base); }
+.policy-box > :first-child { margin-top: 0; }
+.policy-box > :last-child { margin-bottom: 0; }
+
+/* Teléfono con selector de país (phone.js; revisión cliente #1, T17/TR3/P1). El <select> nativo queda invisible encima
+   de la etiqueta "🇦🇷 +54": se abre la lista del sistema (accesible y cómoda en celular). */
+.phone-field { display: flex; gap: var(--space-2); }
+.phone-field > input { flex: 1; min-width: 0; }
+.phone-field__hint { margin: var(--space-2) 0 0; font-size: var(--type-small-size); line-height: var(--type-small-line); color: var(--color-text-secondary); }
+.phone-field__code { position: relative; flex: none; display: flex; align-items: center; gap: var(--space-2); min-width: 104px; min-height: var(--control-height); padding: 0 var(--space-8) 0 var(--space-3); border: var(--border-default); border-radius: var(--radius-control); background: var(--color-surface-base); color: var(--color-text-primary); white-space: nowrap; }
+.phone-field__code::after { content: ""; position: absolute; right: var(--space-3); top: 50%; width: 14px; height: 14px; transform: translateY(-50%); background: currentColor; pointer-events: none;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat; }
+.phone-field__code select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+.phone-field__code:has(select:focus-visible) { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+
+/* Opciones en formularios (ej. "¿Cómo preferís que te contactemos?"). */
+.form-radios { margin: 0; padding: 0; border: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); }
+.form-radios legend { width: 100%; margin-bottom: var(--space-2); padding: 0; font-weight: var(--font-weight-semibold); font-size: var(--type-small-size); }
+.form-radio { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--touch-target); cursor: pointer; }
+.form-radio input { width: 20px; height: 20px; margin: 0; accent-color: var(--color-text-primary); }
+.form-field .form-radio { font-weight: var(--font-weight-regular); font-size: var(--type-body-size); }
+
+/* Medios de pago en fichas (pie y popup de la ficha; revisión cliente #1, H14 y T3). */
+.payment-logos__title { margin: var(--space-5) 0 var(--space-3); font-size: var(--type-small-size); font-weight: var(--font-weight-semibold); }
+.payment-logos__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: var(--space-2); }
+.payment-logos__item { display: grid; place-items: center; height: 52px; padding: var(--space-2) var(--space-3); border: var(--border-default); border-radius: var(--radius-control); background: var(--color-surface-base); }
+.payment-logos__item img { max-width: 100%; max-height: 30px; width: auto; height: auto; object-fit: contain; }
+.payment-logos--sm .payment-logos__list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.payment-logos--sm .payment-logos__list + .payment-logos__list { margin-top: 6px; }
+.payment-logos--sm .payment-logos__item { height: 34px; padding: 4px 6px; border: 0; border-radius: 6px; }
+.payment-logos--sm .payment-logos__item img { max-height: 22px; }
+
+/* Cierre con foto (home y Quiénes somos; antes solo en home.css) */
+.cta-banner { position: relative; isolation: isolate; border-radius: var(--radius-feature); overflow: hidden; color: var(--color-surface-base); }
+.cta-banner__media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+.cta-banner::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--color-overlay-dark) 0%, var(--color-overlay-dark) 45%, transparent 80%), linear-gradient(90deg, var(--color-overlay-dark), transparent 75%); } /* doble capa del lado del texto: el título y el párrafo "Descubre Mendoza" sobre la foto llegan a AA (como el hero) */
+.cta-banner__content { padding: var(--space-24) var(--space-16); max-width: 704px; } /* Figma: ~460px de alto, 64px de aire */
+.cta-banner .eyebrow { color: var(--color-surface-base); }
+.cta-banner h2 { margin-bottom: var(--space-6); }
+.cta-banner__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+@media (max-width: 700px) {
+	.cta-banner::after { background: var(--color-overlay-dark); }
+	.cta-banner__content { padding: var(--space-12) var(--space-6); }
+	.cta-banner__actions .button { width: 100%; justify-content: space-between; }
+}
+
+/* ---------- Hoja de opciones en celular (primitives/chip-sheet.php; pedido 2026-10-28) ----------
+   En computadora no se ve. En celular, con JS (clase `has-dialog` en <html>, puesta en el <head>), reemplaza a la fila de chips (pestañas del home, etiquetas del catálogo). */
+.chip-sheet__toggle { display: none; }
+@media (max-width: 700px) {
+	.has-dialog [data-chip-sheet] > .tour-filter, .has-dialog [data-chip-sheet] > .catalog-tags__list { display: none; }
+	.has-dialog [data-chip-sheet] > .chip-sheet__toggle { display: flex; align-items: center; gap: var(--space-2); width: 100%; min-height: var(--control-height); margin: 0 0 var(--space-6); padding: 0 var(--space-4); border: var(--border-default); border-radius: var(--radius-pill); background: var(--color-surface-base); color: var(--color-text-primary); font: inherit; text-align: left; cursor: pointer; }
+	.has-dialog .catalog-tags[data-chip-sheet] > .chip-sheet__toggle { margin-bottom: 0; }
+}
+.chip-sheet__prefix { color: var(--color-text-secondary); }
+.chip-sheet__chevron { width: 16px; height: 16px; margin-left: auto; flex: none; }
+.chip-sheet__toggle:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+.sheet { width: 100%; max-width: 100%; max-height: 85dvh; margin: auto 0 0; padding: var(--space-6) var(--layout-gutter) calc(var(--space-6) + env(safe-area-inset-bottom, 0px)); border: 0; border-radius: var(--radius-feature) var(--radius-feature) 0 0; background: var(--color-surface-base); color: var(--color-text-primary); overflow-y: auto; overscroll-behavior: contain; }
+.sheet::backdrop { background: var(--color-overlay-dark); }
+.sheet__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin: 0 0 var(--space-4); }
+.sheet__title { font-size: var(--type-h3-size); line-height: var(--type-h3-line); }
+.sheet__group { margin: var(--space-5) 0 var(--space-1); font-size: var(--type-eyebrow-size); font-weight: var(--font-weight-bold); letter-spacing: var(--type-eyebrow-tracking); text-transform: uppercase; color: var(--color-text-secondary); }
+.sheet__head + .sheet__group { margin-top: 0; }
+.sheet__list { list-style: none; margin: 0; padding: 0; display: grid; }
+.sheet__list > li + li { border-top: var(--border-default); }
+.sheet__item { display: flex; align-items: center; gap: var(--space-3); min-height: var(--touch-target); padding: var(--space-3) var(--space-1); color: var(--color-text-primary); font-weight: var(--font-weight-medium); text-decoration: none; }
+body a.sheet__item { color: var(--color-text-primary); }
+.sheet__item:focus-visible { outline: var(--focus-ring); outline-offset: -2px; border-radius: var(--radius-control); }
+.sheet__icon { width: 22px; height: 22px; flex: none; color: var(--color-brand-primary); }
+.sheet__count { color: var(--color-text-secondary); font-size: var(--type-small-size); font-weight: var(--font-weight-regular); }
+.sheet__radio { width: 20px; height: 20px; margin-left: auto; flex: none; border: 2px solid var(--color-text-secondary); border-radius: 50%; }
+.sheet__item[aria-current] { font-weight: var(--font-weight-bold); }
+.sheet__item[aria-current] .sheet__radio { border-color: var(--color-brand-primary); box-shadow: inset 0 0 0 3px var(--color-surface-base), inset 0 0 0 10px var(--color-brand-primary); }
+
+/* ---------- Campo desplegable (primitives/field-menu.php: Zona y Ordenar del catálogo; 2026-11-04) ----------
+   Aspecto de campo; abre la lista del selector de idioma/moneda (layout.css › .switcher__menu / .switcher__option). */
+.field-menu__toggle { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--control-height); padding: 0 var(--space-4); border: var(--border-default); border-radius: var(--radius-control); background: var(--color-surface-base); color: var(--color-text-primary); cursor: pointer; list-style: none; white-space: nowrap; transition: border-color var(--motion-control); }
+.field-menu__toggle::-webkit-details-marker { display: none; }
+.field-menu__toggle:hover { border-color: var(--color-text-primary); }
+.field-menu__toggle:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+.field-menu__label { font-size: var(--type-small-size); font-weight: var(--font-weight-semibold); }
+.field-menu__value { font-weight: var(--font-weight-regular); }
+.field-menu__icon { width: 18px; height: 18px; flex: none; }
+.field-menu__toggle > svg { width: 20px; height: 20px; margin-left: var(--space-2); flex: none; transition: transform var(--motion-control); }
+.field-menu[open] > .field-menu__toggle > svg { transform: rotate(180deg); }
+.field-menu__menu { left: 0; right: auto; min-width: 100%; }
+.field-menu__option { font-size: var(--type-body-size); }
+.field-menu__option small { margin-left: auto; padding-left: var(--space-4); color: var(--color-text-secondary); font-size: var(--type-small-size); white-space: nowrap; }
+@media (max-width: 700px) { /* celular: ancho completo y en píldora, como "Tipo de experiencia" */
+	.field-menu, .field-menu__toggle { width: 100%; }
+	.field-menu__toggle { border-radius: var(--radius-pill); }
+	.field-menu__label { font-size: inherit; font-weight: inherit; color: var(--color-text-secondary); }
+	.field-menu__value { font-weight: var(--font-weight-bold); }
+	.field-menu__toggle > svg { width: 16px; height: 16px; margin-left: auto; }
+	.field-menu__menu { width: 100%; max-width: none; }
+}
+
+/* Enlaces dentro de textos editoriales (contenido cargado en el admin y textos SEO): texto oscuro, más grueso, con
+   subrayado naranja de marca (pedido del equipo SEO 2026-11-13: que se vean como enlace, como en el sitio anterior; el
+   naranja como color de texto no llega a AA, 1,9:1). Solo enlaces SIN clase dentro de estos contenedores: botones,
+   tarjetas, menús y migas siempre tienen clase y no se tocan. */
+:is(.prose, .itinerary__content, .home-hero__lead--text, .section-heading .lead, .cta-banner__text) a:not([class]) {
+	color: var(--color-text-primary);
+	font-weight: var(--font-weight-semibold);
+	text-decoration: underline;
+	text-decoration-color: var(--color-brand-primary);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 3px;
+	border-radius: 2px;
+	transition: background-color var(--motion-control);
+}
+:is(.prose, .itinerary__content, .home-hero__lead--text, .section-heading .lead, .cta-banner__text) a:not([class]):hover {
+	background-color: color-mix(in srgb, var(--color-brand-primary) 18%, transparent);
+}
+/* Sobre foto (hero y cierre del home): el texto sigue blanco. */
+.home-hero .home-hero__lead--text a:not([class]), .cta-banner .cta-banner__text a:not([class]) { color: inherit; } /* misma especificidad que la regla general (por `.section-heading .lead`), y va después */
+/* Computadora: la hoja se abre como modal centrado (botón "+ Ver todas las categorías", 2026-11-16). */
+@media (min-width: 701px) {
+	.sheet { width: min(520px, calc(100vw - 2 * var(--layout-gutter))); max-height: 80dvh; margin: auto; padding: var(--space-6) var(--space-6) var(--space-6); border-radius: var(--radius-feature); }
+}

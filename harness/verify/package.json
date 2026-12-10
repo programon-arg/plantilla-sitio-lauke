@@ -1,0 +1,22 @@
+{
+  "name": "lauke-migration-verify",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Harness de verificación de paridad para la migración Elementor -> custom theme",
+  "type": "commonjs",
+  "bin": {
+    "lauke-verify": "./cli.js"
+  },
+  "scripts": {
+    "capture": "node cli.js capture",
+    "diff": "node cli.js diff"
+  },
+  "dependencies": {
+    "pixelmatch": "^5.3.0",
+    "pngjs": "^7.0.0",
+    "puppeteer-core": "^23.0.0"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.0"
+  }
+}

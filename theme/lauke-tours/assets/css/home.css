@@ -1,0 +1,165 @@
+/* Home (Figma › Home 62:5275) */
+
+/* Hero */
+.home-hero {
+	position: relative; isolation: isolate; display: flex; align-items: center;
+	min-height: min(600px, 88vh); margin: 0 var(--space-6); border-radius: var(--radius-feature); overflow: hidden; /* Figma: 600px, margen 24px */
+	color: var(--color-surface-base);
+}
+.home-hero__media { position: absolute; inset: 0; z-index: -1; }
+.home-hero__media img { width: 100%; height: 100%; object-fit: cover; }
+.home-hero__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--color-overlay-dark) 0%, var(--color-overlay-dark) 45%, transparent 80%), var(--color-overlay-dark); } /* Figma: oscurecimiento parejo + otra capa del lado del texto (2026-11-03: con fotos muy texturadas, como el agua del rafting, el texto costaba leerse) */
+.home-hero__content { width: min(var(--layout-content-max), 100% - 2 * var(--layout-gutter)); margin-inline: auto; padding-block: var(--space-16); }
+.home-hero__eyebrow { color: var(--color-surface-base); display: flex; align-items: center; gap: var(--space-2); }
+.home-hero__eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--color-brand-primary); }
+.home-hero h1 { max-width: 100%; font-size: var(--type-display-size); } /* el único título con el display entero */
+.home-hero__line { display: block; }
+/* H1 del home anterior (una frase larga, decisión SEO 2026-10-13): corta en 2 líneas en vez de "una línea por renglón" de Figma. */
+.home-hero h1 { max-width: none; text-wrap: balance; } /* 2 líneas (cada .home-hero__line es una); en pantallas angostas cada línea puede partirse */
+.accent-dot { color: var(--color-brand-primary); }
+.home-hero__lead { max-width: 36ch; margin: var(--space-4) 0 var(--space-8); font-size: var(--type-body-large-size); line-height: var(--type-body-large-line); }
+.home-hero__actions { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); }
+.home-hero__secondary { color: var(--color-surface-base); text-decoration: none; font-size: var(--type-small-size); padding-inline: var(--space-6); }
+.home-hero__secondary:hover { text-decoration: underline; }
+.home-hero__secondary svg { width: 18px; height: 18px; }
+
+/* Categorías */
+.category-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--space-4); align-items: start; }
+.category-grid > :nth-child(even) { margin-top: var(--space-4); } /* Figma: cards escalonadas */
+
+@media (max-width: 1150px) {
+	.category-grid { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); }
+	/* Tarjeta suelta en la última fila (7 tarjetas desde Clásicos, 2026-11-13): ocupa el ancho, mismo alto (5:6 × 3) */
+	.category-grid > :last-child:nth-child(3n+1) { grid-column: 1 / -1; aspect-ratio: 5 / 2; }
+}
+@media (max-width: 700px) {
+	.home-hero { margin: 0 var(--space-3); min-height: 560px; align-items: flex-end; }
+	.home-hero__media::after { background: linear-gradient(to top, var(--color-overlay-dark) 0%, var(--color-overlay-dark) 70%, transparent 100%), linear-gradient(to top, var(--color-overlay-dark) 0%, var(--color-overlay-dark) 88%, transparent 100%); } /* doble capa debajo del texto; más alta desde que la bajada es el texto SEO (2026-11-12): el antetítulo queda más arriba */
+	.home-hero__content { padding-block: var(--space-10); }
+	.home-hero__actions .button { width: 100%; justify-content: space-between; }
+	.home-hero__secondary { padding-inline: 0; }
+	.category-grid { grid-template-columns: repeat(2, 1fr); }
+	.category-grid > :last-child:nth-child(3n+1) { grid-column: auto; aspect-ratio: 5 / 6; }
+	.category-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 5 / 3; } /* suelta: a lo ancho, mismo alto */
+}
+
+
+/* ---------- Secciones completas de Figma (2026-10-14) ---------- */
+.section-end { margin: var(--space-10) 0 0; text-align: center; }
+.section--tight { padding-block: var(--space-10); }
+
+/* Promociones: una pieza por vez, infinito, puntos debajo (Figma: 10px, separados 12px; sin autoplay) */
+.home-promos__track { grid-auto-columns: 100%; align-items: start; }
+.home-promos__item { display: block; min-width: 0; }
+.home-promos__link, .home-promos__item picture { display: block; }
+.home-promos__img { display: block; width: 100%; height: auto; border-radius: var(--radius-card); background: var(--color-surface-warm); } /* mientras carga: fondo, no un hueco */
+.home-promos__link:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); border-radius: var(--radius-card); }
+.slider-dots { display: flex; justify-content: center; margin-top: var(--space-4); }
+/* Área táctil de 24px (WCAG 2.5.8) con el punto de 10px dibujado adentro. */
+.slider-dots__dot { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.slider-dots__dot::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--color-border-default); transition: background var(--motion-card); }
+.slider-dots__dot:hover::before { background: var(--color-text-secondary); }
+.slider-dots__dot[aria-current="true"]::before { background: var(--color-brand-primary); }
+.slider-dots__dot:focus-visible { outline: var(--focus-ring); outline-offset: 0; border-radius: 50%; }
+@media (min-width: 701px) { .home-promos__item--mobile-only, .home-promos__mobile { display: none; } }
+@media (max-width: 700px) { .home-promos__desktop { display: none; } }
+.home-promos__video { aspect-ratio: 1; object-fit: cover; }
+/* Flechas en computadora (pedido del cliente 2026-11-18): mismo botón y posición que el carrusel de hoteles. En celular
+   se desliza (sin flechas, como en Figma). */
+.home-promos__frame { position: relative; }
+.home-promos__frame .carousel-controls { position: absolute; top: 50%; inset-inline: calc(var(--touch-target) / -2); justify-content: space-between; transform: translateY(-50%); pointer-events: none; }
+.home-promos__frame .carousel-controls__btn { pointer-events: auto; background: var(--color-surface-base); box-shadow: var(--shadow-overlay); }
+@media (min-width: 1400px) { .home-promos__frame .carousel-controls { inset-inline: calc(-1 * (var(--touch-target) + var(--space-4))); } .home-promos__frame .carousel-controls__btn { box-shadow: none; } }
+@media (max-width: 700px) { .home-promos__frame .carousel-controls { display: none; } }
+.home-promos__video-wrap { display: block; }
+
+/* Filtros de tours */
+.tour-filter { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0 0 var(--space-8); }
+/* Celular: las pestañas (10 con las etiquetas) en una fila que se desliza, de borde a borde. */
+@media (max-width: 700px) {
+	.tour-filter { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; margin-inline: calc(-1 * var(--layout-gutter)); padding: var(--space-1) var(--layout-gutter); scroll-padding-inline: var(--layout-gutter); }
+	.tour-filter__item { flex: none; white-space: nowrap; }
+}
+.tour-filter__item { display: inline-flex; align-items: center; min-height: var(--touch-target); padding: 0 var(--space-5); border: var(--border-default); border-radius: var(--radius-pill); background: var(--color-surface-base); color: var(--color-text-primary); font-weight: var(--font-weight-medium); text-decoration: none; transition: background-color var(--motion-control), color var(--motion-control); }
+body a.tour-filter__item { color: var(--color-text-primary); }
+.tour-filter__item:hover { border-color: var(--color-text-primary); }
+body a.tour-filter__item[aria-pressed="true"], body a.tour-filter__item[aria-current="true"] { background: var(--color-text-primary); border-color: var(--color-text-primary); color: var(--color-surface-base); }
+
+/* Servicios: tarjetas con foto */
+.service-card { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; min-height: 310px; height: 100%; overflow: hidden; border-radius: var(--radius-card); color: var(--color-surface-base); }
+.service-card__media { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform var(--motion-card); }
+.service-card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, var(--color-overlay-dark), transparent 75%); }
+.service-card:hover .service-card__media { transform: scale(1.03); }
+.service-card:has(.card-link:focus-visible) { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+.service-card__icon { position: absolute; top: var(--space-5); left: var(--space-5); }
+.service-card__icon svg { width: 24px; height: 24px; }
+.service-card__body { padding: var(--space-6); }
+.service-card__title { margin: 0 0 var(--space-1); font-size: var(--type-card-title-size); line-height: var(--type-card-title-line); }
+body .service-card a.card-link { color: var(--color-surface-base); text-decoration: none; }
+.service-card p { margin: 0 0 var(--space-3); }
+.service-card__more { font-size: var(--type-small-size); font-weight: var(--font-weight-bold); }
+
+/* Reseñas */
+.home-reviews__head { text-align: center; margin-bottom: var(--space-8); }
+.home-reviews__google { display: block; width: auto; height: 32px; margin: 0 auto var(--space-3); }
+.home-reviews__head h2 { margin: 0 0 var(--space-3); }
+.home-reviews__score { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-2); margin: 0; }
+.home-reviews__score a, .home-reviews__score > span:not(.review-stars) { color: var(--color-text-primary); font-weight: var(--font-weight-medium); }
+.review-stars { display: inline-flex; gap: 2px; color: var(--color-border-default); letter-spacing: 0; }
+.review-stars .is-full { color: var(--color-brand-primary); }
+.review-stars .is-half { background: linear-gradient(90deg, var(--color-brand-primary) 50%, var(--color-border-default) 50%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.home-reviews .home-reviews__item { width: 360px; } /* Figma: 360px, separadas 18px (gap del marquee) */
+.home-reviews__track { padding-block: var(--space-2) var(--space-4); } /* que no se corte la sombra */
+.home-reviews__all { margin: var(--space-4) auto 0; text-align: center; font-size: var(--type-small-size); }
+.home-reviews__all a { color: var(--color-text-secondary); text-decoration: underline; text-underline-offset: 4px; }
+.home-reviews__all a:hover { color: var(--color-text-primary); }
+.review-card { position: relative; display: flex; flex-direction: column; gap: var(--space-4); height: 100%; margin: 0; padding: var(--space-6); border-radius: var(--radius-card); background: var(--color-surface-base); box-shadow: var(--shadow-raised); }
+.review-card__text { flex: 1; margin: 0; }
+.review-card__text p { margin: 0; display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden; }
+.review-card__author { display: flex; align-items: center; gap: var(--space-3); font-weight: var(--font-weight-bold); }
+.review-card__avatar { display: inline-grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 50%; background: var(--color-surface-warm); color: var(--color-text-primary); }
+
+/* Preguntas frecuentes */
+.home-faq__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-12); align-items: start; }
+.home-faq__intro .section-heading { margin-bottom: var(--space-6); }
+
+/* Otros destinos: marquee a todo el ancho (Figma: tarjetas de 631×420 que salen por los bordes) */
+.marquee { list-style: none; margin: 0; padding: var(--space-2) 0; /* que no se corte el foco de la tarjeta */ display: flex; gap: var(--space-4); overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; scroll-behavior: auto; }
+.marquee::-webkit-scrollbar { display: none; }
+.marquee:focus-visible { outline: var(--focus-ring); outline-offset: -3px; }
+.marquee__item { flex: none; width: clamp(260px, 44vw, 631px); }
+.marquee__item > * { height: 100%; }
+@media (hover: hover) { .marquee, .home-promos__track { cursor: grab; } .marquee.is-dragging, .home-promos__track.is-dragging { cursor: grabbing; user-select: none; } }
+.destination-card { position: relative; isolation: isolate; display: flex; align-items: flex-end; aspect-ratio: 631 / 420; overflow: hidden; border-radius: var(--radius-card); color: var(--color-surface-base); }
+.destination-card__media { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform var(--motion-card); }
+.destination-card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, var(--color-overlay-dark), transparent 60%); }
+.destination-card:hover .destination-card__media { transform: scale(1.03); }
+.destination-card:has(.card-link:focus-visible) { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+.destination-card__body { padding: var(--space-6); }
+.destination-card__title { margin: 0 0 var(--space-1); font-size: var(--type-h3-size); color: var(--color-surface-base); }
+body .destination-card a.card-link { color: var(--color-surface-base); text-decoration: none; }
+.destination-card__more { font-size: var(--type-small-size); font-weight: var(--font-weight-bold); }
+
+@media (max-width: 1150px) {
+	.home-faq__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
+}
+@media (max-width: 700px) {
+	.home-reviews .home-reviews__item { width: 80vw; max-width: 360px; }
+	.marquee__item { width: 80vw; }
+	.service-card { min-height: 260px; }
+}
+
+
+/* Textos SEO del home anterior en su sección original (auditoría SEO 2026-11-12). Enlaces subrayados: no solo color. */
+.home-hero__lead--text { max-width: 58ch; font-size: var(--type-body-size); line-height: var(--type-body-line); }
+.cta-banner__text { max-width: 60ch; margin: 0 0 var(--space-3); }
+.cta-banner__text:last-of-type { margin-bottom: var(--space-6); }
+
+/* Computadora: pestañas en una sola línea; las que no entran van a la hoja ("+ Ver todas las categorías", sheet.js).
+   Sin JS (sin `has-dialog`) siguen pasando de línea. Relleno para que el foco no se recorte. */
+@media (min-width: 701px) {
+	.has-dialog [data-chip-overflow] .tour-filter { flex-wrap: nowrap; overflow: hidden; margin: calc(-1 * var(--space-1)) calc(-1 * var(--space-1)) var(--space-8); padding: var(--space-1); }
+	.has-dialog [data-chip-overflow] .tour-filter__item { flex: none; white-space: nowrap; }
+}
+.tour-filter__more { gap: var(--space-2); font: inherit; font-weight: var(--font-weight-medium); cursor: pointer; }
+.tour-filter__more svg { width: 16px; height: 16px; }

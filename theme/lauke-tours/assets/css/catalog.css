@@ -1,0 +1,113 @@
+/*
+ * Catálogo de tours (handoff §7.2 · Figma "Catálogo 02"). Solo tokens.
+ */
+.catalog__head { margin-bottom: var(--space-10); }
+.catalog__title { font-size: var(--type-page-title-size); line-height: var(--type-display-line); font-weight: var(--font-weight-extrabold); letter-spacing: -.03em; margin: var(--space-3) 0 var(--space-4); }
+.catalog__head .lead { max-width: 60ch; margin: 0; }
+
+/* Etiquetas de experiencias (revisión del cliente #1, H15: en lugar del buscador; atajos tipo Viator / GetYourGuide) */
+.catalog-tags__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.catalog-tags__item { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--touch-target); padding: 0 var(--space-4); border: var(--border-default); border-radius: var(--radius-pill); background: var(--color-surface-base); font-weight: var(--font-weight-medium); white-space: nowrap; text-decoration: none; transition: background-color var(--motion-control), border-color var(--motion-control), color var(--motion-control); }
+body a.catalog-tags__item { color: var(--color-text-primary); }
+.catalog-tags__item svg { width: 20px; height: 20px; flex: none; color: var(--color-brand-primary); }
+.catalog-tags__item:hover { border-color: var(--color-text-primary); }
+.catalog-tags__item:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+body a.catalog-tags__item[aria-current="page"] { background: var(--color-text-primary); border-color: var(--color-text-primary); color: var(--color-surface-base); }
+.catalog-tags__item[aria-current="page"] svg { color: currentColor; }
+/* Zona y Ordenar: primitive field-menu (components.css). En compu, Ordenar a la derecha abre su lista hacia la izquierda. */
+.catalog-bar__sort .field-menu__menu { left: auto; right: 0; }
+@media (max-width: 700px) { /* celular: los tres controles con la misma separación chica y la cantidad debajo (2026-11-04) */
+	.catalog .catalog-bar { margin: var(--space-3) 0 var(--space-6); gap: var(--space-3); } /* .catalog: gana sobre la regla general de más abajo */
+	.catalog-bar__zone, .catalog-bar__sort { flex-basis: 100%; }
+	.catalog-bar__count { order: 1; flex-basis: 100%; margin-top: var(--space-1); } /* no es enfocable: el orden visual no afecta al teclado */
+	.catalog-bar__clear { order: 2; }
+}
+/* Computadora: una sola línea; las que no entran las oculta sheet.js y aparece "+ Ver todas las categorías" (2026-11-16). */
+.has-dialog .catalog-tags[data-chip-overflow] .catalog-tags__list { flex-wrap: nowrap; overflow: hidden; margin: calc(-1 * var(--space-1)); padding: var(--space-1); }
+.catalog-tags__list > li { flex: none; }
+.catalog-tags__more { font: inherit; font-weight: var(--font-weight-medium); color: var(--color-text-primary); cursor: pointer; }
+.catalog-tags__more svg { width: 16px; height: 16px; color: currentColor; }
+/* Celular: una fila que se desliza, de borde a borde. */
+@media (max-width: 700px) {
+	.catalog-tags__list { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; margin-inline: calc(-1 * var(--layout-gutter)); padding: var(--space-1) var(--layout-gutter); }
+	.catalog-tags__list > li { flex: none; }
+}
+
+/* Buscador (lo usa el blog; el catálogo de tours lo reemplazó por las etiquetas) */
+.catalog-search { display: grid; grid-template-columns: 1.4fr 1fr 1fr auto; gap: var(--space-4); align-items: end; padding: var(--space-6); border: var(--border-default); border-radius: var(--radius-card); background: var(--color-surface-base); }
+.catalog-search__field { display: grid; gap: var(--space-2); min-width: 0; }
+.catalog-search label, .catalog-bar label { font-size: var(--type-small-size); font-weight: var(--font-weight-semibold); }
+.catalog-search input, .catalog-search select, .catalog-bar select { width: 100%; min-height: var(--control-height); padding: 0 var(--space-4); border: var(--border-default); border-radius: var(--radius-control); background: var(--color-surface-base); color: var(--color-text-primary); font: inherit; }
+.catalog-search input::placeholder { color: var(--color-text-secondary); }
+
+/* Barra: orden, contador, limpiar */
+.catalog-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-6); margin: var(--space-8) 0 var(--space-6); }
+.catalog-bar__count { margin: 0; color: var(--color-text-secondary); }
+.catalog-bar__sort { margin-left: auto; }
+
+.catalog-empty { padding: var(--space-16) var(--space-6); text-align: center; border-radius: var(--radius-card); background: var(--color-surface-warm); }
+.catalog-empty h2 { margin: 0 0 var(--space-3); }
+.catalog-empty p { margin: 0 0 var(--space-6); color: var(--color-text-secondary); }
+
+/* "Ver más" (revisión cliente #1, H19; antes paginación numerada) */
+.load-more { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); margin: var(--space-12) 0 var(--space-16); }
+
+/* Contenido SEO de la categoría */
+.catalog-seo { border-top: var(--border-default); }
+.catalog-seo__inner { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--space-16); align-items: start; }
+.catalog-seo__text { color: var(--color-text-secondary); max-width: none; }
+.catalog-seo__text h2 { font-size: var(--type-h3-size); line-height: var(--type-h3-line); color: var(--color-text-primary); margin-top: var(--space-8); }
+.catalog-seo__text h2:first-child { margin-top: 0; }
+.catalog-seo__faq h2 { font-size: var(--type-h3-size); line-height: var(--type-h3-line); margin: 0 0 var(--space-6); }
+.catalog-seo__inner > :only-child { grid-column: 1 / -1; max-width: 80ch; }
+
+/* Viví Mendoza a tu manera */
+.explore-card { position: relative; }
+.explore-card__media { aspect-ratio: 4 / 3; border-radius: var(--radius-card); overflow: hidden; }
+.explore-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--motion-card); }
+.explore-card:hover .explore-card__media img { transform: scale(1.03); }
+.explore-card__link { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: var(--touch-target); margin-top: var(--space-3); font-size: var(--type-card-title-size); font-weight: var(--font-weight-bold); }
+.explore-card:has(.card-link:focus-visible) { outline: var(--focus-ring); outline-offset: var(--focus-offset); border-radius: var(--radius-card); }
+
+@media (max-width: 1150px) {
+	.catalog-search { grid-template-columns: 1fr 1fr; }
+	.catalog-search__field--q { grid-column: 1 / -1; }
+	.catalog-seo__inner { grid-template-columns: minmax(0, 1fr); gap: var(--space-10); }
+}
+@media (max-width: 700px) {
+	.catalog-search { grid-template-columns: minmax(0, 1fr); padding: var(--space-5) var(--space-4); }
+	.catalog-search__submit { width: 100%; }
+	.catalog-bar__sort { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.explore-card__media img { transition: none; }
+}
+
+/* ---------- Filtros en celular (2026-11-04): fila "Filtros (n)" + Ordenar, hoja con experiencia y zona, chips activos ---------- */
+.catalog-mobile { display: none; }
+@media (max-width: 700px) {
+	.has-dialog .catalog-mobile { display: block; margin: var(--space-2) 0 0; }
+	.has-dialog .catalog-tags, .has-dialog .catalog-bar__zone, .has-dialog .catalog-bar__sort { display: none; }
+	.has-dialog .catalog .catalog-bar { margin-top: var(--space-4); }
+	.catalog-mobile__row { display: flex; gap: var(--space-3); }
+	.catalog-mobile__filters { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--control-height); padding: 0 var(--space-4); border: var(--border-default); border-radius: var(--radius-pill); background: var(--color-surface-base); color: var(--color-text-primary); font: inherit; font-weight: var(--font-weight-semibold); cursor: pointer; flex: none; }
+	.catalog-mobile__filters:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+	.catalog-mobile__filters svg { width: 20px; height: 20px; }
+	.catalog-mobile__badge { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: var(--radius-pill); background: var(--color-text-primary); color: var(--color-surface-base); font-size: var(--type-small-size); line-height: 1; }
+	.catalog-mobile__sort { flex: none; margin-left: auto; }
+	.catalog-mobile__sort .field-menu, .catalog-mobile__sort .field-menu__toggle { width: auto; }
+	.catalog-mobile__sort .field-menu__toggle { gap: var(--space-2); }
+	.catalog-mobile__sort .field-menu__label { color: var(--color-text-primary); font-weight: var(--font-weight-semibold); }
+	.catalog-mobile__sort .field-menu__toggle > svg:last-child { margin-left: 0; }
+	.catalog-mobile__sort .field-menu__menu { width: max-content; min-width: 220px; }
+	.catalog-mobile__sort .field-menu__menu { left: auto; right: 0; }
+	.catalog-mobile__active { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+	.catalog-mobile__chip { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--touch-target); padding: 0 var(--space-3) 0 var(--space-4); border-radius: var(--radius-pill); background: var(--color-text-primary); color: var(--color-surface-base); font-size: var(--type-small-size); font-weight: var(--font-weight-semibold); text-decoration: none; }
+	body a.catalog-mobile__chip { color: var(--color-surface-base); }
+	.catalog-mobile__chip svg { width: 16px; height: 16px; }
+	.catalog-mobile__chip:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+}
+
+/* Avisos de Woo arriba del catálogo (ej. código de gift card aplicado desde el email). */
+.catalog-notices { padding-top: var(--space-6); }
+.catalog-notices .woocommerce-message:last-child, .catalog-notices .woocommerce-info:last-child { margin-bottom: 0; }

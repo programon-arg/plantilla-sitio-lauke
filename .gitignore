@@ -1,0 +1,12 @@
+# Plantilla para migrar los sitios de Lauke. Ver README.md.
+node_modules/
+harness/verify/baselines/
+harness/verify/diffs/
+*.log
+.env
+.env.*
+*.sql.gz
+*.tgz
+*.zip
+.DS_Store
+._*

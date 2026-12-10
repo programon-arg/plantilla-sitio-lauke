@@ -1,0 +1,304 @@
+/* Flujo de reserva: carrito, checkout y pedido recibido (Figma "Reservar 02–06"; CHECKOUT.md).
+   Sin hojas de Woo (enqueue.php): todo se estiliza acá con tokens. */
+
+/* Contenedor más angosto que el resto del sitio (pedido 2026-10-15, referencia Shopify): con el resumen de 380px la
+   columna de campos queda en ~610px; a ancho completo (1280) los campos medían ~850px y parecía que había que
+   completar mucho. Celular sin cambios (el ancho lo pone el gutter). */
+.checkout-flow { --checkout-max: 1040px; width: min(var(--checkout-max), 100% - 2 * var(--layout-gutter)); padding-block: var(--space-10) var(--space-20); }
+
+/* ---------- Pasos ---------- */
+.checkout-steps { margin: 0 0 var(--space-10); }
+.checkout-steps ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3) var(--space-6); }
+.checkout-steps__step { display: flex; align-items: center; gap: var(--space-2); color: var(--color-text-secondary); font-size: var(--type-small-size); }
+.checkout-steps__n { display: grid; place-items: center; width: 30px; height: 30px; border: var(--border-default); border-radius: var(--radius-pill); font-weight: var(--font-weight-semibold); }
+.checkout-steps__n svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2.5; }
+.checkout-steps__step.is-current { color: var(--color-text-primary); font-weight: var(--font-weight-bold); }
+.checkout-steps__step.is-current .checkout-steps__n { background: var(--color-text-primary); border-color: var(--color-text-primary); color: var(--color-surface-base); }
+.checkout-steps__step.is-done .checkout-steps__n { background: var(--color-surface-warm); color: var(--color-success); }
+.checkout-steps__link { color: var(--color-text-primary); text-decoration: underline; text-underline-offset: 3px; } /* T12: volver al carrito */
+.checkout-steps__link:hover { text-decoration-thickness: 2px; }
+
+/* ---------- Grilla principal + resumen ---------- */
+.checkout-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: var(--space-10) var(--space-12); align-items: start; }
+.checkout-main { min-width: 0; }
+.checkout-aside { position: sticky; top: calc(var(--header-offset, 0px) + var(--space-6)); transition: top var(--motion-overlay); display: grid; gap: var(--space-4); }
+.checkout-head { margin-bottom: var(--space-8); }
+.checkout-head__title { margin: 0 0 var(--space-3); font-size: var(--type-h2-size); line-height: var(--type-h2-line); } /* Figma: título de paso ~44px en una línea */
+.checkout-head .lead { margin: 0; }
+.checkout-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); margin-top: var(--space-8); padding-top: var(--space-6); border-top: var(--border-default); }
+
+/* Checkout (paso 3): #order_review se reparte en la grilla sin cambiar el DOM de Woo. */
+.checkout-grid--form { grid-template-areas: "steps steps" "head summary" "details summary" "payment summary"; grid-template-rows: auto auto auto 1fr; }
+.checkout-grid__steps { grid-area: steps; }
+.checkout-grid__head { grid-area: head; margin-bottom: 0; }
+.checkout-grid__details { grid-area: details; }
+.checkout-grid--form #order_review { display: contents; }
+.checkout-grid--form .woocommerce-checkout-review-order-table { grid-area: summary; position: sticky; top: calc(var(--header-offset, 0px) + var(--space-6)); transition: top var(--motion-overlay); align-self: start; }
+.checkout-grid--form #payment { grid-area: payment; }
+.checkout-grid--form .woocommerce-NoticeGroup { grid-column: 1 / -1; }
+
+/* ---------- Resumen "Tu viaje a Mendoza" ---------- */
+.trip-summary { padding: var(--space-6); border: var(--border-default); border-radius: var(--radius-card); background: var(--color-surface-base); box-shadow: var(--shadow-raised); }
+.trip-summary__title { margin: 0 0 var(--space-5); font-size: var(--type-card-title-size); line-height: var(--type-card-title-line); }
+.trip-summary__lines { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-5); }
+.trip-line { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: var(--space-4); }
+.trip-line__media img, .trip-line__media .media-missing { display: block; width: 76px; height: 76px; object-fit: cover; border-radius: var(--radius-control); background: var(--color-surface-warm); }
+.trip-line__title { margin: 0 0 var(--space-1); font-weight: var(--font-weight-bold); line-height: var(--type-body-line); }
+.trip-line__meta { margin: 0; color: var(--color-text-secondary); font-size: var(--type-small-size); }
+.trip-line__price { margin: var(--space-1) 0 0; font-size: var(--type-small-size); }
+.trip-line__actions { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); margin: 0; }
+.trip-line__actions .text-link { font-size: var(--type-small-size); }
+.trip-summary__totals { margin: var(--space-5) 0 0; padding-top: var(--space-4); border-top: var(--border-default); display: grid; gap: var(--space-2); }
+.trip-summary__totals--alone { margin-top: 0; padding-top: 0; border-top: 0; } /* carrito: sin líneas arriba */
+.cart-aside__cta.button--block { width: 100%; justify-content: center; }
+.trip-summary__row { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); }
+.trip-summary__row dt, .trip-summary__row dd { margin: 0; }
+.trip-summary__row--total { font-size: var(--type-body-size); }
+.trip-summary__row--total dd { font-weight: var(--font-weight-extrabold); font-variant-numeric: tabular-nums; }
+.trip-summary__row--total small { font-size: var(--type-small-size); font-weight: var(--font-weight-regular); color: var(--color-text-secondary); }
+.trip-summary__remove { min-height: 0; font-size: var(--type-small-size); }
+.checkout-summary__back { margin: var(--space-3) 0 0; text-align: center; }
+
+/* ---------- Paso 1: líneas del carrito ---------- */
+.cart-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-6); }
+/* Línea: foto | nombre, fecha/viajeros y acciones | precio. Es la única vez que se muestra el tour (pedido 2026-10-15). */
+.cart-line { display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; gap: var(--space-5); align-items: start; padding-bottom: var(--space-6); border-bottom: var(--border-default); }
+.cart-line__media { display: block; }
+.cart-line__media img, .cart-line__media .media-missing { display: block; width: 120px; height: 120px; object-fit: cover; border-radius: var(--radius-control); background: var(--color-surface-warm); }
+.cart-line__price { margin: 0; font-weight: var(--font-weight-bold); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cart-line__title { margin: 0 0 var(--space-3); font-size: var(--type-card-title-size); line-height: var(--type-card-title-line); letter-spacing: -.01em; }
+.cart-line__title a { color: inherit; text-decoration: none; }
+.cart-line__title a:hover { text-decoration: underline; }
+.cart-line__chips { list-style: none; margin: 0 0 var(--space-3); padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.cart-line__meta { margin: 0 0 var(--space-1); color: var(--color-text-secondary); }
+.cart-line__meta:last-of-type { margin-bottom: var(--space-3); }
+.chip { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: var(--space-2) var(--space-4); border: var(--border-default); border-radius: var(--radius-control); background: var(--color-surface-base); }
+.chip svg { width: 18px; height: 18px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; }
+.cart-line__actions { display: flex; flex-wrap: wrap; gap: 0 var(--space-6); margin: 0; }
+.coupon-form { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-1) var(--space-1) var(--space-5); border: var(--border-default); border-radius: var(--radius-pill); background: var(--color-surface-base); }
+.coupon-form input { flex: 1; min-width: 0; min-height: var(--touch-target); border: 0; background: transparent; }
+.coupon-form input:focus { outline: none; }
+.coupon-form:focus-within { outline: var(--focus-ring); outline-offset: 2px; }
+.button--small { min-height: var(--touch-target); padding-inline: var(--space-5); }
+.checkout-empty { padding: var(--space-16) var(--space-6); text-align: center; border-radius: var(--radius-card); background: var(--color-surface-warm); }
+.checkout-empty h1 { margin: 0 0 var(--space-3); font-size: var(--type-h2-size); line-height: var(--type-h2-line); }
+.checkout-empty p { margin: 0 0 var(--space-6); color: var(--color-text-secondary); }
+
+/* ---------- Campos (titular, viajeros). Los campos propios (.form-field, .form-grid, .form-errors): components.css ---------- */
+.woocommerce-billing-fields__field-wrapper { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); }
+.woocommerce-billing-fields__field-wrapper .form-row, .woocommerce-additional-fields .form-row { display: grid; gap: var(--space-2); margin: 0; grid-column: 1 / -1; }
+.woocommerce-billing-fields__field-wrapper .form-row-half { grid-column: auto; }
+.woocommerce-checkout label { font-weight: var(--font-weight-semibold); font-size: var(--type-small-size); }
+.woocommerce-checkout .required { color: var(--color-error); text-decoration: none; border: 0; }
+.woocommerce-checkout .optional { color: var(--color-text-secondary); font-weight: var(--font-weight-regular); }
+.woocommerce-checkout .input-text {
+	width: 100%; min-height: var(--control-height); padding: var(--space-3) var(--space-4);
+	border: 1px solid var(--color-border-default); border-radius: var(--radius-control); background: var(--color-surface-base);
+}
+.woocommerce-checkout textarea.input-text { min-height: 120px; resize: vertical; } /* handoff §6.4 */
+/* Selects del titular (Tipo de documento, 2026-10-28): misma caja que los campos de texto. */
+.woocommerce-billing-fields select { width: 100%; min-height: var(--control-height); padding: 0 var(--space-4); border: 1px solid var(--color-border-default); border-radius: var(--radius-control); background: var(--color-surface-base); color: var(--color-text-primary); font: inherit; }
+.woocommerce-billing-fields select:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
+.woocommerce-checkout .input-text:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
+.woocommerce-checkout .woocommerce-invalid .input-text { border-color: var(--color-error); }
+.woocommerce-checkout .checkout-inline-error-message { color: var(--color-error); font-size: var(--type-small-size); }
+.woocommerce-additional-fields { margin-top: var(--space-6); }
+.woocommerce-additional-fields h3 { display: none; } /* "Información adicional": el campo ya tiene su etiqueta */
+.check { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--touch-target); font-weight: var(--font-weight-regular); }
+.check input, .woocommerce-checkout input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--color-text-primary); }
+
+/* ---------- Medios de pago (tarjetas) ---------- */
+.payment-title { margin: var(--space-10) 0 var(--space-5); font-size: var(--type-h3-size); line-height: var(--type-h3-line); letter-spacing: -.03em; }
+#payment .wc_payment_methods { list-style: none; margin: 0 0 var(--space-6); padding: 0; display: grid; gap: var(--space-3); }
+#payment .wc_payment_method { position: relative; border: var(--border-default); border-radius: var(--radius-card); background: var(--color-surface-base); transition: border-color var(--motion-control); }
+#payment .wc_payment_method:has(> input:checked) { border-color: var(--color-text-primary); box-shadow: 0 0 0 1px var(--color-text-primary); }
+#payment .wc_payment_method > input { position: absolute; top: calc(var(--space-5) + 2px); left: var(--space-5); width: 20px; height: 20px; margin: 0; accent-color: var(--color-text-primary); }
+#payment .wc_payment_method > label { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); min-height: var(--touch-target); padding: var(--space-4) var(--space-5) var(--space-4) calc(var(--space-5) + 32px); font-size: var(--type-body-size); font-weight: var(--font-weight-bold); cursor: pointer; }
+#payment .wc_payment_method > label img { max-height: 24px; width: auto; }
+#payment .payment_box { margin: 0 var(--space-5) var(--space-5); padding: var(--space-4); border-radius: var(--radius-control); background: var(--color-surface-warm); color: var(--color-text-secondary); font-size: var(--type-small-size); }
+#payment .payment_box p:first-child { margin-top: 0; }
+#payment .payment_box p:last-child { margin-bottom: 0; }
+#payment .place-order { display: grid; gap: var(--space-4); margin: 0; }
+#payment .woocommerce-privacy-policy-text p, #payment .woocommerce-terms-and-conditions-wrapper { margin: 0; color: var(--color-text-secondary); font-size: var(--type-small-size); }
+#payment .woocommerce-terms-and-conditions-checkbox-text { color: var(--color-text-primary); }
+/* Términos (T16): el enlace despliega el texto ahí mismo (JS de Woo). Subrayado + chevron para que se lea como acción. */
+#payment .woocommerce-terms-and-conditions-link { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--color-text-primary); font-weight: var(--font-weight-semibold); text-decoration: underline; text-underline-offset: 3px; }
+#payment .woocommerce-terms-and-conditions-link::after { content: ""; width: 14px; height: 14px; background: currentColor; transition: transform var(--motion-control);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat; }
+#payment .woocommerce-terms-and-conditions-link[aria-expanded="true"]::after { transform: rotate(180deg); }
+#payment .woocommerce-terms-and-conditions { max-height: 280px; overflow-y: auto; margin: var(--space-3) 0; padding: var(--space-4) var(--space-5); border: var(--border-default); border-radius: var(--radius-card); background: var(--color-surface-base); color: var(--color-text-secondary); font-size: var(--type-small-size); }
+#payment .woocommerce-terms-and-conditions :is(h1, h2, h3, h4) { font-size: var(--type-body-size); margin: var(--space-4) 0 var(--space-2); color: var(--color-text-primary); }
+#payment .woocommerce-form__label-for-checkbox { display: flex; align-items: flex-start; gap: var(--space-3); font-weight: var(--font-weight-regular); font-size: var(--type-body-size); }
+.place-order__button { justify-self: end; min-width: 240px; }
+
+/* Avisos de Woo: estilos en components.css. En el flujo de compra, sin el botón "Ver carrito" (redundante). */
+.woocommerce-message .button, .woocommerce-info .button { display: none; }
+.blockUI.blockOverlay { background: var(--color-surface-base) !important; }
+
+/* ---------- Pasos 4 y 5 ---------- */
+.status-card { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-6); align-items: start; margin: 0 0 var(--space-6); padding: var(--space-8); border-radius: var(--radius-feature); background: var(--color-surface-warm); }
+.status-card__icon { display: grid; place-items: center; width: 64px; height: 64px; border-radius: var(--radius-pill); background: var(--color-surface-base); color: var(--color-success); }
+.status-card__icon svg { width: 32px; height: 32px; stroke: currentColor; fill: none; stroke-width: 2.5; }
+.status-card--pending .status-card__icon { color: var(--color-text-primary); }
+.status-card--failed .status-card__icon { color: var(--color-error); }
+.status-card .eyebrow { margin: 0 0 var(--space-2); }
+.status-card__title { margin: 0 0 var(--space-3); font-size: var(--type-page-title-size); line-height: var(--type-display-line); letter-spacing: -.04em; }
+.status-card__text { margin: 0; color: var(--color-text-secondary); font-size: var(--type-body-large-size); line-height: var(--type-body-large-line); }
+.status-card__next { margin: var(--space-5) 0 0; padding: var(--space-4) var(--space-5); border-radius: var(--radius-control); background: var(--color-surface-base); font-size: var(--type-body-large-size); }
+.status-card .button { margin-top: var(--space-5); }
+/* Arriba del formulario de viajeros (2026-10-28): más compacta para que el formulario no quede tan abajo. */
+.status-card--compact { gap: var(--space-5); padding: var(--space-6); }
+.status-card--compact .status-card__icon { width: 48px; height: 48px; }
+.status-card--compact .status-card__icon svg { width: 24px; height: 24px; }
+.status-card--compact .status-card__title { font-size: var(--type-h2-size); line-height: var(--type-h2-line); }
+.status-card__more { margin: var(--space-4) 0 0; }
+.status-card__more summary { display: inline-flex; align-items: center; min-height: var(--touch-target); font-weight: var(--font-weight-semibold); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.status-card__more summary:focus-visible { outline: var(--focus-ring); outline-offset: 2px; border-radius: var(--radius-control); }
+.status-card__more .order-received__payment-info:not(:empty) { margin: var(--space-3) 0 0; background: var(--color-surface-base); }
+.order-received__payment-info:not(:empty) { margin: 0 0 var(--space-10); padding: var(--space-5) var(--space-6); border-radius: var(--radius-card); background: var(--color-surface-warm); font-size: var(--type-small-size); color: var(--color-text-secondary); }
+.order-received__payment-info > :first-child { margin-top: 0; }
+.order-received__payment-info > :last-child { margin-bottom: 0; }
+.order-received__payment-info strong { color: var(--color-text-primary); }
+.order-received__payment-info h2 { font-size: var(--type-h3-size); line-height: var(--type-h3-line); }
+.order-received__payment-info ul { padding-left: var(--space-5); }
+
+.travelers { scroll-margin-top: var(--space-8); }
+.travelers:focus { outline: none; }
+.travelers__title { margin: 0 0 var(--space-3); font-size: var(--type-h2-size); line-height: var(--type-h2-line); letter-spacing: -.03em; }
+.travelers > .lead { margin: 0 0 var(--space-8); }
+.travelers__tour { margin: 0 0 var(--space-8); padding: 0; border: 0; min-width: 0; }
+.travelers__tour-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-3); margin-bottom: var(--space-4); padding: 0; font-size: var(--type-card-title-size); line-height: var(--type-card-title-line); font-weight: var(--font-weight-bold); }
+.travelers__tour-date { color: var(--color-text-secondary); font-size: var(--type-small-size); font-weight: var(--font-weight-regular); }
+.traveler-card { margin-bottom: var(--space-4); padding: var(--space-6); border: var(--border-default); border-radius: var(--radius-card); }
+.traveler-card__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); margin-bottom: var(--space-4); }
+.traveler-card__title { margin: 0; font-size: var(--type-body-size); font-weight: var(--font-weight-bold); }
+.traveler-card__type { color: var(--color-text-secondary); font-weight: var(--font-weight-regular); }
+.travelers__hotel { margin-bottom: var(--space-4); }
+.travelers__hotel textarea:disabled { background: var(--color-surface-warm); color: var(--color-text-secondary); cursor: not-allowed; }
+.travelers__hotel-pending { margin-top: var(--space-3); }
+
+.order-done { max-width: 860px; margin-inline: auto; text-align: center; } /* Figma: título en 2 líneas */
+.order-done__icon { display: inline-grid; place-items: center; width: 72px; height: 72px; margin-bottom: var(--space-5); border-radius: var(--radius-pill); background: var(--color-surface-warm); color: var(--color-success); }
+.order-done__icon svg { width: 34px; height: 34px; stroke: currentColor; fill: none; stroke-width: 2.5; }
+.order-done .eyebrow { margin: 0 0 var(--space-3); }
+.order-done__title { margin: 0 0 var(--space-4); font-size: var(--type-page-title-size); line-height: var(--type-display-line); letter-spacing: -.04em; text-wrap: balance; }
+.order-done .lead { margin: 0 0 var(--space-6); }
+.order-done__chips { list-style: none; margin: 0 0 var(--space-8); padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); }
+.order-done__chips .chip { min-height: 36px; border-radius: var(--radius-pill); }
+/* Indicador suave de estado (pedido del usuario 2026-10-14; Figma: chips neutros). Punto de color con tokens: éxito,
+   pendiente (marca) y cancelado (error). El texto dice el estado: el color no es el único indicador (WCAG 1.4.1). */
+.chip--ok::before, .chip--pending::before, .chip--off::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; }
+.chip--ok::before { background: var(--color-success); }
+.chip--pending::before { background: var(--color-brand-primary); }
+.chip--off::before { background: var(--color-error); }
+.order-done__summary { margin: 0 0 var(--space-8); text-align: left; }
+.order-done__voucher { margin: calc(-1 * var(--space-4)) 0 var(--space-8); }
+.order-done__voucher .button { gap: var(--space-2); }
+.order-done__voucher .button svg { width: 18px; height: 18px; }
+.order-done__voucher--note { font-size: var(--type-small-size); color: var(--color-text-secondary); }
+.order-done__more { margin: var(--space-4) 0 0; }
+.order-done__actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-4); }
+.order-received .order-received__payment-info { text-align: left; }
+
+/* Cabecera y pie reducidos: layout.css (también los usa la marca blanca de hoteles). */
+
+@media (max-width: 960px) {
+	.checkout-grid { grid-template-columns: minmax(0, 1fr); }
+	.checkout-aside, .checkout-grid--form .woocommerce-checkout-review-order-table { position: static; }
+	.checkout-grid--form { grid-template-areas: "steps" "head" "summary" "details" "payment"; grid-template-rows: none; }
+	.checkout-steps__label { display: none; } /* en pantallas chicas: solo números; el actual lleva texto */
+	.checkout-steps__step.is-current .checkout-steps__label, .checkout-steps .checkout-steps__link { display: inline; }
+}
+@media (max-width: 600px) {
+	.checkout-flow { padding-block: var(--space-6) var(--space-16); }
+	.woocommerce-billing-fields__field-wrapper, .form-grid { grid-template-columns: minmax(0, 1fr); }
+	.status-card { grid-template-columns: minmax(0, 1fr); padding: var(--space-6); }
+	.place-order__button { justify-self: stretch; min-width: 0; }
+	.checkout-actions { flex-direction: column-reverse; align-items: stretch; }
+	.checkout-actions .button { justify-content: center; }
+	.traveler-card { padding: var(--space-4); }
+}
+
+/* ---------- Ajustes de fidelidad (pasada 2026-10-08) ---------- */
+/* Carrito: un solo divisor entre la última experiencia y las acciones (Figma 02). */
+.cart-lines .cart-line:last-child { border-bottom: 0; padding-bottom: 0; }
+/* Carrito: "Cambiar / Quitar" ya están en la línea principal; el resumen no los repite (Figma 02). */
+.woocommerce-cart .checkout-aside .trip-line__actions { display: none; }
+/* Botón de pago con flecha: base.css (compartido con "Reservar Ahora" de YITH). */
+/* Casilla de Mailchimp (la inyecta su plugin): separada del teléfono y con el estilo de las demás casillas. */
+.mailchimp-newsletter { margin-top: var(--space-4) !important; }
+.mailchimp-newsletter .woocommerce-form__label-for-checkbox { display: inline-flex; align-items: center; gap: var(--space-3); min-height: var(--touch-target); font-weight: var(--font-weight-regular); font-size: var(--type-body-size); }
+
+/* ---------- Mis reservas (/mis-reservas/, patterns/account/my-bookings.php) ----------
+   Prototipo: título, bajada y lista de reservas. El acceso por código no tiene diseño: componentes de formulario. */
+.my-bookings { max-width: 880px; }
+.my-bookings__access { max-width: 480px; padding: var(--space-8); border: var(--border-default); border-radius: var(--radius-card); background: var(--color-surface-base); box-shadow: var(--shadow-raised); }
+.my-bookings__form { display: grid; gap: var(--space-5); }
+.my-bookings__form .button { justify-self: start; }
+.my-bookings__code { font-size: var(--type-h3-size, 24px); letter-spacing: .3em; font-variant-numeric: tabular-nums; }
+.my-bookings__alt { margin: 0; font-size: var(--type-small-size); }
+.my-bookings__alt a { font-weight: var(--font-weight-bold); text-decoration: underline; text-underline-offset: 3px; }
+.my-bookings__test { margin: 0 0 var(--space-5); padding: var(--space-3) var(--space-4); border-radius: var(--radius-control); background: var(--color-surface-warm); font-weight: var(--font-weight-bold); }
+.my-bookings__bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3); margin-bottom: var(--space-6); color: var(--color-text-secondary); }
+.my-bookings__bar p { margin: 0; }
+.my-bookings__bar a { display: inline-flex; align-items: center; min-height: var(--touch-target); font-weight: var(--font-weight-bold); color: var(--color-text-primary); }
+/* ---------- Opinar (/opinar/, patterns/account/review-form.php): reseña de quien hizo el tour. Sin diseño en Figma. */
+.review-page__tour { display: flex; align-items: center; gap: var(--space-4); max-width: 480px; margin: 0 0 var(--space-6); }
+.review-page__tour-img { flex: none; width: 88px; height: 66px; object-fit: cover; border-radius: var(--radius-control); }
+.review-page__tour p { display: grid; gap: var(--space-1); margin: 0; }
+.review-page__tour strong { font-size: var(--type-card-title-size); line-height: var(--type-card-title-line); }
+.review-page__form { max-width: 560px; }
+.form-field__hint { color: var(--color-text-secondary); font-size: var(--type-small-size); }
+.stars-input { margin: 0; padding: 0; border: 0; }
+.stars-input legend { margin: 0 0 var(--space-2); padding: 0; font-weight: var(--font-weight-semibold); }
+.stars-input__options { display: flex; gap: var(--space-1); }
+.stars-input__star { position: relative; display: grid; place-items: center; width: var(--touch-target); height: var(--touch-target); cursor: pointer; color: var(--color-text-secondary); transition: color var(--motion-control); } /* sin elegir: gris con contraste AA (3:1) */
+.stars-input__star input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.stars-input__star svg { width: 32px; height: 32px; }
+/* Elegida: esa estrella y las anteriores. Al pasar el mouse, la vista previa. */
+.stars-input__star:has(input:checked), .stars-input__star:has(~ .stars-input__star input:checked) { color: var(--color-brand-primary); }
+@media (hover: hover) {
+	.stars-input__options:hover .stars-input__star { color: var(--color-text-secondary); }
+	.stars-input__options .stars-input__star:hover, .stars-input__options .stars-input__star:has(~ .stars-input__star:hover) { color: var(--color-brand-primary); }
+}
+.stars-input__star:has(input:focus-visible) { outline: var(--focus-ring); outline-offset: 0; border-radius: var(--radius-control); }
+
+.my-bookings__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-5); }
+.booking-card { padding: var(--space-6); border: var(--border-default); border-radius: var(--radius-card); background: var(--color-surface-base); box-shadow: var(--shadow-raised); }
+.booking-card__title { margin: var(--space-2) 0 var(--space-1); font-size: var(--type-card-title-size); line-height: var(--type-card-title-line); }
+.booking-card__meta { margin: 0 0 var(--space-3); color: var(--color-text-secondary); }
+.booking-card__chips { justify-content: flex-start; margin: var(--space-4) 0; }
+.booking-card__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-6); }
+.my-bookings__empty { padding: var(--space-10) var(--space-6); border-radius: var(--radius-card); background: var(--color-surface-warm); text-align: center; }
+.my-bookings__help { margin-top: var(--space-10); color: var(--color-text-secondary); }
+.my-bookings__help a { color: var(--color-text-primary); font-weight: var(--font-weight-bold); }
+@media (max-width: 600px) { .my-bookings__access, .booking-card { padding: var(--space-5); } }
+/* Verificación de email de Woo (woocommerce/checkout/form-verify-email.php): sin el "Gracias. Tu pedido ha sido
+   recibido." genérico que Woo imprime antes del formulario. */
+.woocommerce-thankyou-order-received:has(+ .verify-email) { display: none; }
+
+/* ---------- Carrito en celular (2026-10-15) ----------
+   Misma estructura que en computadora, apilada: el tour (una vez), el resumen con total y cupón, "Seguir sumando
+   tours" y "Continuar" en una barra fija junto al total (como "Reservar Ahora" en la ficha). */
+.cart-bar { display: none; }
+@media (max-width: 960px) {
+	.woocommerce-cart .checkout-grid { display: flex; flex-direction: column; gap: var(--space-6); }
+	.woocommerce-cart .checkout-main { display: contents; }
+	.woocommerce-cart .checkout-head { order: 1; margin-bottom: 0; }
+	.woocommerce-cart .cart-lines { order: 2; }
+	.woocommerce-cart .checkout-aside { order: 3; width: 100%; }
+	.woocommerce-cart .checkout-actions { order: 4; justify-content: center; margin-top: 0; padding-top: 0; border-top: 0; }
+	.woocommerce-cart .cart-aside__cta { display: none; }
+	.cart-line { grid-template-columns: 88px minmax(0, 1fr); grid-template-areas: "media body" "media price"; column-gap: var(--space-4); row-gap: var(--space-2); }
+	.cart-line__media { grid-area: media; }
+	.cart-line__media img, .cart-line__media .media-missing { width: 88px; height: 88px; }
+	.cart-line__body { grid-area: body; }
+	.cart-line__price { grid-area: price; }
+	.cart-bar { position: fixed; inset: auto 0 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-3) var(--layout-gutter) calc(var(--space-3) + env(safe-area-inset-bottom, 0px)); background: var(--color-surface-warm); border-top: var(--border-default); }
+	.cart-bar__total { display: grid; margin: 0; line-height: 1.25; }
+	.cart-bar__total span { color: var(--color-text-secondary); font-size: var(--type-small-size); }
+	.cart-bar__total strong { font-size: var(--type-body-large-size); }
+	.cart-bar__button { flex: none; }
+	.woocommerce-cart .checkout-flow { padding-bottom: calc(var(--button-height) + var(--space-16)); }
+}

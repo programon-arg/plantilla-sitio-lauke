@@ -1,0 +1,3472 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-10-14T14:31:53+00:00\n"
+"PO-Revision-Date: 2026-10-14T14:31:53+00:00\n"
+"Language: en_US\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: lauke-tours\n"
+
+#. Theme Name of the theme
+#: style.css
+msgid "Lauke Tours"
+msgstr "Lauke Tours"
+
+#: 404.php:11
+#: inc/data/blog.php:153
+#: inc/data/catalog.php:262
+#: inc/data/hotels.php:135
+#: inc/data/packages.php:75
+msgid "Descubrí Mendoza"
+msgstr "Discover Mendoza"
+
+#: 404.php:12
+msgid "Este camino todavía no está disponible"
+msgstr "This path isn't available yet"
+
+#: 404.php:13
+msgid "Volvé a explorar las experiencias de Mendoza."
+msgstr "Go back and explore Mendoza's experiences."
+
+#: 404.php:16
+msgid "Ver tours"
+msgstr "See tours"
+
+#: archive-paquetes.php:15
+msgid "Paquetes disponibles"
+msgstr "Available packages"
+
+#: components/patterns/blog/archive.php:42
+msgid "Buscar en el blog"
+msgstr "Search the blog"
+
+#: components/patterns/blog/archive.php:44
+#: inc/data/home.php:169
+msgid "¿Qué te gustaría vivir?"
+msgstr "What would you like to experience?"
+
+#: components/patterns/blog/archive.php:45
+msgid "Buscá bodegas, rafting, montaña…"
+msgstr "Search wineries, rafting, mountains…"
+
+#: components/patterns/blog/archive.php:48
+msgid "Categoría"
+msgstr "Category"
+
+#: components/patterns/blog/archive.php:51
+msgid "Todas las notas"
+msgstr "All articles"
+
+#: components/patterns/blog/archive.php:59
+msgid "Buscar"
+msgstr "Search"
+
+#. translators: %d: cantidad de notas
+#: components/patterns/blog/archive.php:66
+#, php-format
+msgid "%d nota para leer"
+msgid_plural "%d notas para leer"
+msgstr[0] "%d article to read"
+msgstr[1] "%d articles to read"
+
+#: components/patterns/blog/archive.php:70
+#: components/patterns/blog/archive.php:86
+msgid "Ver todas las notas"
+msgstr "See all articles"
+
+#: components/patterns/blog/archive.php:75
+msgid "Notas"
+msgstr "Articles"
+
+#: components/patterns/blog/archive.php:84
+msgid "No encontramos notas con esa búsqueda."
+msgstr "We couldn't find articles matching that search."
+
+#: components/patterns/blog/archive.php:85
+msgid "Probá con otras palabras o mirá todas las notas."
+msgstr "Try other words or see all articles."
+
+#: components/patterns/blog/post.php:45
+msgid "Compartir en:"
+msgstr "Share on:"
+
+#: components/patterns/blog/post.php:47
+msgid "Compartir esta nota"
+msgstr "Share this article"
+
+#: components/patterns/blog/post.php:48
+msgid "Copiar enlace de esta nota"
+msgstr "Copy link to this article"
+
+#: components/patterns/blog/post.php:61
+#: components/patterns/contact/page.php:73
+#: components/patterns/home/hero.php:24
+#: components/patterns/institutional/transfers.php:19
+#: components/patterns/site-header-checkout.php:22
+#: components/patterns/site-header-hotel.php:35
+#: components/patterns/site-header.php:48
+msgid "(abre WhatsApp en una pestaña nueva)"
+msgstr "(opens WhatsApp in a new tab)"
+
+#: components/patterns/blog/post.php:68
+msgid "Blogs relacionados"
+msgstr "Related Blogs"
+
+#: components/patterns/catalog/explore.php:10
+#: components/patterns/home/services.php:19
+msgid "Conocé más"
+msgstr "Learn more"
+
+#: components/patterns/catalog/explore.php:10
+msgid "Viví Mendoza a tu manera"
+msgstr "Experience Mendoza your way"
+
+#: inc/data/wineries.php:136
+msgid "Zona"
+msgstr "Area"
+
+#: components/patterns/catalog/page.php:33
+msgid "Ordenar"
+msgstr "Sort by"
+
+#: components/patterns/catalog/page.php:36
+msgid "Recomendados"
+msgstr "Recommended"
+
+#: components/patterns/catalog/page.php:37
+msgid "Menor precio"
+msgstr "Lowest price"
+
+#: components/patterns/account/review-form.php:79
+#: components/patterns/catalog/page.php:38
+#: inc/compat/woocommerce.php:33
+msgid "Nombre"
+msgstr "Name"
+
+#. translators: %d: cantidad de tours
+#: components/patterns/catalog/page.php:46
+#, php-format
+msgid "%d experiencia para descubrir"
+msgid_plural "%d experiencias para descubrir"
+msgstr[0] "%d experience to discover"
+msgstr[1] "%d experiences to discover"
+
+#: components/patterns/catalog/page.php:50
+msgid "Limpiar filtros"
+msgstr "Clear filters"
+
+#: components/patterns/catalog/page.php:62
+msgid "Resultados"
+msgstr "Results"
+
+#: components/patterns/catalog/page.php:71
+msgid "No encontramos ese plan."
+msgstr "We couldn't find that plan."
+
+#: components/patterns/catalog/page.php:72
+msgid "Probá con otra categoría o consultanos por un viaje a medida."
+msgstr "Try another category or ask us about a tailor-made trip."
+
+#: components/patterns/catalog/page.php:73
+#: inc/data/home.php:177
+#: woocommerce/cart/cart-empty.php:9
+msgid "Ver todos los tours"
+msgstr "See all tours"
+
+#: components/patterns/catalog/pagination.php:21
+msgid "Páginas del catálogo"
+msgstr "Catalog pages"
+
+#: components/patterns/catalog/seo.php:19
+msgid "Respondemos tus preguntas"
+msgstr "We answer your questions"
+
+#. translators: %s: número de reserva
+#: components/patterns/checkout/status.php:14
+#: components/patterns/voucher/document.php:51
+#: woocommerce/checkout/thankyou.php:46
+#, php-format
+msgid "Reserva #%s"
+msgstr "Booking #%s"
+
+#. translators: %s: número de reserva
+#: components/patterns/checkout/status.php:15
+msgid "¡Pago confirmado!"
+msgstr "Payment confirmed!"
+
+#. translators: %s: número de reserva
+#: components/patterns/checkout/status.php:15
+msgid "Recibimos tu reserva"
+msgstr "We received your booking"
+
+#. translators: %s: email
+#: components/patterns/checkout/status.php:20
+#: woocommerce/checkout/thankyou.php:52
+#, php-format
+msgid "Te enviamos la confirmación a %s."
+msgstr "We sent the confirmation to %s."
+
+#. translators: 1: medio de pago, 2: email
+#: components/patterns/checkout/status.php:23
+#, php-format
+msgid "Elegiste %1$s: el pago queda pendiente y te escribimos a %2$s para coordinarlo."
+msgstr "You chose %1$s: payment is pending and we'll write to %2$s to arrange it."
+
+#: components/patterns/checkout/status.php:35
+msgid "Próximo paso:"
+msgstr "Next step:"
+
+#: components/patterns/checkout/status.php:36
+msgid "confirmá los datos de las personas que van a vivir la experiencia."
+msgstr "confirm the details of the people who will enjoy the experience."
+
+#: components/patterns/checkout/steps.php:5
+msgid "Pasos de la reserva"
+msgstr "Booking steps"
+
+#: components/patterns/checkout/steps.php:13
+msgid "(completado)"
+msgstr "(completed)"
+
+#: components/patterns/checkout/summary.php:13
+msgid "Tu viaje a Mendoza"
+msgstr "Your trip to Mendoza"
+
+#. translators: %s: servicios
+#: components/patterns/checkout/summary.php:25
+#: woocommerce/cart/cart.php:39
+#, php-format
+msgid "Incluye: %s"
+msgstr "Includes: %s"
+
+#: components/patterns/header-switchers.php:69
+msgid "Cambiar"
+msgstr "Change"
+
+#: components/patterns/checkout/summary.php:31
+#: components/patterns/checkout/summary.php:42
+#: woocommerce/cart/cart.php:43
+msgid "Quitar"
+msgstr "Remove"
+
+#. translators: %s: medio de pago
+#: components/patterns/checkout/summary.php:47
+#: components/patterns/voucher/document.php:112
+#: woocommerce/cart/cart.php:74
+msgid "Total"
+msgstr "Total"
+
+#: components/patterns/checkout/travelers.php:11
+msgid "Ahora, quiénes lo van a vivir."
+msgstr "Now, who's going."
+
+#: components/patterns/account/review-form.php:55
+#: components/patterns/checkout/travelers.php:16
+msgid "Revisá estos datos:"
+msgstr "Please check these details:"
+
+#: components/patterns/checkout/travelers.php:72
+msgid "Completar más tarde"
+msgstr "Complete later"
+
+#: components/patterns/checkout/travelers.php:73
+msgid "Finalizar"
+msgstr "Finish"
+
+#: components/patterns/account/my-bookings.php:89
+#: components/patterns/account/review-form.php:97
+#: components/patterns/contact/page.php:20
+#: components/patterns/hotel/landing.php:63
+#: components/patterns/institutional/payments.php:29
+#: inc/data/institutional.php:257
+msgid "Escribinos por WhatsApp"
+msgstr "Message us on WhatsApp"
+
+#: components/patterns/account/my-bookings.php:89
+#: components/patterns/contact/page.php:39
+#: components/patterns/form/consult-form.php:18
+#: components/patterns/home/reviews.php:36
+#: components/patterns/home/reviews.php:58
+#: components/patterns/institutional/payments.php:29
+#: components/patterns/package/consult-panel.php:30
+#: components/patterns/tour/header.php:21
+msgid "(se abre en una pestaña nueva)"
+msgstr "(opens in a new tab)"
+
+#: components/patterns/form/consult-form.php:17
+msgid "Si es urgente, también podés escribirnos por WhatsApp."
+msgstr "If it's urgent, you can also message us on WhatsApp."
+
+#: components/patterns/form/consult-form.php:18
+msgid "Abrir WhatsApp"
+msgstr "Open WhatsApp"
+
+#: components/patterns/form/consult-form.php:26
+msgid "Revisá estos datos para poder enviar la consulta:"
+msgstr "Please check these details so we can send your inquiry:"
+
+#: components/patterns/form/consult-form.php:63
+msgid "(opcional)"
+msgstr "(optional)"
+
+#: components/patterns/account/my-bookings.php:37
+#: components/patterns/account/review-form.php:90
+#: components/patterns/form/consult-form.php:89
+#: components/patterns/form/newsletter.php:28
+msgid "No completar"
+msgstr "Do not fill in"
+
+#: components/patterns/form/inquiry-panel.php:12
+#: components/patterns/tour/booking.php:36
+#: inc/data/packages.php:93
+#: inc/data/wineries.php:93
+msgid "Contáctate con un agente de Lauke"
+msgstr "Contact a Lauke Agent"
+
+#: components/patterns/header-switchers.php:50
+msgid "Idioma:"
+msgstr "Language:"
+
+#: components/patterns/header-switchers.php:50
+msgid "Cambiar idioma"
+msgstr "Change language"
+
+#: components/patterns/header-switchers.php:60
+msgid "Moneda:"
+msgstr "Currency:"
+
+#: components/patterns/header-switchers.php:60
+#: components/patterns/header-switchers.php:88
+msgid "Cambiar moneda"
+msgstr "Change currency"
+
+#: components/patterns/header-switchers.php:69
+msgid "Idioma y moneda:"
+msgstr "Language and currency:"
+
+#: components/patterns/header-switchers.php:74
+msgid "Idioma"
+msgstr "Language"
+
+#: components/patterns/header-switchers.php:75
+msgid "Moneda"
+msgstr "Currency"
+
+#: components/patterns/home/benefits.php:5
+msgid "Por qué viajar con nosotros"
+msgstr "Why travel with us"
+
+#: components/patterns/home/hotels.php:13
+#: components/patterns/hotel/archive.php:14
+#: inc/data/catalog.php:247
+#: inc/data/home.php:232
+#: inc/data/hotels.php:133
+#: inc/data/hotels.php:166
+#: inc/data/institutional.php:232
+msgid "Hoteles"
+msgstr "Hotels"
+
+#: components/patterns/hotel/archive.php:22
+msgid "Todavía no hay hoteles publicados."
+msgstr "No hotels published yet."
+
+#: components/patterns/hotel/landing.php:20
+msgid "Compartir esta página"
+msgstr "Share this page"
+
+#: components/patterns/hotel/landing.php:21
+msgid "Copiar enlace de esta página"
+msgstr "Copy link to this page"
+
+#: components/patterns/hotel/landing.php:62
+msgid "Pronto vas a encontrar acá las experiencias para huéspedes. Mientras tanto, escribinos y te ayudamos a armar tu día."
+msgstr "Soon you'll find guest experiences here. In the meantime, message us and we'll help you plan your day."
+
+#: components/patterns/institutional/about.php:51
+msgid "Servicios"
+msgstr "Services"
+
+#: components/patterns/institutional/transfers.php:30
+msgid "Características del servicio"
+msgstr "Service features"
+
+#: components/patterns/institutional/transfers.php:53
+msgid "Traslado"
+msgstr "Transfer"
+
+#: components/patterns/institutional/transfers.php:56
+msgid "Servicio privado"
+msgstr "Private service"
+
+#: components/patterns/institutional/transfers.php:60
+msgid "Solicitar cotización"
+msgstr "Request a quote"
+
+#: components/patterns/institutional/transfers.php:97
+msgid "vehículos"
+msgstr "vehicles"
+
+#: components/patterns/institutional/transfers.php:99
+msgid "Flota"
+msgstr "Fleet"
+
+#: components/patterns/package/consult-panel.php:9
+#: inc/data/institutional.php:161
+msgid "Cotización personalizada"
+msgstr "Personalized quote"
+
+#: components/patterns/package/consult-panel.php:10
+msgid "Las opciones de hotel y la tarifa dependen de la fecha y la cantidad de personas."
+msgstr "Hotel options and rates depend on the date and number of people."
+
+#: components/patterns/package/consult-panel.php:12
+msgid "Sin compromiso. Te ayudamos a elegir la mejor opción."
+msgstr "No commitment. We'll help you choose the best option."
+
+#: components/patterns/package/consult-panel.php:22
+#: inc/data/institutional.php:164
+msgid "Respuesta a la brevedad"
+msgstr "Quick reply"
+
+#: components/patterns/package/consult-panel.php:23
+msgid "Asesoramiento local"
+msgstr "Local advice"
+
+#: components/patterns/package/consult-panel.php:26
+msgid "Consultar disponibilidad"
+msgstr "Check availability"
+
+#: components/patterns/catalog/pagination.php:23
+#: components/patterns/package/content.php:29
+#: components/patterns/tour/content.php:27
+#: inc/data/packages.php:243
+#: single-bodegas.php:18
+msgid "Ver más"
+msgstr "See more"
+
+#: components/patterns/package/content.php:29
+#: components/patterns/package/content.php:56
+#: components/patterns/tour/content.php:28
+#: single-bodegas.php:18
+msgid "Ver menos"
+msgstr "See less"
+
+#: components/patterns/package/content.php:32
+msgid "Una escapada completa"
+msgstr "A complete getaway"
+
+#: components/patterns/package/content.php:39
+#: components/patterns/tour/content.php:78
+msgid "Paso a paso"
+msgstr "Step by step"
+
+#. translators: %s: paquete
+#: components/patterns/package/content.php:39
+#, php-format
+msgid "Así se vive %s."
+msgstr "This is how you experience %s."
+
+#: components/patterns/package/content.php:102
+#: components/patterns/tour/content.php:50
+msgid "Todo lo esencial"
+msgstr "All the essentials"
+
+#: components/patterns/package/content.php:102
+msgid "Qué incluye el paquete."
+msgstr "What the package includes."
+
+#: components/patterns/package/content.php:104
+#: components/patterns/tour/content.php:54
+#: inc/data/tour-detail.php:129
+msgid "Incluido"
+msgstr "Included"
+
+#: components/patterns/package/content.php:104
+#: components/patterns/tour/content.php:64
+#: inc/data/tour-detail.php:130
+msgid "No incluido"
+msgstr "Not included"
+
+#: components/patterns/package/content.php:125
+msgid "Antes de viajar"
+msgstr "Before you travel"
+
+#: components/patterns/package/content.php:125
+msgid "Información útil."
+msgstr "Useful information."
+
+#: components/patterns/package/content.php:136
+#: components/patterns/tour/content.php:103
+msgid "Cambios de planes"
+msgstr "Change of plans"
+
+#: components/patterns/package/content.php:136
+#: components/patterns/tour/content.php:103
+msgid "Política de cancelación."
+msgstr "Cancellation policy."
+
+#. translators: %s nombre del sitio
+#: components/patterns/site-footer.php:25
+#: components/patterns/site-header-checkout.php:14
+#: components/patterns/site-header.php:60
+#, php-format
+msgid "%s, inicio"
+msgstr "%s, home"
+
+#: components/patterns/site-footer.php:61
+msgid "Ver todos"
+msgstr "See all"
+
+#: components/patterns/site-footer.php:62
+msgid "Botón de arrepentimiento"
+msgstr "Regret button"
+
+#: components/patterns/site-footer.php:68
+msgid "Asociaciones"
+msgstr "Partners"
+
+#: components/patterns/home/destinations.php:18
+#: components/patterns/site-footer.php:84
+msgid "Otros destinos"
+msgstr "Other destinations"
+
+#: components/patterns/site-header-checkout.php:20
+#: components/patterns/site-header-hotel.php:32
+#: components/patterns/site-header.php:46
+msgid "Hablá con un experto local"
+msgstr "Talk to a local expert"
+
+#. translators: %s: hotel
+#: components/patterns/site-header-hotel.php:17
+#, php-format
+msgid "%s, volver a la página del hotel"
+msgstr "%s, back to the hotel page"
+
+#: components/patterns/site-header-hotel.php:20
+msgid ", volver a la página del hotel"
+msgstr ", back to the hotel page"
+
+#. translators: %d cantidad de ítems
+#: components/patterns/site-header-hotel.php:44
+#: components/patterns/site-header.php:121
+#, php-format
+msgid "Carrito, %d ítem"
+msgid_plural "Carrito, %d ítems"
+msgstr[0] "Cart, %d item"
+msgstr[1] "Cart, %d items"
+
+#: components/patterns/site-header.php:31
+msgid "Clima y contacto rápido"
+msgstr "Weather and quick contact"
+
+#: components/patterns/site-header.php:71
+msgid "Principal"
+msgstr "Main"
+
+#. translators: %s ítem
+#: components/patterns/site-header.php:85
+#, php-format
+msgid "Submenú de %s"
+msgstr "%s submenu"
+
+#: components/patterns/site-header.php:112
+#: components/patterns/site-header.php:164
+#: inc/data/home.php:160
+msgid "Contactar un asesor"
+msgstr "Contact an advisor"
+
+#: components/patterns/site-header.php:133
+#: components/patterns/site-header.php:134
+msgid "Abrir menú"
+msgstr "Open menu"
+
+#: components/patterns/site-header.php:135
+msgid "Cerrar menú"
+msgstr "Close menu"
+
+#: components/patterns/site-header.php:143
+msgid "Navegación móvil"
+msgstr "Mobile navigation"
+
+#. translators: %s: tipo de persona
+#: components/patterns/tour/booking.php:13
+msgid "Reservá tu lugar"
+msgstr "Book your spot"
+
+#. translators: %s: tipo de persona
+#: components/patterns/tour/booking.php:13
+msgid "Consulta por el tour"
+msgstr "Inquire about the tour"
+
+#: components/patterns/tour/booking.php:16
+#: components/primitives/tour-banner.php:17
+#: components/primitives/tour-card.php:68
+msgid "Consultar precio"
+msgstr "Ask for price"
+
+#: components/patterns/tour/booking.php:26
+msgid "Las salidas están sujetas a disponibilidad y condiciones climáticas."
+msgstr "Departures are subject to availability and weather conditions."
+
+#: components/primitives/payment-logos.php:19
+msgid "Medios de pago aceptados"
+msgstr "Accepted payment methods"
+
+#. translators: %s: precio
+#: components/patterns/tour/booking.php:33
+#: inc/data/packages.php:92
+#: inc/data/wineries.php:168
+msgid "Te respondemos a la brevedad y te ayudamos a que tu experiencia en Mendoza sea increíble."
+msgstr "We'll reply shortly and help make your experience in Mendoza amazing."
+
+#: components/patterns/tour/booking.php:50
+msgid "Reservar Ahora"
+msgstr "Book now"
+
+#: components/patterns/tour/booking.php:50
+msgid "Consultar"
+msgstr "Ask"
+
+#: components/patterns/package/content.php:15
+#: components/patterns/tour/content.php:12
+#: inc/data/packages.php:129
+msgid "Incluye"
+msgstr "Includes"
+
+#: components/patterns/package/content.php:14
+#: components/patterns/tour/content.php:13
+msgid "Itinerario"
+msgstr "Itinerary"
+
+#: components/patterns/package/content.php:16
+#: components/patterns/tour/content.php:14
+msgid "Información"
+msgstr "Information"
+
+#: components/patterns/tour/content.php:17
+#: inc/data/institutional.php:289
+msgid "Preguntas frecuentes"
+msgstr "FAQ"
+
+#: components/patterns/package/content.php:17
+#: components/patterns/tour/content.php:16
+msgid "Políticas de cancelación"
+msgstr "Cancellation policies"
+
+#: components/patterns/tour/content.php:31
+msgid "Contenido del tour"
+msgstr "Tour contents"
+
+#: components/patterns/tour/content.php:43
+msgid "La experiencia"
+msgstr "The experience"
+
+#: components/patterns/tour/content.php:50
+msgid "Qué incluye la experiencia."
+msgstr "What the experience includes."
+
+#: components/patterns/tour/content.php:78
+msgid "Así se vive la experiencia."
+msgstr "This is how you live the experience."
+
+#: components/patterns/tour/content.php:92
+msgid "Información adicional."
+msgstr "Additional information."
+
+#: components/patterns/tour/content.php:110
+#: inc/data/home.php:216
+msgid "Lo que querés saber"
+msgstr "What you want to know"
+
+#: components/patterns/tour/content.php:110
+msgid "Preguntas frecuentes."
+msgstr "Frequently asked questions."
+
+#: components/patterns/home/reviews.php:45
+#: components/patterns/tour/content.php:130
+msgid "Reseñas"
+msgstr "Reviews"
+
+#: components/patterns/tour/content.php:130
+#: inc/data/tour-detail.php:199
+msgid "Lo que cuentan nuestros clientes"
+msgstr "What our customers say"
+
+#. translators: %d: estrellas
+#: components/patterns/tour/content.php:137
+#, php-format
+msgid "%d de 5 estrellas"
+msgstr "%d out of 5 stars"
+
+#: components/patterns/tour/facts.php:8
+msgid "Datos del tour"
+msgstr "Tour details"
+
+#: components/patterns/tour/content-lightbox.php:13
+#: components/patterns/tour/gallery-dialog.php:16
+msgid "Cerrar galería"
+msgstr "Close gallery"
+
+#: components/patterns/tour/content-lightbox.php:16
+#: components/patterns/tour/gallery-dialog.php:19
+msgid "Foto anterior"
+msgstr "Previous photo"
+
+#: components/patterns/tour/content-lightbox.php:18
+#: components/patterns/tour/gallery-dialog.php:40
+msgid "Foto siguiente"
+msgstr "Next photo"
+
+#. translators: 1: número de foto, 2: total, 3: tour
+#: components/patterns/tour/gallery.php:31
+#, php-format
+msgid "Ver foto %1$d de %2$d de %3$s"
+msgstr "View photo %1$d of %2$d of %3$s"
+
+#. translators: %s: tour
+#: components/patterns/tour/gallery.php:40
+#, php-format
+msgid "Ver video de %s"
+msgstr "Watch video of %s"
+
+#: components/patterns/tour/gallery.php:46
+msgid "Ver todas las fotos"
+msgstr "See all photos"
+
+#: components/patterns/tour/header.php:37
+msgid "Compartir este tour"
+msgstr "Share this tour"
+
+#: components/patterns/tour/header.php:40
+msgid "Copiar enlace de este tour"
+msgstr "Copy link to this tour"
+
+#: components/patterns/tour/related.php:10
+msgid "Otras experiencias que pueden interesarte."
+msgstr "Other experiences you may like."
+
+#: components/patterns/tour/upsell-dialog.php:13
+msgid "Cerrar recomendaciones"
+msgstr "Close recommendations"
+
+#: components/patterns/tour/upsell-dialog.php:14
+msgid "Tu viaje puede seguir creciendo"
+msgstr "Your trip can keep growing"
+
+#: components/patterns/tour/upsell-dialog.php:15
+msgid "Sumá otra experiencia a Mendoza."
+msgstr "Add another experience in Mendoza."
+
+#. translators: %s: tour
+#: components/patterns/tour/upsell-dialog.php:19
+#, php-format
+msgid "%s ya está en tu reserva. Si querés, aprovechá el mismo viaje para descubrir algo más."
+msgstr "%s is already in your booking. If you like, make the most of the same trip to discover something else."
+
+#: components/patterns/tour/upsell-dialog.php:28
+msgid "Seguir explorando"
+msgstr "Keep exploring"
+
+#: components/patterns/tour/upsell-dialog.php:29
+msgid "Continuar con la reserva"
+msgstr "Continue with booking"
+
+#: components/patterns/winery/archive.php:17
+msgid "Bodegas por zona"
+msgstr "Wineries by area"
+
+#: components/patterns/winery/archive.php:27
+#: inc/data/wineries.php:67
+#: inc/data/wineries.php:152
+msgid "Bodegas"
+msgstr "Wineries"
+
+#: components/patterns/winery/archive.php:35
+msgid "Todavía no hay bodegas en esta zona."
+msgstr "No wineries in this area yet."
+
+#: components/patterns/winery/archive.php:36
+msgid "Ver todas las bodegas"
+msgstr "See all wineries"
+
+#: components/primitives/breadcrumb.php:11
+msgid "Ruta de navegación"
+msgstr "Breadcrumb"
+
+#. translators: %s: qué se desplaza (ej. vehículos)
+#: components/primitives/carousel-controls.php:11
+#, php-format
+msgid "Ver %s anteriores"
+msgstr "See previous %s"
+
+#. translators: %s: qué se desplaza
+#: components/primitives/carousel-controls.php:14
+#, php-format
+msgid "Ver %s siguientes"
+msgstr "See next %s"
+
+#: components/primitives/package-card.php:13
+#: inc/data/packages.php:141
+msgid "Paquete"
+msgstr "Package"
+
+#: components/primitives/package-card.php:19
+msgid "Ver paquete"
+msgstr "See package"
+
+#: header.php:17
+msgid "Ir al contenido"
+msgstr "Skip to content"
+
+#: inc/compat/woocommerce.php:34
+msgid "Apellido"
+msgstr "Last name"
+
+#: inc/compat/woocommerce.php:37
+msgid "Email de contacto"
+msgstr "Contact email"
+
+#: inc/compat/woocommerce.php:38
+msgid "Teléfono"
+msgstr "Phone"
+
+#: inc/compat/woocommerce.php:60
+msgid "Confirmar y pagar"
+msgstr "Confirm and pay"
+
+#: inc/data/blog.php:51
+msgid "Inspiración"
+msgstr "Inspiration"
+
+#: inc/data/blog.php:129
+#: inc/data/blog.php:191
+#: inc/data/catalog.php:224
+#: inc/data/hotels.php:132
+#: inc/data/hotels.php:165
+#: inc/data/institutional.php:135
+#: inc/data/institutional.php:202
+#: inc/data/institutional.php:275
+#: inc/data/institutional.php:339
+#: inc/data/institutional.php:356
+#: inc/data/packages.php:72
+#: inc/data/packages.php:137
+#: inc/data/tour-detail.php:168
+#: inc/data/wineries.php:66
+#: inc/data/wineries.php:151
+msgid "Inicio"
+msgstr "Home"
+
+#: inc/data/blog.php:130
+#: inc/data/blog.php:192
+msgid "Blog"
+msgstr "Blog"
+
+#: inc/data/blog.php:155
+msgid "Explorá Mendoza con Lauke"
+msgstr "Explore Mendoza with Lauke"
+
+#: inc/data/blog.php:156
+msgid "Mendoza, para seguir descubriendo."
+msgstr "Mendoza, to keep discovering."
+
+#: inc/data/blog.php:172
+msgid "Páginas del blog"
+msgstr "Blog pages"
+
+#: inc/data/blog.php:195
+msgid "Conocé Mendoza"
+msgstr "Discover Mendoza"
+
+#: inc/data/blog.php:205
+msgid "Desde Lauke desarrollamos experiencias turísticas personalizadas en Mendoza, con un enfoque centrado en la calidad del servicio, la innovación y la atención a los detalles. Nos especializamos en diseñar tours a medida, combinando enoturismo, aventura y paisajes únicos, adaptándonos a las necesidades de cada viajero o empresa."
+msgstr "At Lauke we create personalized tourism experiences in Mendoza, focused on service quality, innovation and attention to detail. We specialize in designing tailor-made tours that combine wine tourism, adventure and unique landscapes, adapting to the needs of every traveler or company."
+
+#: inc/data/blog.php:209
+msgid "Gente de acá"
+msgstr "Locals"
+
+#: inc/data/blog.php:210
+msgid "Te acompañamos."
+msgstr "We're with you."
+
+#: inc/data/blog.php:211
+msgid "Descubrí Mendoza con el asesoramiento de quienes la conocemos."
+msgstr "Discover Mendoza with advice from people who know it."
+
+#: inc/data/blog.php:212
+msgid "Explorar Tours"
+msgstr "Explore tours"
+
+#: inc/data/blog.php:213
+#: inc/data/institutional.php:145
+msgid "Hablar por WhatsApp"
+msgstr "Chat on WhatsApp"
+
+#: inc/data/catalog.php:220
+msgid "Tours en Mendoza"
+msgstr "Tours in Mendoza"
+
+#: inc/data/catalog.php:217
+#: inc/data/catalog.php:221
+msgid "Encontrá tu próxima experiencia. Vinos, montañas y aventuras. Elegí cómo querés vivir Mendoza."
+msgstr "Find your next experience. Wine, mountains and adventure. Choose how you want to experience Mendoza."
+
+#: inc/data/catalog.php:226
+#: inc/data/catalog.php:233
+#: inc/data/institutional.php:230
+msgid "Tours"
+msgstr "Tours"
+
+#: inc/data/catalog.php:248
+msgid "Alquiler de auto"
+msgstr "Car rental"
+
+#: inc/data/catalog.php:249
+msgid "Tours de vino"
+msgstr "Wine Tours"
+
+#: inc/data/catalog.php:250
+msgid "Tours de aventura"
+msgstr "Adventure Tours"
+
+#: components/patterns/account/review-form.php:47
+#: inc/data/checkout.php:27
+msgid "Tu experiencia"
+msgstr "Your experience"
+
+#: inc/data/checkout.php:28
+msgid "Contacto y pago"
+msgstr "Contact and payment"
+
+#. translators: %s: tipo de persona
+#: components/patterns/tour/booking.php:12
+#: inc/data/checkout.php:29
+msgid "Viajeros"
+msgstr "Travelers"
+
+#: inc/data/checkout.php:30
+msgid "Listo"
+msgstr "Done"
+
+#. translators: %d: cantidad de personas
+#: inc/data/checkout.php:75
+#, php-format
+msgid "%d persona"
+msgid_plural "%d personas"
+msgstr[0] "%d person"
+msgstr[1] "%d people"
+
+#. translators: %s: código de cupón
+#: inc/data/checkout.php:164
+#: inc/data/checkout.php:190
+#, php-format
+msgid "Cupón %s"
+msgstr "Coupon %s"
+
+#: inc/data/checkout.php:196
+msgid "Descuento"
+msgstr "Discount"
+
+#: components/patterns/tour/booking.php:84
+#: inc/data/chrome.php:146
+#: inc/data/institutional.php:357
+#: inc/data/institutional.php:360
+msgid "Medios de pago"
+msgstr "Means of payment"
+
+#. translators: %s número de legajo
+#. translators: %s: número de legajo
+#: inc/data/chrome.php:164
+#: inc/data/voucher.php:89
+#, php-format
+msgid "EVT Legajo N° %s"
+msgstr "EVT License No. %s"
+
+#: inc/data/contact.php:27
+msgid "Al enviar aceptás que te contactemos para responder esta consulta."
+msgstr "By submitting, you agree that we may contact you to answer this inquiry."
+
+#: inc/data/contact.php:38
+msgid "Email de reservas"
+msgstr "Bookings email"
+
+#: inc/data/contact.php:39
+msgid "Email de administración"
+msgstr "Administration email"
+
+#: inc/data/contact.php:40
+msgid "Teléfono / WhatsApp"
+msgstr "Phone / WhatsApp"
+
+#: inc/data/contact.php:41
+msgid "Visitanos"
+msgstr "Visit us"
+
+#: inc/data/contact.php:45
+msgid "¡Hola! Quiero coordinar una llamada."
+msgstr "Hi! I'd like to schedule a call."
+
+#: inc/data/contact.php:50
+msgid "Escribinos"
+msgstr "Write to us"
+
+#: inc/data/contact.php:51
+msgid "Contanos cómo podemos ayudarte"
+msgstr "Tell us how we can help you"
+
+#: inc/data/contact.php:52
+msgid "Completá el formulario y te responderemos a la brevedad."
+msgstr "Fill in the form and we'll get back to you shortly."
+
+#: inc/data/contact.php:56
+msgid "Contacto directo"
+msgstr "Direct contact"
+
+#: inc/data/contact.php:57
+msgid "También podés escribirnos"
+msgstr "You can also write to us"
+
+#: inc/data/contact.php:60
+#: inc/data/home.php:165
+#: inc/data/institutional.php:177
+msgid "Atención personalizada"
+msgstr "Personalized service"
+
+#: inc/data/contact.php:61
+msgid "Te responde un equipo que conoce Mendoza y puede ayudarte a planificar cada etapa."
+msgstr "A team that knows Mendoza will answer and help you plan every stage."
+
+#: inc/data/contact.php:65
+msgid "Hablemos de tu viaje"
+msgstr "Let's talk about your trip"
+
+#: inc/data/contact.php:66
+msgid "Estamos para ayudarte"
+msgstr "We're here to help"
+
+#: inc/data/contact.php:67
+msgid "Contanos qué querés vivir en Mendoza. Nuestro equipo local te responde con información clara y una propuesta pensada para vos."
+msgstr "Tell us what you want to experience in Mendoza. Our local team will reply with clear information and a proposal designed for you."
+
+#: inc/data/contact.php:71
+msgid "Una charla, sin vueltas"
+msgstr "A straightforward chat"
+
+#: inc/data/contact.php:72
+msgid "¿Preferís hablar?"
+msgstr "Prefer to talk?"
+
+#: inc/data/contact.php:73
+msgid "Coordiná una llamada con una persona de nuestro equipo y resolvé tus dudas antes de viajar."
+msgstr "Schedule a call with someone from our team and clear up your questions before you travel."
+
+#: inc/data/contact.php:74
+msgid "Agendar una llamada"
+msgstr "Schedule a call"
+
+#: inc/data/home.php:34
+#: inc/data/institutional.php:233
+msgid "Traslados"
+msgstr "Transfers"
+
+#: inc/data/home.php:148
+msgid "+900 reviews en Google"
+msgstr "900+ Google reviews"
+
+#: inc/data/home.php:157
+msgid "Entre bodegas, montañas y aventuras. Elegí tu experiencia. Te acompañamos."
+msgstr "Wineries, mountains and adventure. Choose your experience. We're with you."
+
+#: inc/data/home.php:159
+msgid "Encontrá tu próximo tour"
+msgstr "Find your next tour"
+
+#: inc/data/home.php:163
+msgid "Somos locales"
+msgstr "We are local"
+
+#: inc/data/home.php:163
+msgid "Somos mendocinos, sabemos qué sugerirte."
+msgstr "We're from Mendoza, we know what to recommend."
+
+#: inc/data/home.php:164
+msgid "Experiencias inolvidables"
+msgstr "Unforgettable experiences"
+
+#: inc/data/home.php:164
+msgid "Diseñamos tu estadía para que sea especial."
+msgstr "We design your stay to make it special."
+
+#: inc/data/home.php:165
+msgid "Reservá online o contá con nuestra ayuda."
+msgstr "Book online or count on our help."
+
+#: inc/data/home.php:168
+msgid "Mendoza, a tu manera"
+msgstr "Mendoza, your way"
+
+#: inc/data/home.php:170
+msgid "Vos elegís el plan. Nosotros conocemos el camino."
+msgstr "You choose the plan. We know the way."
+
+#: inc/data/home.php:174
+msgid "Salí a descubrir"
+msgstr "Go discover"
+
+#: inc/data/home.php:175
+msgid "Tu próximo recuerdo empieza acá."
+msgstr "Your next memory starts here."
+
+#: inc/data/home.php:176
+msgid "Tours de temporada en Mendoza, elegidos por quienes la conocemos."
+msgstr "Seasonal tours in Mendoza, chosen by people who know it."
+
+#: inc/data/home.php:236
+msgid "Antes de venir"
+msgstr "Before you come"
+
+#: inc/data/home.php:237
+msgid "Mendoza empieza a sorprenderte."
+msgstr "Mendoza starts to surprise you."
+
+#: inc/data/home.php:238
+msgid "Ideas y consejos para planear tu próxima visita."
+msgstr "Ideas and tips to plan your next visit."
+
+#: inc/data/home.php:239
+msgid "Descubrí más de Mendoza"
+msgstr "Discover more of Mendoza"
+
+#: inc/data/home.php:243
+msgid "Nos vemos en Mendoza"
+msgstr "See you in Mendoza"
+
+#: inc/data/home.php:244
+msgid "El próximo recuerdo puede empezar hoy."
+msgstr "Your next memory can start today."
+
+#: inc/data/home.php:246
+#: inc/data/institutional.php:256
+msgid "Encontrá tu experiencia"
+msgstr "Find your experience"
+
+#: inc/data/home.php:247
+msgid "Hablá con un especialista"
+msgstr "Talk to a specialist"
+
+#: inc/data/hotels.php:114
+msgid "Mendoza, Argentina"
+msgstr "Mendoza, Argentina"
+
+#: inc/data/hotels.php:136
+msgid "Tu lugar en Mendoza."
+msgstr "Your place in Mendoza."
+
+#: inc/data/hotels.php:137
+msgid "Elegí dónde querés descansar entre una experiencia y la próxima."
+msgstr "Choose where to rest between one experience and the next."
+
+#: inc/data/hotels.php:141
+#: inc/data/packages.php:83
+#: inc/data/packages.php:90
+#: inc/data/wineries.php:90
+msgid "Armemos tu próximo viaje"
+msgstr "Let's plan your next trip"
+
+#: inc/data/hotels.php:142
+msgid "Encontrá tu alojamiento ideal"
+msgstr "Find your ideal accommodation"
+
+#: inc/data/hotels.php:143
+#: inc/data/packages.php:85
+#: inc/data/wineries.php:92
+msgid "Contanos qué tenés en mente. Te ayudamos a encontrar tu experiencia en Mendoza."
+msgstr "Tell us what you have in mind. We'll help you find your experience in Mendoza."
+
+#. translators: %s: hotel
+#: inc/data/hotels.php:157
+#, php-format
+msgid "Quiero consultar por %s."
+msgstr "I'd like to ask about %s."
+
+#: inc/data/hotels.php:169
+msgid "Hotel · Mendoza"
+msgstr "Hotel · Mendoza"
+
+#: inc/data/hotels.php:172
+msgid "Compartir este hotel"
+msgstr "Share this hotel"
+
+#: inc/data/hotels.php:173
+msgid "Copiar enlace de este hotel"
+msgstr "Copy link to this hotel"
+
+#: inc/data/hotels.php:176
+msgid "Datos del hotel"
+msgstr "Hotel details"
+
+#: inc/data/hotels.php:177
+msgid "Dirección"
+msgstr "Address"
+
+#: inc/data/hotels.php:180
+msgid "Tu estadía"
+msgstr "Your stay"
+
+#: inc/data/hotels.php:181
+msgid "Consultá por tu estadía"
+msgstr "Ask about your stay"
+
+#: inc/data/hotels.php:182
+msgid "Te ayudamos con fechas, tarifas y disponibilidad."
+msgstr "We'll help you with dates, rates and availability."
+
+#: inc/data/hotels.php:185
+msgid "Ver habitaciones"
+msgstr "See rooms"
+
+#: inc/data/hotels.php:225
+msgid "Viajá mejor, pagá menos"
+msgstr "Travel Better, Pay Less"
+
+#: inc/data/hotels.php:227
+msgid "Beneficios exclusivos para huéspedes"
+msgstr "Exclusive Benefits for Guests"
+
+#: inc/data/hotels.php:227
+msgid "Accedé a precios especiales solo por alojarte en este hotel"
+msgstr "Get special rates just for staying at this hotel"
+
+#: inc/data/hotels.php:228
+msgid "Pagá menos en tus experiencias"
+msgstr "Pay Less for Your Experiences"
+
+#: inc/data/hotels.php:228
+msgid "Descuentos reales en tours, traslados y actividades seleccionadas."
+msgstr "Real discounts on tours, transfers, and select activities."
+
+#: inc/data/hotels.php:229
+msgid "Precios no disponibles online"
+msgstr "Prices not available online"
+
+#: inc/data/hotels.php:229
+msgid "Tarifas negociadas directamente con el hotel. Mejor precio garantizado."
+msgstr "Rates negotiated directly with the hotel. Best price guaranteed."
+
+#: inc/data/hotels.php:232
+msgid "Actividades disponibles"
+msgstr "Available Activities"
+
+#. translators: %s: nombre
+#: inc/data/institutional.php:54
+#, php-format
+msgid "Retrato de %s"
+msgstr "Portrait of %s"
+
+#: inc/data/institutional.php:99
+msgid "Aeropuerto y ciudad"
+msgstr "Airport and city"
+
+#: inc/data/institutional.php:100
+msgid "Traslados desde y hacia el aeropuerto de Mendoza, coordinados con tu horario de llegada o partida."
+msgstr "Transfers to and from Mendoza Airport, coordinated with your arrival or departure time."
+
+#: inc/data/institutional.php:102
+msgid "Aeropuerto de Mendoza"
+msgstr "Mendoza Airport"
+
+#: inc/data/institutional.php:105
+#: inc/data/institutional.php:108
+#: inc/data/wineries.php:81
+msgid "Bodegas de Mendoza"
+msgstr "Mendoza wineries"
+
+#: inc/data/institutional.php:106
+msgid "Transporte privado para visitar las mejores bodegas de la región con comodidad y sin preocuparte por el camino."
+msgstr "Private transportation to visit the region's best wineries comfortably, without worrying about the road."
+
+#: inc/data/institutional.php:111
+msgid "Mendoza · Santiago"
+msgstr "Mendoza · Santiago"
+
+#: inc/data/institutional.php:112
+msgid "Traslados privados entre Mendoza y Santiago de Chile, adaptados a las necesidades de cada viaje."
+msgstr "Private transfers between Mendoza and Santiago de Chile, adapted to the needs of each trip."
+
+#: inc/data/institutional.php:114
+msgid "Santiago de Chile"
+msgstr "Santiago de Chile"
+
+#: inc/data/institutional.php:130
+msgid "La cotización y el vehículo quedan sujetos a disponibilidad."
+msgstr "The quote and vehicle are subject to availability."
+
+#: inc/data/institutional.php:136
+msgid "Traslados privados"
+msgstr "Private transfers"
+
+#: inc/data/institutional.php:139
+msgid "Tu viaje empieza en el camino"
+msgstr "Your trip starts on the road"
+
+#: inc/data/institutional.php:140
+msgid "Traslados privados en Mendoza"
+msgstr "Private transfers in Mendoza"
+
+#: inc/data/institutional.php:141
+msgid "Desde el aeropuerto, por la ciudad, entre bodegas o hasta Santiago de Chile. Coordinamos cada recorrido para que viajes con seguridad, puntualidad y confort."
+msgstr "From the airport, around the city, between wineries or all the way to Santiago de Chile. We coordinate every route so you travel safely, on time and in comfort."
+
+#: inc/data/institutional.php:143
+msgid "Te esperamos en Mendoza"
+msgstr "We look forward to seeing you in Mendoza"
+
+#: inc/data/institutional.php:143
+msgid "Un servicio coordinado de principio a fin."
+msgstr "A service coordinated from start to finish."
+
+#: inc/data/institutional.php:144
+msgid "Cotizar mi traslado"
+msgstr "Get a quote for my transfer"
+
+#: inc/data/institutional.php:155
+msgid "Elegí tu recorrido"
+msgstr "Choose your route"
+
+#: inc/data/institutional.php:156
+msgid "¿A dónde te llevamos?"
+msgstr "Where can we take you?"
+
+#: inc/data/institutional.php:157
+msgid "Servicios flexibles para resolver cada etapa de tu viaje."
+msgstr "Flexible services for every stage of your trip."
+
+#: inc/data/institutional.php:162
+msgid "Contanos tu recorrido"
+msgstr "Tell us your route"
+
+#: inc/data/institutional.php:163
+msgid "Completá los datos principales y nuestro equipo te ayuda a elegir el vehículo y la opción más conveniente."
+msgstr "Fill in the main details and our team will help you choose the vehicle and the most convenient option."
+
+#: inc/data/institutional.php:164
+msgid "Asesoramiento de un equipo local"
+msgstr "Advice from a local team"
+
+#: inc/data/institutional.php:164
+msgid "Sin compromiso"
+msgstr "No commitment"
+
+#: inc/data/institutional.php:168
+msgid "Viajá con comodidad"
+msgstr "Travel in comfort"
+
+#: inc/data/institutional.php:169
+msgid "Conocé nuestra flota"
+msgstr "Meet our fleet"
+
+#: inc/data/institutional.php:171
+msgid "La reserva garantiza un vehículo de la categoría correspondiente, sujeto a disponibilidad de la agencia."
+msgstr "The booking guarantees a vehicle of the corresponding category, subject to the agency's availability."
+
+#: inc/data/institutional.php:174
+msgid "Viajá tranquilo"
+msgstr "Travel with peace of mind"
+
+#: inc/data/institutional.php:175
+msgid "Por qué elegir Lauke"
+msgstr "Why choose Lauke"
+
+#: inc/data/institutional.php:177
+msgid "Adaptamos el servicio a las necesidades específicas de cada viaje."
+msgstr "We adapt the service to the specific needs of each trip."
+
+#: inc/data/institutional.php:178
+msgid "Puntualidad garantizada"
+msgstr "Punctuality guaranteed"
+
+#: inc/data/institutional.php:178
+msgid "Coordinamos horarios precisos para que llegues a destino a tiempo."
+msgstr "We coordinate precise schedules so you arrive on time."
+
+#: inc/data/institutional.php:179
+msgid "Comodidad asegurada"
+msgstr "Comfort assured"
+
+#: inc/data/institutional.php:179
+msgid "Viajá sin preocupaciones en vehículos modernos."
+msgstr "Travel worry-free in modern vehicles."
+
+#: inc/data/institutional.php:180
+msgid "Conductores profesionales"
+msgstr "Professional drivers"
+
+#: inc/data/institutional.php:180
+msgid "Un equipo preparado para ofrecer seguridad y confianza en cada trayecto."
+msgstr "A team ready to provide safety and trust on every ride."
+
+#: inc/data/institutional.php:181
+msgid "Asistencia integral"
+msgstr "Comprehensive assistance"
+
+#: inc/data/institutional.php:181
+msgid "Estamos disponibles para acompañarte antes y durante el traslado."
+msgstr "We're available to assist you before and during your transfer."
+
+#: inc/data/institutional.php:182
+msgid "Precio competitivo"
+msgstr "Competitive pricing"
+
+#: inc/data/institutional.php:182
+msgid "Tarifas claras con una buena relación entre servicio y valor."
+msgstr "Clear rates with good value for the service."
+
+#: inc/data/institutional.php:187
+msgid "Nos ocupamos del camino"
+msgstr "We take care of the road"
+
+#: inc/data/institutional.php:188
+msgid "Tu traslado, resuelto antes de llegar"
+msgstr "Your transfer, sorted before you arrive"
+
+#: inc/data/institutional.php:189
+msgid "Decinos cuándo y a dónde viajás. Nosotros coordinamos el resto."
+msgstr "Tell us when and where you're traveling. We'll coordinate the rest."
+
+#: inc/data/institutional.php:190
+msgid "Cotizar traslado"
+msgstr "Get a transfer quote"
+
+#: inc/data/institutional.php:203
+#: inc/data/institutional.php:206
+msgid "Quiénes somos"
+msgstr "About us"
+
+#: inc/data/institutional.php:205
+msgid "Acerca de Lauke"
+msgstr "About Lauke"
+
+#: inc/data/institutional.php:208
+msgid "Somos Lauke Tours, una empresa nacida en Mendoza con una idea clara: hacer que viajar sea simple, inspirador y auténtico."
+msgstr "We are Lauke Tours, a company born in Mendoza with a clear idea: make travel simple, inspiring and authentic."
+
+#: inc/data/institutional.php:209
+msgid "Diseñamos experiencias que conectan a las personas con los paisajes, sabores y culturas de cada destino. Lo hacemos con pasión, compromiso y una mirada local que valora los pequeños detalles."
+msgstr "We design experiences that connect people with the landscapes, flavors and cultures of each destination. We do it with passion, commitment and a local perspective that values the small details."
+
+#: inc/data/institutional.php:210
+msgid "Hoy estamos en Mendoza, Bariloche y Ushuaia, y seguimos creciendo con una convicción: cada viaje puede ser inolvidable si se lo vive con cercanía y confianza. Por eso, pensamos cada servicio para que vos solo tengas que disfrutar."
+msgstr "Today we're in Mendoza, Bariloche and Ushuaia, and we keep growing with one conviction: every trip can be unforgettable when it's lived with closeness and trust. That's why we design every service so all you have to do is enjoy."
+
+#: inc/data/institutional.php:222
+msgid "Nuestra cultura"
+msgstr "Our culture"
+
+#: inc/data/institutional.php:218
+msgid "Una mirada local, para vivir cada destino"
+msgstr "A local perspective, to experience every destination"
+
+#: inc/data/institutional.php:222
+msgid "Somos un equipo joven, curioso y apasionado por el turismo. Creemos que viajar transforma, y trabajamos para que cada experiencia deje una huella positiva. Nos mueve el deseo de compartir lo que amamos de cada destino, con cercanía y atención real a las personas."
+msgstr "We're a young, curious team passionate about tourism. We believe travel transforms, and we work so every experience leaves a positive mark. We're driven by the wish to share what we love about each destination, with closeness and genuine care for people."
+
+#: inc/data/institutional.php:223
+msgid "Nuestra misión"
+msgstr "Our mission"
+
+#: inc/data/institutional.php:223
+msgid "Brindar experiencias turísticas enfocadas en las necesidades de los clientes, destacándonos en el conocimiento del destino, nuestra rapidez de respuesta y asesoramiento confiable."
+msgstr "To provide tourism experiences focused on our customers' needs, standing out for our knowledge of the destination, our quick response and reliable advice."
+
+#: inc/data/institutional.php:224
+msgid "Nuestra visión"
+msgstr "Our vision"
+
+#: inc/data/institutional.php:224
+msgid "Consolidarnos como empresa de turismo en los principales destinos de Argentina."
+msgstr "To establish ourselves as a tourism company in Argentina's main destinations."
+
+#: inc/data/institutional.php:228
+msgid "¿Qué ofrecemos?"
+msgstr "What do we offer?"
+
+#: inc/data/home.php:189
+#: inc/data/institutional.php:231
+#: inc/data/packages.php:73
+#: inc/data/packages.php:77
+#: inc/data/packages.php:138
+msgid "Paquetes"
+msgstr "Packages"
+
+#: inc/data/institutional.php:238
+msgid "Nuestros valores"
+msgstr "Our values"
+
+#: inc/data/institutional.php:240
+msgid "Simpleza"
+msgstr "Simplicity"
+
+#: inc/data/institutional.php:240
+msgid "En Lauke hacemos que lo simple sea un valor. Nos esforzamos por ordenar lo que es complejo, para que todo fluya con claridad: desde cómo se reserva una excursión hasta cómo nos comunicamos entre nosotros. Apostamos a procesos ágiles, respuestas claras y decisiones prácticas, que nos permitan enfocarnos en lo que importa: crear experiencias memorables sin enredos. La simpleza está en cómo trabajamos cada día, en cómo resolvemos y en cómo acompañamos al turista."
+msgstr "At Lauke, we see simplicity as a value. We work to bring order to what's complex so everything flows clearly: from how an excursion is booked to how we communicate with each other. We rely on agile processes, clear answers and practical decisions that let us focus on what matters: creating memorable experiences without complications. Simplicity lies in how we work every day, how we solve problems and how we support every traveler."
+
+#: inc/data/institutional.php:241
+msgid "Colaboración"
+msgstr "Collaboration"
+
+#: inc/data/institutional.php:241
+msgid "En Lauke, colaborar no es solo una forma de trabajar, es una forma de ser. Nos gusta ayudarnos, compartir lo que sabemos y estar disponibles para el otro. Valoramos el compañerismo, la escucha activa y la comunicación abierta. Sabemos que los mejores resultados surgen cuando trabajamos en equipo, en un ambiente de respeto, buena energía y ganas de crecer juntos. La colaboración se vive todos los días, en los pequeños gestos y en los grandes desafíos."
+msgstr "At Lauke, collaborating isn't just a way of working, it's a way of being. We like helping each other, sharing what we know and being there for one another. We value camaraderie, active listening and open communication. We know the best results come when we work as a team, in an environment of respect, good energy and a desire to grow together. Collaboration happens every day, in small gestures and big challenges."
+
+#: inc/data/institutional.php:242
+msgid "Confiabilidad"
+msgstr "Reliability"
+
+#: inc/data/institutional.php:242
+msgid "La confianza se gana con hechos, y en Lauke nos tomamos eso muy en serio. Cumplimos lo que prometemos, respondemos con claridad y actuamos con responsabilidad en cada paso. Conocemos en profundidad los destinos que ofrecemos porque creemos que solo se puede recomendar lo que se conoce. Preferimos decir “no” antes que arriesgar la experiencia de un cliente. Para los turistas, los compañeros y nuestros aliados, ser parte de Lauke es saber que pueden contar con nosotros."
+msgstr "Trust is earned through actions, and at Lauke we take that very seriously. We keep our promises, communicate clearly and act responsibly at every step. We know the destinations we offer in depth because we believe you can only recommend what you know. We'd rather say \"no\" than risk a customer's experience. For travelers, colleagues and partners, being part of Lauke means knowing they can count on us."
+
+#: inc/data/institutional.php:243
+msgid "Vocación de servicio"
+msgstr "Service mindset"
+
+#: inc/data/institutional.php:243
+msgid "Nos gusta servir. En Lauke disfrutamos acompañar a cada turista con calidez, atención y compromiso real. Estamos siempre atentos para escuchar, anticiparnos y resolver lo que haga falta. Nuestra actitud de servicio no es solo hacia quienes nos visitan, también está presente en cómo nos relacionamos internamente: nos cuidamos, nos ayudamos y estamos disponibles para el otro. Respondemos de forma ágil, inmediata y confiable, porque sabemos que cada detalle cuenta en la construcción de una experiencia inolvidable."
+msgstr "We love to serve. At Lauke we enjoy accompanying every traveler with warmth, attention and real commitment. We're always ready to listen, anticipate and solve whatever is needed. Our service attitude isn't only for our visitors; it's also present in how we relate internally: we look after and help each other and are there for one another. We respond quickly, immediately and reliably, because we know every detail counts in building an unforgettable experience."
+
+#: inc/data/institutional.php:247
+msgid "Las personas detrás de cada viaje"
+msgstr "The people behind every trip"
+
+#: inc/data/institutional.php:248
+msgid "Nuestro equipo"
+msgstr "Our team"
+
+#. translators: %s: título del paso
+#. translators: %s: título de la imagen
+#: components/patterns/package/content.php:79
+#: inc/data/packages.php:24
+#: inc/data/packages.php:241
+#, php-format
+msgid "Ampliar imagen: %s"
+msgstr "Enlarge image: %s"
+
+#. translators: %s: título de la imagen
+#: inc/data/packages.php:241
+msgid "Ampliar imagen"
+msgstr "Enlarge image"
+
+#: inc/data/packages.php:78
+msgid "Un viaje, muchas experiencias. Paquetes pensados para disfrutar Mendoza a tu ritmo."
+msgstr "One trip, many experiences. Packages designed to enjoy Mendoza at your own pace."
+
+#: inc/data/packages.php:91
+msgid "Consulta por los paquetes"
+msgstr "Ask about the packages"
+
+#: inc/data/packages.php:128
+#: inc/data/tour-detail.php:137
+msgid "Duración"
+msgstr "Duration"
+
+#. translators: %s: paquete
+#: inc/data/packages.php:158
+#, php-format
+msgid "Armemos tu %s."
+msgstr "Let's plan your %s."
+
+#: inc/data/tour-detail.php:134
+msgid "Tipo de tour"
+msgstr "Type of tour"
+
+#: inc/data/tour-detail.php:135
+msgid "Salidas"
+msgstr "Departures"
+
+#: inc/data/tour-detail.php:136
+msgid "Horario"
+msgstr "Schedule"
+
+#: inc/data/tour-detail.php:138
+msgid "Idiomas"
+msgstr "Languages"
+
+#: inc/data/tour-detail.php:153
+msgid "¿Por qué reservar este tour?"
+msgstr "Why book this tour?"
+
+#: inc/data/tour-detail.php:156
+msgid "¿Qué edades pueden participar?"
+msgstr "What ages can take part?"
+
+#. translators: %s: ubicación
+#: inc/data/tour-detail.php:172
+#, php-format
+msgid "Experiencia · %s"
+msgstr "Experience · %s"
+
+#. translators: %s: ubicación
+#: components/patterns/voucher/document.php:80
+#: inc/data/tour-detail.php:172
+msgid "Experiencia"
+msgstr "Experience"
+
+#: inc/data/tour-detail.php:208
+msgid "Desde · por persona"
+msgstr "From · per person"
+
+#: inc/data/tours.php:124
+#: inc/data/wineries.php:39
+msgid "Armemos tu experiencia"
+msgstr "Let's plan your experience"
+
+#: inc/data/tours.php:124
+#: inc/data/wineries.php:39
+msgid "Desde"
+msgstr "From"
+
+#: inc/data/catalog.php:73
+#: inc/data/home.php:55
+#: inc/data/wineries.php:74
+msgid "Todas"
+msgstr "All"
+
+#. translators: %s: zona
+#: inc/data/wineries.php:83
+#, php-format
+msgid "Bodegas en %s"
+msgstr "Wineries in %s"
+
+#. translators: %s: zona
+#: inc/data/wineries.php:83
+msgid "¡Reservá tu experiencia exclusiva en las mejores bodegas de Mendoza!"
+msgstr "Book your exclusive experience at Mendoza's best wineries!"
+
+#. translators: %s: zona
+#: inc/data/wineries.php:84
+msgid "El vino también cuenta historias."
+msgstr "Wine tells stories too."
+
+#: inc/data/wineries.php:91
+msgid "¿Buscás algo diferente?"
+msgstr "Looking for something different?"
+
+#: inc/data/wineries.php:137
+msgid "Precio"
+msgstr "Price"
+
+#. translators: %s: precio
+#: inc/data/wineries.php:137
+#: inc/data/wineries.php:167
+#, php-format
+msgid "Desde %s"
+msgstr "From %s"
+
+#. translators: %s: precio
+#: inc/data/wineries.php:138
+msgid "Tipos de visita"
+msgstr "Visit types"
+
+#. translators: %s: zona
+#: inc/data/wineries.php:155
+#, php-format
+msgid "Bodega · %s"
+msgstr "Winery · %s"
+
+#. translators: %s: zona
+#: inc/data/wineries.php:155
+msgid "Bodega"
+msgstr "Winery"
+
+#: inc/data/wineries.php:158
+msgid "Compartir esta bodega"
+msgstr "Share this winery"
+
+#: inc/data/wineries.php:159
+msgid "Copiar enlace de esta bodega"
+msgstr "Copy link to this winery"
+
+#: inc/data/wineries.php:166
+msgid "Elegí tu visita"
+msgstr "Choose your visit"
+
+#: index.php:32
+msgid "Todavía no hay contenido para mostrar acá."
+msgstr "There's no content to show here yet."
+
+#: single-bodegas.php:20
+msgid "Qué esperar en tu visita."
+msgstr "What to expect on your visit."
+
+#: single-bodegas.php:31
+msgid "Opciones"
+msgstr "Options"
+
+#. translators: %s: bodega
+#: single-bodegas.php:31
+#, php-format
+msgid "Experiencias en %s."
+msgstr "Experiences in %s."
+
+#: single-bodegas.php:41
+msgid "También podría gustarte."
+msgstr "You might also like."
+
+#: single-hoteles.php:28
+msgid "Sobre el hotel"
+msgstr "About the hotel"
+
+#: single-paquetes.php:24
+msgid "Otros paquetes que te pueden interesar."
+msgstr "Other packages you may like."
+
+#: woocommerce/cart/cart-empty.php:7
+msgid "Tu carrito está vacío."
+msgstr "Your cart is empty."
+
+#: woocommerce/cart/cart-empty.php:8
+msgid "Elegí una experiencia y armá tu viaje a Mendoza."
+msgstr "Choose an experience and plan your trip to Mendoza."
+
+#: woocommerce/cart/cart.php:20
+msgid "Revisá tu experiencia."
+msgstr "Review your experience."
+
+#: woocommerce/cart/cart.php:21
+msgid "Fecha, viajeros y precio en un mismo lugar."
+msgstr "Date, travelers and price in one place."
+
+#: components/patterns/voucher/document.php:85
+#: woocommerce/cart/cart.php:34
+msgid "Fecha:"
+msgstr "Date:"
+
+#: components/patterns/voucher/document.php:86
+#: woocommerce/cart/cart.php:36
+msgid "Viajeros:"
+msgstr "Travelers:"
+
+#: components/patterns/checkout/summary.php:30
+#: woocommerce/cart/cart.php:42
+msgid "Cambiar fecha o viajeros"
+msgstr "Change date or travelers"
+
+#: woocommerce/cart/cart.php:53
+msgid "Seguir sumando tours"
+msgstr "Keep adding tours"
+
+#: woocommerce/cart/cart.php:69
+#: woocommerce/cart/cart.php:75
+msgid "Continuar"
+msgstr "Continue"
+
+#: woocommerce/cart/cart.php:62
+msgid "Cupón de descuento"
+msgstr "Discount coupon"
+
+#: woocommerce/cart/cart.php:63
+msgid "Agregar cupón de descuento"
+msgstr "Add a discount coupon"
+
+#: woocommerce/cart/cart.php:64
+msgid "Activar"
+msgstr "Apply"
+
+#: woocommerce/checkout/form-checkout.php:21
+msgid "¿A nombre de quién reservamos?"
+msgstr "Who's the booking for?"
+
+#: woocommerce/checkout/form-checkout.php:22
+msgid "Primero el contacto de la reserva. Después completás los datos de cada viajero."
+msgstr "First, the booking contact. Then you'll fill in each traveler's details."
+
+#: woocommerce/checkout/payment.php:14
+msgid "Elegí cómo pagar."
+msgstr "Choose how to pay."
+
+#: woocommerce/checkout/review-order.php:19
+msgid "Volver a tu experiencia"
+msgstr "Back to your experience"
+
+#: woocommerce/checkout/thankyou.php:18
+msgid "No pudimos procesar el pago."
+msgstr "We couldn't process the payment."
+
+#: woocommerce/checkout/thankyou.php:19
+msgid "El banco o el medio de pago rechazó la operación. Tu reserva sigue guardada: podés intentar de nuevo o elegir otro medio."
+msgstr "The bank or payment method declined the transaction. Your booking is still saved: you can try again or choose another method."
+
+#: woocommerce/checkout/thankyou.php:20
+msgid "Intentar de nuevo"
+msgstr "Try again"
+
+#. translators: %s: número de reserva
+#: woocommerce/checkout/thankyou.php:47
+msgid "¡Tu próxima experiencia está más cerca!"
+msgstr "Your next experience is getting closer!"
+
+#. translators: %s: número de reserva
+#: woocommerce/checkout/thankyou.php:47
+msgid "Tu reserva quedó registrada."
+msgstr "Your booking has been registered."
+
+#. translators: %s: email
+#: woocommerce/checkout/thankyou.php:53
+#, php-format
+msgid "Te enviamos un email a %s con el enlace para completar los datos de los viajeros cuando quieras."
+msgstr "We sent an email to %s with the link to fill in the travelers' details whenever you like."
+
+#: inc/data/my-bookings.php:293
+#: woocommerce/checkout/thankyou.php:58
+msgid "Pago aprobado"
+msgstr "Payment approved"
+
+#: inc/data/my-bookings.php:293
+#: woocommerce/checkout/thankyou.php:58
+msgid "Pago pendiente de acreditación"
+msgstr "Payment pending confirmation"
+
+#: inc/data/my-bookings.php:295
+#: woocommerce/checkout/thankyou.php:59
+msgid "Viajeros completos"
+msgstr "Travelers complete"
+
+#: inc/data/my-bookings.php:295
+#: woocommerce/checkout/thankyou.php:59
+msgid "Viajeros pendientes"
+msgstr "Travelers pending"
+
+#: components/patterns/account/my-bookings.php:77
+#: woocommerce/checkout/thankyou.php:73
+msgid "Completar viajeros ahora"
+msgstr "Complete travelers now"
+
+#: woocommerce/checkout/thankyou.php:74
+#: woocommerce/checkout/thankyou.php:76
+msgid "Seguir descubriendo"
+msgstr "Keep discovering"
+
+#: components/patterns/account/my-bookings.php:77
+#: woocommerce/checkout/thankyou.php:78
+msgid "Revisar datos de los viajeros"
+msgstr "Review travelers' details"
+
+#. Theme URI of the theme
+#: style.css
+msgid "https://mendozatours.com.ar/"
+msgstr ""
+
+#. Description of the theme
+#: style.css
+msgid "Theme propio de Lauke / Mendoza Tours. Reemplaza Elementor + Crocoblock; consume WooCommerce, YITH Booking y JetEngine vía adaptadores (inc/data). Ver migration-harness/ARQUITECTURA-DESTINO.md."
+msgstr ""
+
+#. Author of the theme
+#: style.css
+msgid "Programon"
+msgstr ""
+
+#: components/patterns/voucher/document.php:50
+msgid "Voucher de reserva"
+msgstr "Booking voucher"
+
+#. translators: %s: fecha
+#: components/patterns/voucher/document.php:52
+#, php-format
+msgid "Emitido el %s"
+msgstr "Issued on %s"
+
+#: components/patterns/voucher/document.php:61
+msgid "Titular de la reserva"
+msgstr "Booking holder"
+
+#. translators: %s: documento
+#: components/patterns/voucher/document.php:62
+#: components/patterns/voucher/document.php:95
+#, php-format
+msgid "DNI %s"
+msgstr "ID %s"
+
+#: components/patterns/voucher/document.php:67
+msgid "Alojamiento / recogida"
+msgstr "Accommodation / pickup"
+
+#. translators: %s: hotel
+#: components/patterns/voucher/document.php:71
+#, php-format
+msgid "Reservado desde %s"
+msgstr "Booked through %s"
+
+#: components/patterns/voucher/document.php:87
+msgid "Incluye:"
+msgstr "Includes:"
+
+#: components/patterns/voucher/document.php:94
+msgid "A completar"
+msgstr "To be completed"
+
+#: components/patterns/voucher/document.php:104
+msgid "Política de cancelación:"
+msgstr "Cancellation policy:"
+
+#. translators: %s: medio de pago
+#: components/patterns/voucher/document.php:111
+#, php-format
+msgid "Medio de pago: %s"
+msgstr "Payment method: %s"
+
+#: components/patterns/voucher/document.php:118
+msgid "Faltan datos de viajeros."
+msgstr "Travelers' details are missing."
+
+#: components/patterns/voucher/document.php:118
+msgid "Completalos antes del viaje desde el enlace que te enviamos por email."
+msgstr "Please complete them before your trip using the link we emailed you."
+
+#: components/patterns/voucher/document.php:123
+msgid "Presentá este voucher (impreso o en el celular) el día de la experiencia."
+msgstr "Show this voucher (printed or on your phone) on the day of the experience."
+
+#. translators: %s: teléfono
+#: components/patterns/voucher/document.php:131
+#, php-format
+msgid "WhatsApp %s"
+msgstr "WhatsApp %s"
+
+#. translators: %s: hotel
+#: inc/data/contact.php:25
+#, php-format
+msgid "Marca blanca: %s"
+msgstr ""
+
+#. translators: %s: fecha
+#: inc/data/checkout.php:51
+#: inc/data/institutional.php:345
+#: inc/data/my-bookings.php:291
+#: inc/data/voucher.php:69
+msgctxt "fecha del voucher (formato PHP)"
+msgid "j \\d\\e F \\d\\e Y"
+msgstr "F j, Y"
+
+#: inc/data/voucher.php:103
+msgid "No encontramos esa reserva."
+msgstr "We couldn't find that booking."
+
+#. translators: %s: número de reserva (nombre del archivo)
+#: inc/data/voucher.php:126
+#, php-format
+msgid "voucher-reserva-%s"
+msgstr "booking-voucher-%s"
+
+#: inc/data/voucher.php:145
+msgid "Descargá el voucher de tu reserva (PDF)"
+msgstr "Download your booking voucher (PDF)"
+
+#: inc/setup.php:26
+msgid "Principal (desktop)"
+msgstr ""
+
+#: inc/setup.php:27
+msgid "Principal (mobile)"
+msgstr ""
+
+#: inc/setup.php:28
+msgid "Footer · columna 1"
+msgstr ""
+
+#: inc/setup.php:29
+msgid "Footer · columna 2"
+msgstr ""
+
+#: inc/setup.php:30
+msgid "Footer · columna 3"
+msgstr ""
+
+#: inc/setup.php:31
+msgid "Footer · chips de destinos/sitios"
+msgstr ""
+
+#: components/patterns/account/my-bookings.php:80
+#: woocommerce/checkout/thankyou.php:67
+msgid "Descargar voucher (PDF)"
+msgstr "Download voucher (PDF)"
+
+#: woocommerce/checkout/thankyou.php:69
+msgid "El voucher de tu reserva va a estar disponible para descargar cuando se acredite el pago."
+msgstr "Your booking voucher will be available to download once the payment is confirmed."
+
+#: components/patterns/account/my-bookings.php:10
+msgid "Ingresá el email con el que reservaste y te mandamos un código para ver tus reservas, completar los viajeros y descargar tus vouchers."
+msgstr "Enter the email you booked with and we'll send you a code to see your bookings, complete travelers' details and download your vouchers."
+
+#: components/patterns/account/my-bookings.php:11
+msgid "Si hay reservas con ese email, te enviamos un código de 6 dígitos. Revisá también la carpeta de spam."
+msgstr "If there are bookings with that email, we've sent you a 6-digit code. Check your spam folder too."
+
+#: components/patterns/account/my-bookings.php:12
+msgid "Podés retomar los datos de tus viajeros y descargar tus vouchers desde acá."
+msgstr "You can update your travelers' details and download your vouchers here."
+
+#: components/patterns/account/my-bookings.php:17
+msgid "Mis reservas."
+msgstr "My bookings."
+
+#. translators: %s: código
+#: components/patterns/account/my-bookings.php:27
+#, php-format
+msgid "Sitio de pruebas (sin emails): tu código es %s."
+msgstr "Test site (no emails): your code is %s."
+
+#: components/patterns/account/my-bookings.php:34
+#: woocommerce/checkout/form-verify-email.php:24
+msgid "Email de la reserva"
+msgstr "Booking email"
+
+#: components/patterns/account/my-bookings.php:38
+msgid "Enviarme el código"
+msgstr "Send me the code"
+
+#. translators: %s: email
+#: components/patterns/account/my-bookings.php:42
+#, php-format
+msgid "Código enviado a %s"
+msgstr "Code sent to %s"
+
+#: components/patterns/account/my-bookings.php:45
+#: inc/data/my-bookings.php:134
+msgid "Ver mis reservas"
+msgstr "See my bookings"
+
+#: components/patterns/account/my-bookings.php:46
+msgid "Pedir otro código o usar otro email"
+msgstr "Request a new code or use another email"
+
+#. translators: %s: email
+#: components/patterns/account/my-bookings.php:52
+#, php-format
+msgid "Reservas de %s"
+msgstr "Bookings for %s"
+
+#. translators: %s: email
+#: components/patterns/account/my-bookings.php:53
+msgid "Salir"
+msgstr "Log out"
+
+#: components/patterns/account/my-bookings.php:58
+msgid "No encontramos reservas con ese email."
+msgstr "We couldn't find bookings with that email."
+
+#: components/patterns/account/my-bookings.php:59
+msgid "Explorá experiencias"
+msgstr "Explore experiences"
+
+#. translators: 1: número, 2: fecha de compra
+#: components/patterns/account/my-bookings.php:65
+#, php-format
+msgid "Reserva #%1$s · %2$s"
+msgstr "Booking #%1$s · %2$s"
+
+#: components/patterns/account/my-bookings.php:75
+msgid "Ver reserva"
+msgstr "View booking"
+
+#: components/patterns/account/my-bookings.php:89
+msgid "¿Necesitás ayuda con una reserva?"
+msgstr "Need help with a booking?"
+
+#: components/patterns/site-header.php:43
+#: inc/data/my-bookings.php:44
+#: inc/data/my-bookings.php:45
+msgid "Mis reservas"
+msgstr "My bookings"
+
+#: inc/data/my-bookings.php:131
+msgid "Tu código para ver tus reservas"
+msgstr "Your code to see your bookings"
+
+#: inc/data/my-bookings.php:132
+msgid "Usá este código en Mis reservas. Vence en 15 minutos."
+msgstr "Use this code in My bookings. It expires in 15 minutes."
+
+#: inc/data/my-bookings.php:135
+msgid "Si no pediste este código, ignorá este email: nadie puede ver tus reservas sin él."
+msgstr "If you didn't request this code, ignore this email: nobody can see your bookings without it."
+
+#: inc/data/my-bookings.php:277
+msgid "Revisá el email: parece incompleto."
+msgstr "Check the email: it looks incomplete."
+
+#: inc/data/my-bookings.php:278
+msgid "Pediste varios códigos seguidos. Esperá unos minutos y volvé a intentar."
+msgstr "You requested several codes in a row. Wait a few minutes and try again."
+
+#: inc/data/my-bookings.php:279
+msgid "El código no es correcto. Revisalo y volvé a intentar."
+msgstr "The code isn't correct. Check it and try again."
+
+#: inc/data/my-bookings.php:280
+msgid "El código venció o se usó demasiadas veces. Pedí uno nuevo."
+msgstr "The code expired or was used too many times. Request a new one."
+
+#: inc/data/my-bookings.php:281
+msgid "El enlace venció o ya se usó. Pedí un código nuevo."
+msgstr "The link expired or was already used. Request a new code."
+
+#: inc/data/my-bookings.php:293
+msgid "Cancelada"
+msgstr "Cancelled"
+
+#: woocommerce/checkout/thankyou.php:83
+msgid "Ver todas mis reservas"
+msgstr "See all my bookings"
+
+#: inc/data/my-bookings.php:134
+msgid "O entrá directo con este enlace:"
+msgstr "Or go straight in with this link:"
+
+#: woocommerce/checkout/form-verify-email.php:14
+msgid "Confirmá tu email."
+msgstr "Confirm your email."
+
+#: woocommerce/checkout/form-verify-email.php:15
+msgid "Para proteger los datos de tu reserva, ingresá el email con el que la hiciste."
+msgstr "To protect your booking details, enter the email you booked with."
+
+#: woocommerce/checkout/form-verify-email.php:19
+msgid "Ese email no coincide con el de la reserva. Revisalo y volvé a intentar."
+msgstr "That email doesn't match the booking. Check it and try again."
+
+#: woocommerce/checkout/form-verify-email.php:27
+msgid "Ver mi reserva"
+msgstr "View my booking"
+
+#: woocommerce/checkout/form-verify-email.php:29
+msgid "¿Querés ver todas tus reservas?"
+msgstr "Want to see all your bookings?"
+
+#: woocommerce/checkout/form-verify-email.php:29
+msgid "Entrá a Mis reservas"
+msgstr "Go to My bookings"
+
+#: components/patterns/home/destinations.php:26
+msgid "se abre en una pestaña nueva"
+msgstr "opens in a new tab"
+
+#. translators: %s: sitio
+#: components/patterns/home/destinations.php:32
+#, php-format
+msgid "Conocé %s"
+msgstr "Discover %s"
+
+#: components/patterns/home/promos.php:16
+#: inc/data/home.php:183
+msgid "Promociones"
+msgstr "Promotions"
+
+#. translators: 1: puntuación, 2: cantidad de opiniones
+#: components/patterns/home/reviews.php:31
+#, php-format
+msgid "%1$s de 5 en Google, %2$s opiniones"
+msgstr "%1$s out of 5 on Google, %2$s reviews"
+
+#. translators: %s: cantidad
+#: components/patterns/home/reviews.php:32
+#, php-format
+msgid "%s opiniones"
+msgstr "%s reviews"
+
+#. translators: %s: estrellas
+#. translators: %s: promedio
+#: components/patterns/home/reviews.php:50
+#: inc/data/tour-detail.php:181
+#, php-format
+msgid "%s de 5 estrellas"
+msgstr "%s out of 5 stars"
+
+#: components/patterns/home/services.php:8
+msgid "Más servicios"
+msgstr "More services"
+
+#: components/patterns/home/tours.php:20
+msgid "Filtrar tours"
+msgstr "Filter tours"
+
+#: inc/data/home.php:190
+msgid "Más tiempo para disfrutar."
+msgstr "More time to enjoy."
+
+#: inc/data/home.php:191
+msgid "Combiná excursiones y traslados en un mismo viaje."
+msgstr "Combine tours and transfers in a single trip."
+
+#: inc/data/home.php:192
+msgid "Ver paquetes"
+msgstr "See packages"
+
+#: inc/data/home.php:197
+msgid "Encontrá tu lugar."
+msgstr "Find your place."
+
+#: inc/data/home.php:198
+msgid "Hoteles para hacer de tu estadía una experiencia especial."
+msgstr "Hotels to make your stay a special experience."
+
+#: inc/data/home.php:201
+msgid "Ver alojamientos"
+msgstr "See accommodations"
+
+#: inc/data/home.php:209
+msgid "Ya lo vivieron con nosotros."
+msgstr "They already lived it with us."
+
+#: inc/data/home.php:217
+msgid "Planificá tu viaje con tranquilidad."
+msgstr "Plan your trip with peace of mind."
+
+#: inc/data/home.php:218
+msgid "Y si te queda alguna duda, estamos acá."
+msgstr "And if you have any questions, we're here."
+
+#: inc/data/home.php:219
+msgid "Hablá con nosotros"
+msgstr "Talk to us"
+
+#: inc/data/home.php:223
+msgid "Lauke en Argentina"
+msgstr "Lauke in Argentina"
+
+#: inc/data/home.php:224
+msgid "Otros destinos para seguir viajando."
+msgstr "More destinations to keep traveling."
+
+#: inc/data/packages.php:84
+msgid "Armá tu viaje a medida"
+msgstr "Plan your tailor-made trip"
+
+#: inc/data/contact.php:83
+msgid "Sumate a nuestra Newsletter"
+msgstr "Join our newsletter"
+
+#: inc/data/contact.php:84
+msgid "¡Te enviaremos novedades, descuentos, viajes y mucho más!"
+msgstr "We'll send you news, discounts, trips and much more!"
+
+#. translators: %d: número de promoción
+#: components/patterns/home/promos.php:42
+#, php-format
+msgid "Ver la promoción %d"
+msgstr "See promotion %d"
+
+#. translators: %d: número de promoción
+#: components/patterns/home/promos.php:42
+msgid "Elegir promoción"
+msgstr "Choose a promotion"
+
+#. translators: %s: enlace a programon
+#: components/patterns/site-footer.php:107
+#, php-format
+msgid "Hecho por %s"
+msgstr "Made by %s"
+
+#: inc/data/institutional.php:281
+msgid "Buscador de alquiler de autos"
+msgstr "Car rental search"
+
+#: inc/data/institutional.php:285
+msgid "Transparencia en los precios"
+msgstr "Transparent pricing"
+
+#: inc/data/institutional.php:284
+msgid "Reservas adaptables"
+msgstr "Flexible bookings"
+
+#: inc/data/institutional.php:286
+msgid "Igualamos el precio"
+msgstr "We match the price"
+
+#: inc/data/institutional.php:284
+msgid "Nuestras reservas pueden ser modificadas o canceladas sin costo adicional hasta 48 horas antes de la recogida."
+msgstr "Our bookings can be changed or cancelled at no extra cost up to 48 hours before pick-up."
+
+#: inc/data/institutional.php:285
+msgid "Conoces exactamente lo que estás pagando, sin cargos sorpresa."
+msgstr "You know exactly what you are paying, with no surprise charges."
+
+#: inc/data/institutional.php:286
+msgid "¿Encontraste la misma oferta a un precio más económico? Nosotros igualamos esa tarifa."
+msgstr "Found the same offer at a lower price? We will match that rate."
+
+#: inc/data/institutional.php:291
+msgid "¿Cuáles son los requisitos para alquilar un auto?"
+msgstr "What are the requirements to rent a car?"
+
+#: inc/data/institutional.php:291
+msgid "<ul><li>Ser mayor de 25 años.</li><li>Presentar DNI o pasaporte.</li><li>Tener licencia de conducir física vigente.</li><li>Poseer una tarjeta de crédito a nombre del conductor, con límite para el depósito de garantía. Tené en cuenta que si vas a viajar al exterior, tu tarjeta debe ser Internacional.</li></ul><p>Importante: Lleva impreso el voucher de la reserva. No serán aceptadas las tarjetas de crédito de terceros o no emitidas por instituciones bancarias.</p>"
+msgstr "<ul><li>Be over 25 years old.</li><li>Show your ID or passport.</li><li>Hold a valid physical driver's license.</li><li>Have a credit card in the driver's name with enough limit for the security deposit. If you are travelling abroad, your card must be international.</li></ul><p>Important: bring a printed copy of the booking voucher. Third-party credit cards or cards not issued by banks will not be accepted.</p>"
+
+#: inc/data/institutional.php:292
+msgid "¿Cuál es la edad mínima para poder alquilar un auto?"
+msgstr "What is the minimum age to rent a car?"
+
+#: inc/data/institutional.php:292
+msgid "<p>La edad mínima para alquiler una auto es 21 años. La mayoría de las compañías de alquiler de vehículos exigen que el conductor sea mayor de 25 años. Si el conductor tiene entre 21 y 24 años de edad, es posible que tenga que abonar una tasa adicional. Comunicate con nosotros para averiguar cuáles son las compañías que no cobran este adicional.</p>"
+msgstr "<p>The minimum age to rent a car is 21. Most rental companies require the driver to be over 25. If the driver is between 21 and 24, an additional fee may apply. Contact us to find out which companies do not charge this fee.</p>"
+
+#: inc/data/institutional.php:293
+msgid "¿Puedo alquilar un auto sin tener tarjeta de crédito?"
+msgstr "Can I rent a car without a credit card?"
+
+#: inc/data/institutional.php:293
+msgid "<p>Al recoger el vehículo en la compañía de alquiler es obligatorio presentar una tarjeta de crédito, a nombre del titular de la reserva, que sea válida, emitida por una institución bancaria y con un límite disponible suficiente para el depósito de garantía.</p><p><strong>ATENCIÓN:</strong> Si el titular de la reserva no tiene una tarjeta de crédito a su nombre, la compañía de alquiler no le entregará el vehículo y perderá la reserva.</p>"
+msgstr "<p>When picking up the vehicle at the rental company you must present a valid credit card in the name of the booking holder, issued by a bank and with enough available limit for the security deposit.</p><p><strong>NOTE:</strong> If the booking holder does not have a credit card in their name, the rental company will not hand over the vehicle and the booking will be lost.</p>"
+
+#: inc/data/institutional.php:294
+msgid "¿Es necesario el permiso de conducir internacional para alquilar un auto?"
+msgstr "Do I need an international driving permit to rent a car?"
+
+#: inc/data/institutional.php:294
+msgid "<p>La nueva Licencia Nacional de Conducir que salió en marzo de 2017 te permite manejar por los 149 países suscriptos a la convención de Ginebra de 1949. De todas maneras, recomendamos presentar licencia internacional para destinos donde utilicen otro alfabeto, como por ejemplo China o Arabia y también en aquellos donde las reglas de manejo sean diferentes, como Reino Unido o Hong Kong.</p>"
+msgstr "<p>The new Argentine National Driver's License issued since March 2017 lets you drive in the 149 countries that signed the 1949 Geneva Convention. Even so, we recommend an international license for destinations that use a different alphabet, such as China or Arabia, and where driving rules differ, such as the United Kingdom or Hong Kong.</p>"
+
+#: inc/data/institutional.php:295
+msgid "¿Qué documentos debo presentar para recoger mi vehículo?"
+msgstr "What documents do I need to pick up my vehicle?"
+
+#: inc/data/institutional.php:295
+msgid "<ul><li>Voucher impreso.</li><li>Licencia de conducir física vigente.</li><li>Pasaporte o DNI.</li><li>Tarjeta de crédito internacional a nombre del titular de la reserva y con límite disponible para el depósito de garantía.</li></ul>"
+msgstr "<ul><li>Printed voucher.</li><li>Valid physical driver's license.</li><li>Passport or ID.</li><li>International credit card in the booking holder's name with available limit for the security deposit.</li></ul>"
+
+#: inc/data/institutional.php:296
+msgid "¿Puede conducir otra persona que no sea yo?"
+msgstr "Can someone else drive?"
+
+#: inc/data/institutional.php:296
+msgid "<p>Solo si contratas la opción de “Conductor Adicional”. De lo contrario, el único habilitado para conducir es el titular de la reserva.</p><p>Atención: muchas de nuestras tarifas incluyen un conductor adicional gratis!</p>"
+msgstr "<p>Only if you add the “Additional Driver” option. Otherwise, only the booking holder is allowed to drive.</p><p>Note: many of our rates include a free additional driver!</p>"
+
+#: inc/data/institutional.php:234
+#: inc/data/institutional.php:276
+#: inc/data/institutional.php:278
+msgid "Alquiler de autos"
+msgstr "Car rental"
+
+#. translators: %s: cantidad de opiniones redondeada, ej. 900
+#: inc/data/home.php:147
+#, php-format
+msgid "+%s reviews en Google"
+msgstr "%s+ Google reviews"
+
+#: components/patterns/home/reviews.php:58
+msgid "Ver todas las opiniones en Google"
+msgstr "See all reviews on Google"
+
+#: components/patterns/form/newsletter.php:33
+msgid "Enviando…"
+msgstr "Sending…"
+
+#: components/patterns/form/newsletter.php:23
+msgid "No pudimos enviar el formulario. Revisá tu conexión y volvé a intentar."
+msgstr "We couldn't send the form. Check your connection and try again."
+
+#: components/primitives/post-card.php:20
+msgid "Leer artículo"
+msgstr "Read article"
+
+#. translators: H1 del home, primera línea (sigue con "emocionantes excursiones")
+#: inc/data/home.php:153
+msgid "Conoce Mendoza con nuestras"
+msgstr "Get to know Mendoza with our"
+
+#. translators: H1 del home, segunda línea
+#: inc/data/home.php:155
+msgid "emocionantes excursiones"
+msgstr "exciting excursions"
+
+#: inc/data/home.php:196
+#: inc/data/home.php:232
+msgid "Hoteles en Mendoza"
+msgstr "Hotels in Mendoza"
+
+#: woocommerce/yith-gift-cards/layouts/2.0/gift-card-amount-selection.php:64
+msgid "Monto personalizado"
+msgstr "Custom amount"
+
+#: inc/compat/woocommerce.php:65
+msgid "He leído y acepto los [terms]"
+msgstr "I have read and accept the [terms]"
+
+#. translators: %d: estrellas
+#. translators: %d: categoría del hotel
+#: components/patterns/account/review-form.php:67
+#: components/patterns/package/content.php:71
+#: components/primitives/hotel-card.php:22
+#, php-format
+msgid "%d estrella"
+msgid_plural "%d estrellas"
+msgstr[0] "%d star"
+msgstr[1] "%d stars"
+
+#: components/patterns/home/hotels.php:18
+msgid "hoteles"
+msgstr "hotels"
+
+#: components/patterns/catalog/pagination.php:23
+msgid "Cargando…"
+msgstr "Loading…"
+
+#: components/patterns/catalog/pagination.php:26
+msgid "Volver al principio"
+msgstr "Back to the start"
+
+#. translators: %d: cantidad (queda %d en el texto)
+#: components/patterns/catalog/pagination.php:21
+#, php-format
+msgid "Se sumaron %d resultados más."
+msgstr "%d more results added."
+
+#: components/patterns/checkout/steps.php:11
+msgid "(completado, volver a editar)"
+msgstr "(completed, go back to edit)"
+
+#: inc/data/institutional.php:149
+msgid "Soporte local 24/7"
+msgstr "24/7 local support"
+
+#: inc/data/institutional.php:149
+msgid "Dos oficinas físicas en Mendoza y asistencia permanente en tu viaje."
+msgstr "Two offices in Mendoza and support throughout your trip."
+
+#: inc/data/institutional.php:150
+msgid "Flota propia para todo grupo"
+msgstr "Our own fleet for any group"
+
+#: inc/data/institutional.php:150
+msgid "Unidades modernas desde parejas hasta delegaciones y grupos grandes."
+msgstr "Modern vehicles for couples, delegations and large groups."
+
+#: inc/data/institutional.php:151
+msgid "Choferes bilingües"
+msgstr "Bilingual drivers"
+
+#: inc/data/institutional.php:151
+msgid "Conductores de turismo profesionales (español, inglés, portugués)."
+msgstr "Professional tourism drivers (Spanish, English, Portuguese)."
+
+#: inc/data/institutional.php:152
+msgid "Traslados 100% a medida"
+msgstr "100% tailor-made transfers"
+
+#: inc/data/institutional.php:152
+msgid "Recorridos personalizados por ciudad, bodegas, alta montaña o Chile."
+msgstr "Custom routes around the city, wineries, the high Andes or Chile."
+
+#. translators: %d: pasajeros
+#: components/patterns/institutional/transfers.php:113
+#, php-format
+msgid "Hasta %d pasajero"
+msgid_plural "Hasta %d pasajeros"
+msgstr[0] "Up to %d passenger"
+msgstr[1] "Up to %d passengers"
+
+#: inc/data/checkout.php:83
+#, php-format
+msgid "%d adulto"
+msgid_plural "%d adultos"
+msgstr[0] "%d adult"
+msgstr[1] "%d adults"
+
+#: inc/data/checkout.php:84
+#, php-format
+msgid "%d menor"
+msgid_plural "%d menores"
+msgstr[0] "%d child"
+msgstr[1] "%d children"
+
+#: inc/data/checkout.php:85
+#, php-format
+msgid "%d infante"
+msgid_plural "%d infantes"
+msgstr[0] "%d infant"
+msgstr[1] "%d infants"
+
+#: inc/data/checkout.php:86
+#, php-format
+msgid "%d bebé"
+msgid_plural "%d bebés"
+msgstr[0] "%d baby"
+msgstr[1] "%d babies"
+
+#: inc/data/checkout.php:87
+#, php-format
+msgid "%d jubilado"
+msgid_plural "%d jubilados"
+msgstr[0] "%d senior"
+msgstr[1] "%d seniors"
+
+#. translators: %s: tipo de persona (ej. Adultos)
+#: components/patterns/tour/booking.php:12
+#, php-format
+msgid "Sumar: %s"
+msgstr "Add: %s"
+
+#. translators: %s: tipo de persona
+#: components/patterns/tour/booking.php:12
+#, php-format
+msgid "Restar: %s"
+msgstr "Remove: %s"
+
+#: components/patterns/header-switchers.php:89
+msgid "Cerrar aviso"
+msgstr "Close notice"
+
+#. translators: %s: moneda, ej. "Peso argentino (ARS)"
+#: components/patterns/header-switchers.php:83
+#, php-format
+msgid "Estás viendo los precios en %s."
+msgstr "You are viewing prices in %s."
+
+#: inc/enqueue.php:105
+msgid "Código de país"
+msgstr "Country code"
+
+#: inc/enqueue.php:106
+msgid "Frecuentes"
+msgstr "Frequent"
+
+#: inc/enqueue.php:107
+msgid "Todos los países"
+msgstr "All countries"
+
+#. translators: %d: cantidad de fotos
+#: components/primitives/tour-card.php:40
+msgid "Ver la foto"
+msgid_plural "Ver las %d fotos"
+msgstr[0] "See the photo"
+msgstr[1] "See all %d photos"
+
+#: inc/data/home.php:225
+msgid "La misma atención local en otros destinos de Argentina y en nuestros hoteles."
+msgstr "The same local care in other destinations across Argentina and in our hotels."
+
+#: inc/data/tours.php:79
+msgid "Privado"
+msgstr "Private"
+
+#: inc/data/tours.php:80
+msgid "Grupal"
+msgstr "Group"
+
+#: components/patterns/tour/booking.php:19
+#: components/patterns/tour/booking.php:61
+msgid "Garantía del precio más bajo"
+msgstr "Lowest price guarantee"
+
+#: components/patterns/tour/booking.php:62
+msgid "Si después de reservar encontrás esta misma experiencia más barata en otro sitio, te devolvemos la diferencia."
+msgstr "If after booking you find this same experience cheaper elsewhere, we will refund the difference."
+
+#: components/patterns/tour/booking.php:63
+msgid "Cómo funciona"
+msgstr "How it works"
+
+#: components/patterns/tour/booking.php:65
+msgid "Escribinos hasta 24 horas antes de la experiencia."
+msgstr "Write to us up to 24 hours before the experience."
+
+#: components/patterns/tour/booking.php:66
+msgid "Mandanos el enlace donde viste el precio más bajo."
+msgstr "Send us the link where you saw the lower price."
+
+#: components/patterns/tour/booking.php:67
+msgid "Lo revisamos y, si corresponde, te reintegramos la diferencia por el mismo medio de pago."
+msgstr "We review it and, if it applies, refund the difference using the same payment method."
+
+#: components/patterns/tour/booking.php:69
+msgid "Aplica a la misma experiencia, en la misma fecha, para la misma cantidad de personas y con los mismos servicios incluidos, con un precio final visible y disponible para reservar. No incluye promociones con código, tarifas para socios ni grupos cerrados."
+msgstr "Applies to the same experience, on the same date, for the same number of people and with the same services included, with a visible final price available to book. Excludes promo-code deals, member rates and private group rates."
+
+#: components/patterns/tour/booking.php:72
+msgid "Consultanos por WhatsApp"
+msgstr "Ask us on WhatsApp"
+
+#: inc/data/tour-detail.php:139
+msgid "Pick-up en el hotel"
+msgstr "Hotel pick-up"
+
+#: inc/data/tour-detail.php:131
+msgid "Disponible, consultar"
+msgstr "Available, ask us"
+
+#: components/patterns/tour/booking.php:59
+#: components/patterns/tour/booking.php:83
+#: components/primitives/chip-sheet.php:24
+msgid "Cerrar"
+msgstr "Close"
+
+#: inc/data/institutional.php:62
+msgid "Aire acondicionado"
+msgstr "Air conditioning"
+
+#: inc/data/institutional.php:63
+msgid "Calefacción"
+msgstr "Heating"
+
+#: inc/data/institutional.php:64
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: inc/data/institutional.php:65
+msgid "Cargadores USB"
+msgstr "USB chargers"
+
+#: inc/data/institutional.php:66
+msgid "Asientos reclinables"
+msgstr "Reclining seats"
+
+#: inc/data/institutional.php:67
+msgid "Amplio espacio para equipaje"
+msgstr "Plenty of luggage space"
+
+#: inc/data/institutional.php:68
+msgid "Silla para bebé (a pedido)"
+msgstr "Baby seat (on request)"
+
+#: inc/data/institutional.php:69
+msgid "Agua de cortesía"
+msgstr "Complimentary water"
+
+#: inc/data/institutional.php:85
+msgid "Vehículo"
+msgstr "Vehicle"
+
+#: inc/data/institutional.php:85
+msgid "Que me recomienden"
+msgstr "Recommend one for me"
+
+#: components/patterns/institutional/transfers.php:126
+msgid "Cotizar este vehículo"
+msgstr "Get a quote for this vehicle"
+
+#: components/patterns/institutional/transfers.php:121
+msgid "Comodidades"
+msgstr "Amenities"
+
+#: components/patterns/package/content.php:21
+msgid "Contenido del paquete"
+msgstr "Package contents"
+
+#: inc/data/chrome.php:65
+msgid "Tarjetas de crédito y débito"
+msgstr "Credit and debit cards"
+
+#: inc/data/chrome.php:75
+msgid "Billeteras y otros medios"
+msgstr "Wallets and other methods"
+
+#: components/patterns/tour/booking.php:85
+msgid "Pagás de forma segura al confirmar la reserva. Los medios disponibles dependen de la moneda que elijas."
+msgstr "You pay securely when you confirm your booking. Available methods depend on the currency you choose."
+
+#: inc/data/tour-detail.php:182
+msgid "Lauke en Google: 5 de 5 estrellas"
+msgstr "Lauke on Google: 5 out of 5 stars"
+
+#. translators: %s: cantidad redondeada, ej. 900
+#: inc/data/tour-detail.php:17
+#, php-format
+msgid "+%s opiniones en Google"
+msgstr "+%s Google reviews"
+
+#. translators: %s: cantidad redondeada, ej. 900
+#: inc/data/tour-detail.php:17
+msgid "Opiniones en Google"
+msgstr "Google reviews"
+
+#: inc/data/institutional.php:230
+msgid "Vino, aventura y montaña en toda Mendoza."
+msgstr "Wine, adventure and mountains all over Mendoza."
+
+#: inc/data/institutional.php:231
+msgid "Viajes completos con alojamiento, tours y traslados."
+msgstr "Complete trips with lodging, tours and transfers."
+
+#: inc/data/institutional.php:232
+msgid "Alojamientos elegidos para cada estilo de viaje."
+msgstr "Hand-picked stays for every travel style."
+
+#: inc/data/institutional.php:233
+msgid "Del aeropuerto a tu hotel, a bodegas o a Chile."
+msgstr "From the airport to your hotel, to wineries or to Chile."
+
+#: inc/data/institutional.php:234
+msgid "Las principales rentadoras, para recorrer a tu ritmo."
+msgstr "The main rental companies, to explore at your own pace."
+
+#: inc/data/institutional.php:253
+msgid "¿Listo para planificar tu viaje?"
+msgstr "Ready to plan your trip?"
+
+#: inc/data/institutional.php:254
+msgid "Hablá con un experto local."
+msgstr "Talk to a local expert."
+
+#: inc/data/institutional.php:342
+msgid "Información legal"
+msgstr "Legal information"
+
+#. translators: %s: fecha
+#: inc/data/institutional.php:345
+#, php-format
+msgid "Última actualización: %s"
+msgstr "Last updated: %s"
+
+#: components/patterns/institutional/legal.php:17
+#: components/patterns/institutional/legal.php:18
+msgid "En esta página"
+msgstr "On this page"
+
+#: inc/data/institutional.php:359
+msgid "Pagá como prefieras"
+msgstr "Pay your way"
+
+#: inc/data/institutional.php:361
+msgid "Monitoreamos todos los pagos, brindando seguridad absoluta."
+msgstr "We monitor every payment for complete security."
+
+#: inc/data/institutional.php:362
+msgid "Los medios disponibles al pagar dependen de la moneda que elijas en el sitio."
+msgstr "Available payment methods depend on the currency you choose on the site."
+
+#: inc/data/institutional.php:365
+msgid "Dinero disponible en Mercado Pago"
+msgstr "Mercado Pago balance"
+
+#: inc/data/institutional.php:365
+msgid "Pagá con el saldo de tu cuenta de Mercado Pago."
+msgstr "Pay with your Mercado Pago account balance."
+
+#: inc/data/institutional.php:366
+msgid "Transferencia bancaria"
+msgstr "Bank transfer"
+
+#: inc/data/institutional.php:367
+msgid "Transferí Prex a Prex o con tu CVU de forma simple y rápida."
+msgstr "Transfer Prex to Prex or with your CVU, quickly and easily."
+
+#: components/patterns/institutional/payments.php:29
+msgid "¿Dudas con el pago?"
+msgstr "Questions about paying?"
+
+#: components/patterns/institutional/payments.php:14
+msgid "Medios aceptados"
+msgstr "Accepted methods"
+
+#: components/patterns/blog/archive.php:18
+msgid "Notas destacadas"
+msgstr "Featured articles"
+
+#: components/patterns/blog/archive.php:18
+msgid "carrusel"
+msgstr "carousel"
+
+#: components/patterns/blog/archive.php:21
+msgid "diapositiva"
+msgstr "slide"
+
+#. translators: 1: número, 2: total
+#: components/patterns/blog/archive.php:21
+#, php-format
+msgid "%1$d de %2$d"
+msgstr "%1$d of %2$d"
+
+#: components/patterns/blog/archive.php:27
+msgid "Leer nota"
+msgstr "Read article"
+
+#: components/patterns/blog/archive.php:32
+msgid "Nota anterior"
+msgstr "Previous article"
+
+#: components/patterns/blog/archive.php:33
+msgid "Nota siguiente"
+msgstr "Next article"
+
+#. translators: %s: título
+#: components/patterns/blog/archive.php:36
+#, php-format
+msgid "Ver la nota: %s"
+msgstr "See the article: %s"
+
+#: inc/data/blog.php:228
+msgid "Tip local"
+msgstr "Local tip"
+
+#: inc/data/blog.php:229
+msgid "Cita destacada"
+msgstr "Featured quote"
+
+#: components/primitives/tour-banner.php:9
+msgid "Tour recomendado"
+msgstr "Recommended tour"
+
+#: components/primitives/tour-banner.php:14
+msgid "Viví esta experiencia"
+msgstr "Live this experience"
+
+#: components/primitives/tour-banner.php:19
+msgid "Ver tour"
+msgstr "See tour"
+
+#: components/patterns/package/content.php:56
+msgid "Ver detalle"
+msgstr "See details"
+
+#: single-paquetes.php:25
+msgid "paquetes"
+msgstr "packages"
+
+#: single-paquetes.php:27
+msgid "Otros paquetes"
+msgstr "Other packages"
+
+#. translators: %d: minutos
+#: components/patterns/blog/post.php:25
+#, php-format
+msgid "%d minuto de lectura"
+msgid_plural "%d minutos de lectura"
+msgstr[0] "%d minute read"
+msgstr[1] "%d minute read"
+
+#: inc/data/home.php:184
+msgid "Promos del momento."
+msgstr "Current deals."
+
+#: inc/data/home.php:185
+msgid "Descuentos y propuestas especiales para esta temporada."
+msgstr "Discounts and special offers for this season."
+
+#: components/patterns/tour/booking.php:88
+msgid "También aceptamos transferencia bancaria."
+msgstr "We also accept bank transfers."
+
+#: components/patterns/catalog/page.php:22
+msgid "Tipos de experiencia"
+msgstr "Experience types"
+
+#: inc/compat/woocommerce.php:35
+msgid "Tipo de documento"
+msgstr "Document type"
+
+#: inc/compat/woocommerce.php:36
+msgid "Número de documento"
+msgstr "Document number"
+
+#: inc/enqueue.php:108
+msgid "Incluí el código de área sin el 0. Ej.: 11 para Buenos Aires, 261 para Mendoza."
+msgstr "Include the area code without the 0. E.g.: 11 for Buenos Aires, 261 for Mendoza."
+
+#: inc/compat/woocommerce.php:51
+msgid "DNI (Argentina)"
+msgstr "DNI (Argentine ID)"
+
+#: inc/compat/woocommerce.php:52
+msgid "Pasaporte"
+msgstr "Passport"
+
+#: inc/data/reviews.php:45
+#: inc/data/reviews.php:46
+msgid "Contanos tu experiencia"
+msgstr "Tell us about your experience"
+
+#: inc/data/reviews.php:118
+msgid "Escribí tu nombre."
+msgstr "Please enter your name."
+
+#: inc/data/reviews.php:121
+msgid "Revisá el email."
+msgstr "Please check the email."
+
+#: inc/data/reviews.php:124
+msgid "Elegí de 1 a 5 estrellas."
+msgstr "Choose from 1 to 5 stars."
+
+#: inc/data/reviews.php:127
+msgid "Contanos un poco más (al menos 10 caracteres)."
+msgstr "Tell us a bit more (at least 10 characters)."
+
+#: components/patterns/account/review-form.php:23
+msgid "¡Gracias por contarnos!"
+msgstr "Thanks for sharing!"
+
+#: components/patterns/account/review-form.php:25
+msgid "Contanos tu experiencia."
+msgstr "Tell us about your experience."
+
+#: components/patterns/account/review-form.php:27
+msgid "Este enlace no es válido."
+msgstr "This link isn't valid."
+
+#: components/patterns/account/review-form.php:34
+msgid "Recibimos tu opinión. La vamos a publicar en la página del tour después de revisarla."
+msgstr "We received your review. We'll publish it on the tour page after reviewing it."
+
+#: components/patterns/account/review-form.php:36
+msgid "Tu opinión ayuda a otros viajeros a elegir su próxima experiencia en Mendoza."
+msgstr "Your review helps other travelers choose their next experience in Mendoza."
+
+#: components/patterns/account/review-form.php:38
+msgid "Revisá que hayas abierto el enlace completo que te mandamos. Si sigue sin funcionar, escribinos y te mandamos otro."
+msgstr "Make sure you opened the full link we sent you. If it still doesn't work, write to us and we'll send you a new one."
+
+#: components/patterns/account/review-form.php:61
+msgid "¿Cómo la calificás?"
+msgstr "How would you rate it?"
+
+#: components/patterns/account/review-form.php:74
+msgid "Tu opinión"
+msgstr "Your review"
+
+#: components/patterns/account/review-form.php:85
+msgid "Email"
+msgstr "Email"
+
+#: components/patterns/account/review-form.php:81
+msgid "Se publica tal cual lo escribas."
+msgstr "It's published exactly as you write it."
+
+#: components/patterns/account/review-form.php:87
+msgid "No se publica."
+msgstr "It won't be published."
+
+#: components/patterns/account/review-form.php:91
+msgid "Enviar opinión"
+msgstr "Send review"
+
+#: components/patterns/account/review-form.php:95
+msgid "Explorá más experiencias"
+msgstr "Explore more experiences"
+
+#: inc/data/tour-detail.php:199
+msgid "Lo que cuentan quienes hicieron este tour"
+msgstr "What travelers who did this tour say"
+
+#: components/patterns/tour/content.php:145
+msgid "Compra verificada"
+msgstr "Verified purchase"
+
+#. translators: 1: promedio, 2: cantidad
+#: inc/data/tour-detail.php:202
+#, php-format
+msgid "%1$s de 5 · %2$d opinión"
+msgid_plural "%1$s de 5 · %2$d opiniones"
+msgstr[0] "%1$s out of 5 · %2$d review"
+msgstr[1] "%1$s out of 5 · %2$d reviews"
+
+#. translators: 1: promedio, ej. 4,8; 2: cantidad
+#: inc/data/tour-detail.php:178
+#, php-format
+msgid "%1$s · %2$d opinión"
+msgid_plural "%1$s · %2$d opiniones"
+msgstr[0] "%1$s · %2$d review"
+msgstr[1] "%1$s · %2$d reviews"
+
+#. translators: %s: email
+#: components/patterns/checkout/status.php:22
+#, php-format
+msgid "El pago queda pendiente: te escribimos a %s para coordinarlo."
+msgstr "Payment is pending: we'll write to %s to arrange it."
+
+#: components/patterns/checkout/status.php:29
+msgid "Cómo sigue el pago"
+msgstr "What happens with the payment"
+
+#: components/patterns/checkout/travelers.php:12
+msgid "Podés completarlo ahora o más tarde desde el email que te enviamos."
+msgstr "You can fill this in now or later from the email we sent you."
+
+#: components/patterns/catalog/page.php:28
+#: components/patterns/home/tours.php:29
+msgid "Tipo de experiencia"
+msgstr "Experience type"
+
+#: components/patterns/tour/booking.php:30
+msgid "Ver todos los medios de pago"
+msgstr "View all payment methods"
+
+#: components/patterns/tour/content-lightbox.php:11
+msgid "Fotos"
+msgstr ""
+
+#. translators: 1: nombre, 2: estrellas, 3: tour
+#: inc/data/reviews.php:170
+#, php-format
+msgid "Nueva reseña: %1$s (%2$d★) en %3$s"
+msgstr ""
+
+#. translators: 1: nombre, 2: email, 3: número de pedido
+#: inc/data/reviews.php:173
+#, php-format
+msgid "%1$s (%2$s), de la reserva #%3$s, dejó una reseña."
+msgstr ""
+
+#. translators: 1: tour, 2: estrellas
+#: inc/data/reviews.php:175
+#, php-format
+msgid "Tour: %1$s · %2$d de 5 estrellas"
+msgstr ""
+
+#: inc/data/reviews.php:177
+msgid "No se publica hasta que la aprueben. Para aprobarla:"
+msgstr ""
+
+#: inc/data/reviews.php:178
+msgid "Todas las reseñas pendientes:"
+msgstr ""
+
+#: inc/data/reviews.php:268
+msgid "Enlaces para opinar"
+msgstr ""
+
+#: inc/data/reviews.php:278
+msgid "Un enlace por tour: copialo y mandáselo a quien hizo la reserva. Cada uno sirve para una sola opinión."
+msgstr ""
+
+#: inc/data/reviews.php:287
+msgid "Opinó (publicada)"
+msgstr ""
+
+#: inc/data/reviews.php:287
+msgid "Opinó (spam)"
+msgstr ""
+
+#: inc/data/reviews.php:287
+msgid "Opinó (pendiente de aprobación)"
+msgstr ""
+
+#: inc/data/reviews.php:288
+msgid "Ver reseña"
+msgstr ""
+
+#: inc/data/reviews.php:295
+msgid "Copiado"
+msgstr ""
+
+#: inc/data/reviews.php:296
+msgid "Copiar enlace"
+msgstr ""
+
+#: woocommerce/cart/cart.php:46
+msgid "Precio:"
+msgstr ""
+
+msgid "Todas las zonas"
+msgstr "All areas"
+
+msgid "Zonas"
+msgstr "Areas"
+
+msgid "%d tour"
+msgid_plural "%d tours"
+msgstr[0] "%d tour"
+msgstr[1] "%d tours"
+
+msgid "Tu viaje a medida"
+msgstr "Your tailor-made trip"
+
+msgid "Soñado por vos, planificado por expertos"
+msgstr "Dreamed by you, planned by experts"
+
+msgid "En Lauke Tours diseñamos tu viaje combinando respuesta rápida, conocimiento local y propuestas a medida. Te ayudamos a descubrir lo mejor de Mendoza, adaptando cada experiencia a tus gustos, tiempos y presupuesto. Con nuestro equipo, cada detalle está pensado para que disfrutes sin estrés y con la tranquilidad de contar con expertos que viven y aman este destino."
+msgstr "At Lauke Tours we design your trip combining quick response, local knowledge and tailor-made proposals. We help you discover the best of Mendoza, adapting each experience to your tastes, timing and budget. With our team, every detail is planned so you can enjoy stress-free, with the peace of mind of having experts who live in and love this destination."
+
+msgid "Agenda una reunión"
+msgstr "Book a meeting"
+
+msgid "Atención rápida y cercana"
+msgstr "Quick, personal attention"
+
+msgid "Resolvemos tus consultas con agilidad y acompañamiento constante."
+msgstr "We answer your questions quickly and stay with you all the way."
+
+msgid "Conocimiento local experto"
+msgstr "Expert local knowledge"
+
+msgid "Te guiamos con recomendaciones auténticas de quienes viven en Mendoza."
+msgstr "We guide you with authentic recommendations from people who live in Mendoza."
+
+msgid "Experiencias a tu medida"
+msgstr "Experiences made for you"
+
+msgid "Diseñamos propuestas adaptadas a tus intereses, tiempos y presupuesto."
+msgstr "We design proposals adapted to your interests, timing and budget."
+
+msgid "Viaje sin estrés"
+msgstr "Stress-free travel"
+
+msgid "Nos ocupamos de cada detalle para que solo disfrutes."
+msgstr "We take care of every detail so you can just enjoy."
+
+msgid "Tu viaje, a otro nivel"
+msgstr "Your trip, taken to the next level"
+
+msgid "Descubrí Mendoza con propuestas únicas, pensadas para vos en cada detalle."
+msgstr "Discover Mendoza with unique proposals, designed for you down to the last detail."
+
+msgid "(abre la agenda en una pestaña nueva)"
+msgstr "(opens the calendar in a new tab)"
+
+msgid "Cómo trabajamos"
+msgstr "How we work"
+
+msgid "Filtros"
+msgstr "Filters"
+
+msgid "Filtros activos"
+msgstr "Active filters"
+
+msgid "quitar filtro"
+msgstr "remove filter"
+
+msgid "%d activo"
+msgid_plural "%d activos"
+msgstr[0] "%d active"
+msgstr[1] "%d active"
+
+msgid "Fecha"
+msgstr "Date"
+
+msgid "Recorrido"
+msgstr "Route"
+
+msgid "No incluye"
+msgstr "Not included"
+
+msgid "A tener en cuenta"
+msgstr "Good to know"
+
+msgid "Alojamiento"
+msgstr "Accommodation"
+
+msgid "Atención y contacto directo"
+msgstr "Customer service and direct contact"
+
+msgid "WhatsApp / Tel: %s"
+msgstr "WhatsApp / Phone: %s"
+
+msgid "Reservas: %s"
+msgstr "Bookings: %s"
+
+msgid "Administración: %s"
+msgstr "Administration: %s"
+
+msgid "Punto de atención: %s"
+msgstr "Service point: %s"
+
+msgid "Emergencias en destino (24 hs)"
+msgstr "Emergencies at destination (24 h)"
+
+msgid "Solo para pasajeros en destino. Atención rápida."
+msgstr "Only for travelers at the destination. Quick response."
+
+msgid "Indicaciones al pasajero"
+msgstr "Traveler instructions"
+
+msgid "Presentá este voucher (impreso o en tu celular) al inicio de la actividad."
+msgstr "Show this voucher (printed or on your phone) at the start of the activity."
+
+msgid "Te recomendamos presentarte con 15 minutos de anticipación."
+msgstr "We recommend arriving 15 minutes early."
+
+msgid "Lunes a domingo de 07:30 a 20:00 hs."
+msgstr "Monday to Sunday, 7:30 am to 8:00 pm."
+
+msgid "Cancelación"
+msgstr "Cancellation"
+
+msgid "Preguntas"
+msgstr "FAQ"
+
+msgid "Gift Card"
+msgstr "Gift Card"
+
+msgid "El regalo perfecto para descubrir lo mejor de Mendoza"
+msgstr "The perfect gift to discover the best of Mendoza"
+
+msgid "La elección perfecta para cualquier ocasión"
+msgstr "The perfect choice for any occasion"
+
+msgid "Regalo instantáneo"
+msgstr "Instant gift"
+
+msgid "Compra fácil y rápida, perfecta tanto para planificar con anticipación como para resolver a último minuto. Recibila al instante y compartila fácilmente."
+msgstr "Quick and easy to buy, perfect whether you plan ahead or need a last-minute gift. Receive it instantly and share it easily."
+
+msgid "Libertad total"
+msgstr "Total freedom"
+
+msgid "Sin restricciones. El destinatario puede elegir entre todos los tours, traslados y servicios disponibles."
+msgstr "No restrictions. The recipient can choose from all available tours, transfers and services."
+
+msgid "Experiencias únicas"
+msgstr "Unique experiences"
+
+msgid "Accedé a lo mejor de Mendoza: tours locales, paisajes inolvidables y momentos especiales para recordar."
+msgstr "Enjoy the best of Mendoza: local tours, unforgettable landscapes and special moments to remember."
+
+msgid "¿Tenés preguntas?"
+msgstr "Have questions?"
+
+msgid "¿Tengo que elegir una actividad en concreto?"
+msgstr "Do I have to choose a specific activity?"
+
+msgid "No, solo elegís el importe. El destinatario decide en qué experiencia usarlo."
+msgstr "No, you just choose the amount. The recipient decides which experience to use it on."
+
+msgid "¿Cuál es la validez de la tarjeta de regalo?"
+msgstr "How long is the gift card valid?"
+
+msgid "La tarjeta es válida por 1 año desde la fecha de compra."
+msgstr "The card is valid for 1 year from the date of purchase."
+
+msgid "¿Cuáles son los importes disponibles?"
+msgstr "What amounts are available?"
+
+msgid "No hay un valor fijo: vos decidís el monto de la tarjeta de regalo, según lo que necesites."
+msgstr "There is no fixed value: you choose the gift card amount to suit your needs."
+
+msgid "El monto mínimo es de %s."
+msgstr "The minimum amount is %s."
+
+msgid "Comprar gift card"
+msgstr "Buy a gift card"
+
+msgid "Elegí un importe"
+msgstr "Choose an amount"
+
+msgid "Tu compra"
+msgstr "Your purchase"
+
+#, php-format
+msgid "Para: %s"
+msgstr "To: %s"
+
+msgid "Revisá tu compra."
+msgstr "Review your purchase."
+
+msgid "Monto y destinatario en un mismo lugar."
+msgstr "Amount and recipient in one place."
+
+msgid "Volver a tu compra"
+msgstr "Back to your purchase"
+
+msgid "¿A nombre de quién hacemos la compra?"
+msgstr "Who is making the purchase?"
+
+msgid "Te enviamos la confirmación a este contacto; la gift card le llega por email a quien se la regalás."
+msgstr "We'll send the confirmation to this contact; the gift card is emailed to the person you're giving it to."
+
+#, php-format
+msgid "Compra #%s"
+msgstr "Purchase #%s"
+
+msgid "¡Gracias por tu compra!"
+msgstr "Thank you for your purchase!"
+
+msgid "Recibimos tu compra."
+msgstr "We received your purchase."
+
+#, php-format
+msgid "Te enviamos la confirmación a %s. La gift card le llega por email a quien se la regalaste."
+msgstr "We sent the confirmation to %s. The gift card is emailed to the person you gave it to."
+
+#, php-format
+msgid "Te escribimos a %s para coordinar el pago. Cuando se acredite, la gift card le llega por email a quien se la regalaste."
+msgstr "We'll write to %s to arrange payment. Once it's confirmed, the gift card is emailed to the person you gave it to."
+
+msgid "¿Cómo la querés entregar?"
+msgstr "How would you like to deliver it?"
+
+msgid "Por email a quien la recibe"
+msgstr "By email to the recipient"
+
+msgid "Le llega con su código apenas se acredita el pago."
+msgstr "They receive it with its code as soon as the payment is confirmed."
+
+msgid "La recibo yo para imprimirla"
+msgstr "Send it to me to print"
+
+msgid "Te la enviamos a vos en PDF, para imprimirla o darla en persona cuando quieras."
+msgstr "We'll send it to you as a PDF, to print or hand over in person whenever you like."
+
+msgid "Nombre de quien la recibe"
+msgstr "Recipient's name"
+
+msgid "Email de quien la recibe"
+msgstr "Recipient's email"
+
+msgid "Ingresá el email de quien recibe la gift card, o elegí recibirla vos para imprimirla."
+msgstr "Enter the recipient's email, or choose to receive the gift card yourself to print it."
+
+msgid "Te la enviamos a vos para imprimir"
+msgstr "Sent to you to print"
+
+msgid "Te enviamos la confirmación y la gift card en PDF a este contacto, lista para imprimir."
+msgstr "We'll send the confirmation and the gift card as a PDF to this contact, ready to print."
+
+msgid "Te enviamos la confirmación a este contacto. Las gift cards por email le llegan a quien las recibe; las que elegiste imprimir, a vos en PDF."
+msgstr "We'll send the confirmation to this contact. Gift cards sent by email go to their recipients; the ones you chose to print come to you as a PDF."
+
+#, php-format
+msgid "Te enviamos la confirmación y la gift card en PDF a %s, lista para imprimir."
+msgstr "We sent the confirmation and the gift card as a PDF to %s, ready to print."
+
+#, php-format
+msgid "Te escribimos a %s para coordinar el pago. Cuando se acredite, te enviamos la gift card en PDF para imprimir."
+msgstr "We'll write to %s to arrange payment. Once it's confirmed, we'll send you the gift card as a PDF to print."
+
+msgid "Fecha de envío (opcional)"
+msgstr "Delivery date (optional)"
+
+msgid "Apenas se acredite el pago"
+msgstr "As soon as payment is confirmed"
+
+msgid "Elegí un día si querés que le llegue en una fecha especial, como un cumpleaños."
+msgstr "Choose a day if you'd like it to arrive on a special date, such as a birthday."
+
+msgid "Si no elegís otro día, se envía apenas se acredite el pago."
+msgstr "If you don't choose another day, it is sent as soon as payment is confirmed."
+
+msgid "Hora de envío"
+msgstr "Delivery time"
+
+msgid "Enviar apenas se pague"
+msgstr "Send once paid"
+
+#, php-format
+msgid "Se envía el %s"
+msgstr "Sent on %s"
+
+#, php-format
+msgid "Te enviamos la confirmación a %1$s. La gift card le llega por email a quien se la regalaste el %2$s, el día que elegiste."
+msgstr "We sent the confirmation to %1$s. The gift card will be emailed to the person you gave it to on %2$s, the day you chose."
+
+msgid "Luján de Cuyo"
+msgstr "Luján de Cuyo"
+
+msgid "Maipú"
+msgstr "Maipú"
+
+msgid "Valle de Uco"
+msgstr "Uco Valley"
+
+msgid "Turismo aventura"
+msgstr "Adventure tourism"
+
+msgid "Explorá por actividad"
+msgstr "Explore by activity"
+
+msgid "Sobre Lauke Tours"
+msgstr "About Lauke Tours"
+
+msgid "Descubre Mendoza"
+msgstr "Discover Mendoza"
+
+msgid "Servicios y paquetes personalizados en Mendoza"
+msgstr "Personalized services and packages in Mendoza"
+
+#, php-format
+msgid "Ofrecemos el servicio de preparar tu experiencia perfecta. Ya sea que busques una gran <strong><a href=\"%1$s\">aventura</a></strong> o un <strong><a href=\"%2$s\">tour de vinos</a></strong> por las mejores bodegas de Mendoza, nos encargamos de que tus excursiones en Mendoza sean la que soñás."
+msgstr "We offer the service of preparing your perfect experience. Whether you are looking for a great <strong><a href=\"%1$s\">adventure</a></strong> or a <strong><a href=\"%2$s\">wine tour</a></strong> through the best wineries in Mendoza, we make sure your excursions in Mendoza are the ones you dream of."
+
+msgid "Entendemos lo difícil que puede ser intentar elegir la mejor propuesta en una provincia con tantos tours increíbles por hacer. Además, sabemos que muchas veces los turistas que nos visitan, lo hacen en estadías cortas y buscan maximizar el disfrute de su experiencia en Mendoza."
+msgstr "We understand how difficult it can be to try to choose the best proposal in a province with so many incredible tours to do. In addition, we know that many times tourists who visit us, do it in short stays and seek to maximize the enjoyment of their experience in Mendoza."
+
+msgid "Por eso, en Lauke Tours organizamos las excursiones pensando en todos los detalles para que tu única preocupación sea disfrutar."
+msgstr "That is why at Lauke Tours we organize the excursions thinking about all the details so that your only concern is to enjoy."
+
+#, php-format
+msgid "Lauke Tours es la mejor agencia de excursiones de Mendoza. Nos encargamos de organizar las <a href=\"%1$s\">salidas</a>, atendiendo todos los detalles para que no debas preocuparte por nada. Nuestros <a href=\"%2$s\">tours</a> por la región pueden ser <strong>personalizados y privados</strong>. Tenemos propuestas para el invierno o el verano, y en una amplia variedad de precios."
+msgstr "Lauke Tours is the best excursion agency in Mendoza. We take care of organizing the <a href=\"%1$s\">outings</a>, taking care of all the details so you don't have to worry about anything. Our <a href=\"%2$s\">tours</a> around the region can be <strong>personalized and private</strong>. We have proposals for winter or summer, and in a wide variety of prices."
+
+msgid "Viajes corporativos"
+msgstr "Corporate travel"
+
+msgid "Gestión de viajes corporativos"
+msgstr "Corporate travel management"
+
+msgid "Soluciones personalizadas para empresas, con respuesta ágil y conocimiento local"
+msgstr "Tailored solutions for companies, with fast response and local knowledge"
+
+msgid "En Lauke Tours entendemos que en el mundo corporativo, el tiempo y la confianza son fundamentales. Por eso ofrecemos un servicio ágil y personalizado, con respuesta inmediata ante cualquier requerimiento."
+msgstr "At Lauke Tours we understand that in the corporate world, time and trust are essential. That is why we offer a fast, personalized service, with an immediate response to any request."
+
+msgid "Qué ofrecemos a las empresas"
+msgstr "What we offer companies"
+
+msgid "Agilidad en la coordinación"
+msgstr "Agile coordination"
+
+msgid "Centralizamos la gestión de reservas, traslados y eventos, reduciendo tiempos operativos y simplificando procesos para su equipo."
+msgstr "We centralize bookings, transfers and events, reducing operational time and simplifying processes for your team."
+
+msgid "Confiabilidad y seguridad"
+msgstr "Reliability and security"
+
+msgid "Ofrecemos asesoramiento transparente y soluciones confiables, asegurando que cada viaje o servicio corporativo se desarrolle sin contratiempos."
+msgstr "We offer transparent advice and reliable solutions, making sure every trip or corporate service runs smoothly."
+
+msgid "Flexibilidad y soluciones a medida"
+msgstr "Flexibility and tailored solutions"
+
+msgid "Nos adaptamos a las necesidades de cada empresa, creando experiencias y servicios personalizados que garantizan la mejor experiencia para sus colaboradores y clientes."
+msgstr "We adapt to the needs of each company, creating personalized experiences and services that guarantee the best experience for your employees and clients."
+
+msgid "Respuesta inmediata y atención personalizada"
+msgstr "Immediate response and personalized attention"
+
+msgid "Contamos con un equipo disponible para atender cualquier requerimiento de forma ágil y directa, garantizando soluciones rápidas en todo momento."
+msgstr "Our team is available to handle any request quickly and directly, guaranteeing fast solutions at all times."
+
+msgid "Gestión integral de logística en destino"
+msgstr "End-to-end logistics at destination"
+
+msgid "Coordinación de alojamiento, alimentación y transporte local para proyectos de larga duración o en locaciones remotas."
+msgstr "Coordination of accommodation, meals and local transport for long-term projects or remote locations."
+
+msgid "Asistencia 24/7, los 365 días del año"
+msgstr "24/7 assistance, 365 days a year"
+
+msgid "Disponibilidad total para atender urgencias, cambios o consultas, las 24 horas del día y los 365 días del año. Porque sabemos que los viajes corporativos no tienen horarios."
+msgstr "Full availability for emergencies, changes or questions, 24 hours a day, 365 days a year. Because we know corporate travel has no schedule."
+
+msgid "Por qué elegir a Lauke Tours para gestionar sus reservas corporativas"
+msgstr "Why choose Lauke Tours to manage your corporate bookings"
+
+msgid "Nuestra misión es hacer que cada viaje corporativo sea simple y efectivo, ofreciendo experiencias adaptadas a las necesidades de cada cliente, con conocimiento local, rapidez en la gestión y un asesoramiento siempre confiable."
+msgstr "Our mission is to make every corporate trip simple and effective, offering experiences tailored to each client's needs, with local knowledge, fast management and always reliable advice."
+
+msgid "Mendoza · Ushuaia · Bariloche · Salta · Iguazú"
+msgstr "Mendoza · Ushuaia · Bariloche · Salta · Iguazú"
+
+msgid "Ver todas las categorías"
+msgstr "See all categories"
+
+#: components/patterns/home/promos.php
+msgid "Promoción anterior"
+msgstr "Previous promotion"
+
+#: components/patterns/home/promos.php
+msgid "Promoción siguiente"
+msgstr "Next promotion"
+
+#. translators: %s: tour
+#: components/patterns/tour/gallery-dialog.php
+#, php-format
+msgid "Video de %s"
+msgstr "Video of %s"

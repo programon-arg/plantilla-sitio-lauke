@@ -1,0 +1,13 @@
+/*
+Theme Name: Lauke Tours
+Theme URI: https://mendozatours.com.ar/
+Description: Theme propio de Lauke / Mendoza Tours. Reemplaza Elementor + Crocoblock; consume WooCommerce, YITH Booking y JetEngine vía adaptadores (inc/data). Ver migration-harness/ARQUITECTURA-DESTINO.md.
+Version: 0.1.0
+Requires at least: 6.4
+Requires PHP: 8.1
+Author: Programon
+Text Domain: lauke-tours
+License: Propietario
+*/
+
+/* Los estilos reales se cargan desde tokens/ y assets/css/ (ver inc/enqueue.php). */

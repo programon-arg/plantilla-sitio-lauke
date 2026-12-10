@@ -1,0 +1,56 @@
+/*
+ * Hoteles: directorio (/hoteles/, Figma "Hoteles"), HotelCard y landing de marca blanca.
+ * La ficha simple usa los estilos de ficha (tour.css + package.css). Solo tokens.
+ */
+
+/* HotelCard (Figma: foto con radio de card, nombre, "Mendoza, Argentina" y flecha). La card entera es el enlace. */
+.hotels__grid { margin-bottom: var(--space-16); gap: var(--space-10) var(--space-5); }
+
+/* Landing de marca blanca (recrea la plantilla actual con componentes del theme). */
+.hotel-landing { padding-block: var(--space-10) var(--space-20); }
+.hotel-landing .tour-heading__title { font-size: var(--type-h2-size); line-height: var(--type-h2-line); margin-top: 0; }
+.hotel-landing__banner { display: block; margin-bottom: var(--space-16); }
+.hotel-landing__banner img { display: block; width: 100%; height: auto; border-radius: var(--radius-feature); }
+.hotel-landing__subtitle { font-size: var(--type-h3-size); line-height: var(--type-h3-line); margin-bottom: var(--space-8); }
+.hotel-landing__benefits { margin-bottom: var(--space-16); }
+.hotel-landing__benefits .hotel-landing__subtitle { text-align: center; }
+.hotel-benefits { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); }
+.hotel-benefit { display: flex; gap: var(--space-4); align-items: flex-start; padding: var(--space-6); border: var(--border-default); border-radius: var(--radius-card); background: var(--color-surface-base); box-shadow: var(--shadow-raised); }
+.hotel-benefit__icon { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: var(--touch-target); height: var(--touch-target); border-radius: var(--radius-pill); background: var(--color-brand-primary); color: var(--color-on-brand, var(--color-text-primary)); }
+.hotel-benefit__icon svg { width: 22px; height: 22px; }
+.hotel-benefit__title { font-size: var(--type-body-size); line-height: 1.3; letter-spacing: 0; }
+.hotel-benefit p { margin: var(--space-1) 0 0; font-size: var(--type-small-size); color: var(--color-text-secondary); }
+
+/* Cabecera de marca blanca: logo del hotel (proporciones variables: se limita el alto). */
+.site-brand--hotel { width: auto; }
+.site-brand--hotel img { width: auto; max-width: 180px; max-height: 60px; }
+.site-header--hotel .site-header__tools { display: flex; align-items: center; gap: var(--space-4); margin-left: auto; }
+.site-header--hotel .cart-link { position: relative; }
+.site-header--hotel .topbar__expert { white-space: nowrap; }
+.site-header--hotel .topbar__expert-chat { display: none; }
+
+@media (max-width: 1150px) {
+	.hotel-benefits { grid-template-columns: 1fr; gap: var(--space-4); }
+}
+@media (max-width: 700px) {
+	.hotels__grid { row-gap: var(--space-8); }
+	.hotel-landing { padding-block: var(--space-6) var(--space-16); }
+	.hotel-landing__banner { margin-bottom: var(--space-10); }
+	.hotel-landing__banner img { border-radius: var(--radius-card); }
+	.hotel-landing__benefits { margin-bottom: var(--space-10); }
+	.site-brand--hotel img { max-width: 140px; max-height: 48px; }
+}
+/* Mobile: el enlace a WhatsApp queda como icono (el texto sigue para lectores de pantalla). */
+@media (max-width: 480px) {
+	.site-header--hotel .topbar__expert { justify-content: center; min-width: var(--touch-target); min-height: var(--touch-target); }
+	.site-header--hotel .topbar__expert-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+	.site-header--hotel .topbar__expert-arrow { display: none; }
+	.site-header--hotel .topbar__expert-chat { display: block; }
+}
+
+/*
+ * TRANSICIÓN Elementor (borrar al desinstalarlo): en la marca blanca no se muestran los popups de Elementor
+ * Pro (botón flotante "Empresas", selector de idioma y moneda), como hacía el snippet #6. Elementor los
+ * muestra con estilos en línea: hace falta !important.
+ */
+.has-hotel-context .elementor-popup-modal { display: none !important; }

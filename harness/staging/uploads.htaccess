@@ -1,0 +1,7 @@
+# Sitio temporal: las imágenes que no se subieron (años anteriores a 2026 y miniaturas de Elementor) se piden a
+# producción (solo lectura). Reemplazar DOMINIO-DE-PRODUCCION. Solo imágenes y video; nada de carpetas privadas.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^((?:20[0-9]{2}|elementor/thumbs)/.+\.(?:jpe?g|png|gif|webp|avif|svg|mp4))$ https://DOMINIO-DE-PRODUCCION/wp-content/uploads/$1 [R=302,L,NC]
+</IfModule>

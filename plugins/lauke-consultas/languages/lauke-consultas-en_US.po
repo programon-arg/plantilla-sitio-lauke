@@ -1,0 +1,371 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-10-14T22:51:37+00:00\n"
+"PO-Revision-Date: 2026-10-14T22:51:37+00:00\n"
+"Language: en_US\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: lauke-consultas\n"
+
+#: includes/class-forms.php:33
+msgid "Enviar mensaje"
+msgstr "Send message"
+
+#: includes/class-forms.php:34
+msgid "¡Gracias! Recibimos tu mensaje y te respondemos a la brevedad."
+msgstr "Thank you! We received your message and will get back to you shortly."
+
+#: includes/class-forms.php:36
+#: includes/class-forms.php:61
+#: includes/class-forms.php:87
+#: includes/class-forms.php:106
+msgid "Nombre y apellido"
+msgstr "Full name"
+
+#: includes/class-forms.php:37
+#: includes/class-forms.php:107
+msgid "Correo electrónico"
+msgstr "Email"
+
+#: includes/class-forms.php:38
+#: includes/class-forms.php:108
+msgid "Teléfono"
+msgstr "Phone"
+
+#: includes/class-forms.php:38
+#: includes/class-forms.php:108
+msgid "Ej: +54 9 2615 886994"
+msgstr "E.g. +54 9 2615 886994"
+
+#: includes/class-forms.php:40
+msgid "¿Sobre qué querés conversar?"
+msgstr "What would you like to talk about?"
+
+#: includes/class-forms.php:43
+msgid "Elegí una opción"
+msgstr "Choose an option"
+
+#: includes/class-forms.php:45
+msgid "Tours y experiencias"
+msgstr "Tours and experiences"
+
+#: includes/class-forms.php:46
+msgid "Traslados privados"
+msgstr "Private transfers"
+
+#: includes/class-forms.php:47
+msgid "Paquetes y viaje a medida"
+msgstr "Packages and tailor-made trips"
+
+#: includes/class-forms.php:48
+msgid "Hoteles"
+msgstr "Hotels"
+
+#: includes/class-forms.php:49
+msgid "Otra consulta"
+msgstr "Other inquiry"
+
+#: includes/class-forms.php:52
+msgid "Mensaje"
+msgstr "Message"
+
+#: includes/class-forms.php:52
+msgid "Fechas, cantidad de personas y cualquier detalle que quieras contarnos"
+msgstr "Dates, number of people and any details you'd like to share"
+
+#: includes/class-forms.php:58
+#: includes/class-forms.php:84
+msgid "Enviar consulta"
+msgstr "Send inquiry"
+
+#: includes/class-forms.php:59
+msgid "¡Gracias! Recibimos tu consulta y te escribimos con opciones de alojamiento."
+msgstr "Thank you! We received your inquiry and will send you accommodation options."
+
+#: includes/class-forms.php:62
+#: includes/class-forms.php:88
+#: includes/class-submissions.php:91
+msgid "Email"
+msgstr "Email"
+
+#: includes/class-forms.php:63
+#: includes/class-forms.php:89
+msgid "Fecha estimada"
+msgstr "Estimated date"
+
+#: includes/class-forms.php:64
+#: includes/class-forms.php:90
+msgid "Personas"
+msgstr "People"
+
+#: includes/class-forms.php:65
+#: includes/class-forms.php:91
+msgid "¿Qué te gustaría hacer?"
+msgstr "What would you like to do?"
+
+#: includes/class-forms.php:98
+msgid "Solicitar cotización"
+msgstr "Request a quote"
+
+#: includes/class-forms.php:99
+msgid "¡Gracias! Recibimos tu recorrido y te enviamos la cotización a la brevedad."
+msgstr "Thank you! We received your route and will send you the quote shortly."
+
+#: includes/class-forms.php:101
+#: includes/class-submissions.php:132
+msgid "Origen"
+msgstr "Origin"
+
+#: includes/class-forms.php:101
+msgid "Aeropuerto de Mendoza"
+msgstr "Mendoza Airport"
+
+#: includes/class-forms.php:102
+msgid "Destino"
+msgstr "Destination"
+
+#: includes/class-forms.php:102
+msgid "Hotel, bodega o ciudad"
+msgstr "Hotel, winery or city"
+
+#: includes/class-forms.php:103
+#: includes/class-submissions.php:94
+#: includes/class-submissions.php:134
+msgid "Fecha"
+msgstr "Date"
+
+#: includes/class-forms.php:104
+msgid "Horario"
+msgstr "Time"
+
+#: includes/class-forms.php:105
+msgid "Pasajeros"
+msgstr "Passengers"
+
+#: includes/class-forms.php:109
+msgid "¿Necesitás algo más?"
+msgstr "Anything else you need?"
+
+#: includes/class-forms.php:109
+msgid "Equipaje especial, silla infantil, paradas o cualquier detalle importante"
+msgstr "Special luggage, child seat, stops or any important detail"
+
+#: includes/class-forms.php:215
+msgid "No pudimos enviar la consulta. Esperá un instante y volvé a tocar el botón."
+msgstr "We couldn't send your inquiry. Wait a moment and press the button again."
+
+#: includes/class-forms.php:218
+msgid "Recibimos varias consultas seguidas desde tu conexión. Esperá unos minutos y volvé a intentar, o escribinos por WhatsApp."
+msgstr "We received several inquiries in a row from your connection. Wait a few minutes and try again, or message us on WhatsApp."
+
+#: includes/class-forms.php:259
+msgid "Ingresá tu correo electrónico."
+msgstr "Enter your email."
+
+#: includes/class-forms.php:264
+msgid "Revisá el correo electrónico: parece incompleto o tiene caracteres que no van (acentos, ñ, espacios)."
+msgstr "Check your email: it looks incomplete or has characters that don't belong (accents, ñ, spaces)."
+
+#: includes/class-forms.php:268
+msgid "Ingresá un teléfono para contactarte."
+msgstr "Enter a phone number so we can contact you."
+
+#: includes/class-forms.php:270
+msgid "Revisá el teléfono: debería tener al menos 6 números."
+msgstr "Check the phone number: it should have at least 6 digits."
+
+#: includes/class-forms.php:274
+msgid "Elegí una opción."
+msgstr "Choose an option."
+
+#: includes/class-forms.php:276
+msgid "Elegí una opción de la lista."
+msgstr "Choose an option from the list."
+
+#: includes/class-forms.php:279
+msgid "Elegí una fecha."
+msgstr "Choose a date."
+
+#: includes/class-forms.php:283
+msgid "Revisá la fecha."
+msgstr "Check the date."
+
+#: includes/class-forms.php:285
+msgid "La fecha ya pasó: elegí una fecha futura."
+msgstr "That date has passed: choose a future date."
+
+#: includes/class-forms.php:288
+msgid "Indicá un horario."
+msgstr "Enter a time."
+
+#: includes/class-forms.php:290
+msgid "Revisá el horario (formato 24 h, ej. 14:30)."
+msgstr "Check the time (24-hour format, e.g. 14:30)."
+
+#: includes/class-forms.php:293
+msgid "Indicá cuántas personas viajan."
+msgstr "Tell us how many people are traveling."
+
+#. translators: %d: máximo
+#: includes/class-forms.php:298
+#, php-format
+msgid "Ingresá un número entre 1 y %d."
+msgstr "Enter a number between 1 and %d."
+
+#: includes/class-forms.php:301
+msgid "Contanos tu consulta."
+msgstr "Tell us about your inquiry."
+
+#: includes/class-forms.php:304
+msgid "Completá tu nombre y apellido."
+msgstr "Enter your full name."
+
+#: includes/class-forms.php:304
+msgid "Completá este dato."
+msgstr "Please fill in this field."
+
+#. Plugin Name of the plugin
+#: lauke-consultas.php
+msgid "Lauke Consultas"
+msgstr ""
+
+#. Description of the plugin
+#: lauke-consultas.php
+msgid "Formularios de consulta del sitio (Contacto y alojamiento): validación, antispam, email al equipo y registro en el admin. Reemplaza al formulario de Elementor de /contacto/. El theme dibuja los formularios; este plugin define campos y procesa envíos."
+msgstr ""
+
+#. Author of the plugin
+#: lauke-consultas.php
+msgid "Programon"
+msgstr ""
+
+#: includes/class-forms.php:32
+msgid "Nueva consulta desde Contacto"
+msgstr ""
+
+#: includes/class-forms.php:57
+msgid "Consulta de alojamiento"
+msgstr ""
+
+#: includes/class-forms.php:83
+msgid "Consulta de viaje a medida"
+msgstr "Tailor-made trip inquiry"
+
+#: includes/class-forms.php:85
+msgid "¡Gracias! Recibimos tu consulta y te escribimos con una propuesta para tu viaje."
+msgstr "Thank you! We received your inquiry and will send you a proposal for your trip."
+
+#: includes/class-forms.php:97
+msgid "Cotización de traslado"
+msgstr ""
+
+#: includes/class-forms.php:328
+msgid "Enviado desde:"
+msgstr ""
+
+#: includes/class-forms.php:330
+msgid "Origen:"
+msgstr ""
+
+#: includes/class-submissions.php:17
+msgid "Consultas"
+msgstr ""
+
+#: includes/class-submissions.php:18
+#: includes/class-submissions.php:19
+#: includes/class-submissions.php:90
+msgid "Consulta"
+msgstr ""
+
+#: includes/class-submissions.php:20
+msgid "Buscar consultas"
+msgstr ""
+
+#: includes/class-submissions.php:21
+msgid "Todavía no hay consultas."
+msgstr ""
+
+#: includes/class-submissions.php:22
+msgid "No hay consultas en la papelera."
+msgstr ""
+
+#: includes/class-submissions.php:92
+msgid "Página"
+msgstr ""
+
+#: includes/class-submissions.php:93
+msgid "Aviso por email"
+msgstr ""
+
+#: includes/class-submissions.php:111
+msgid "No se pudo enviar"
+msgstr ""
+
+#: includes/class-submissions.php:112
+msgid "Enviado"
+msgstr ""
+
+#: includes/class-submissions.php:118
+msgid "Detalle"
+msgstr ""
+
+#: includes/class-submissions.php:129
+msgid "Enviada desde"
+msgstr ""
+
+#: includes/class-submissions.php:138
+msgid "Responder por email"
+msgstr ""
+
+#: includes/class-forms.php:72
+msgid "Suscripción a la newsletter"
+msgstr "Newsletter subscription"
+
+#: includes/class-forms.php:73
+msgid "Enviar"
+msgstr "Send"
+
+#: includes/class-forms.php:74
+msgid "¡Listo! Te sumamos a la newsletter."
+msgstr "Done! You're now subscribed to our newsletter."
+
+#: includes/class-forms.php:78
+msgid "Tu correo electrónico"
+msgstr "Your email"
+
+#: includes/class-submissions.php:110
+msgid "Sin aviso (newsletter)"
+msgstr "No notice (newsletter)"
+
+msgid "Llegada a Mendoza"
+msgstr "Arrival in Mendoza"
+
+msgid "Salida de Mendoza"
+msgstr "Departure from Mendoza"
+
+msgid "Adultos"
+msgstr "Adults"
+
+msgid "Niños (hasta 17 años)"
+msgstr "Children (up to 17)"
+
+msgid "¿Cómo preferís que te contactemos?"
+msgstr "How would you like us to contact you?"
+
+msgid "Revisá las fechas: la salida no puede ser anterior a la llegada."
+msgstr "Check the dates: departure can’t be before arrival."
+
+msgid "Revisá las fechas."
+msgstr "Check the dates."
+
+msgid "Ingresá un número entre %1$d y %2$d."
+msgstr "Enter a number between %1$d and %2$d."
+
+msgid "WhatsApp"
+msgstr "WhatsApp"

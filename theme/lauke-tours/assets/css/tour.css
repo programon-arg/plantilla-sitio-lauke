@@ -1,0 +1,390 @@
+/*
+ * Ficha de tour (handoff §7.3 · Figma "Ficha", "Scroll", "Ficha mobile"). Solo tokens.
+ */
+
+/* Avisos de Woo: estilos en components.css */
+.woocommerce-notices-wrapper { margin-top: var(--space-6); }
+
+/* Encabezado */
+.tour-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-6); margin-bottom: var(--space-8); }
+.tour-heading__title { font-size: var(--type-page-title-size); line-height: var(--type-display-line); font-weight: var(--font-weight-extrabold); letter-spacing: -.03em; margin: var(--space-3) 0 var(--space-4); }
+.tour-heading__lead { max-width: 60ch; margin: 0 0 var(--space-4); }
+.tour-rating { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); margin: 0 0 var(--space-3); font-size: var(--type-small-size); color: var(--color-text-secondary); } /* T1: estrellas generales */
+.tour-rating__logo { width: 18px; height: 18px; flex: none; }
+.tour-rating__stars { display: inline-flex; gap: 2px; color: var(--color-text-primary); }
+.tour-rating__stars svg { width: 16px; height: 16px; }
+.tour-rating a { color: var(--color-text-primary); text-decoration: underline; text-underline-offset: 3px; }
+.tour-meta { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); font-size: var(--type-eyebrow-size); letter-spacing: var(--type-eyebrow-tracking); text-transform: uppercase; font-weight: var(--font-weight-semibold); color: var(--color-text-secondary); }
+.tour-meta li { display: inline-flex; align-items: center; gap: var(--space-2); }
+.tour-meta svg { width: 16px; height: 16px; }
+.tour-share { display: flex; gap: var(--space-3); position: relative; }
+.tour-share__status { position: absolute; right: 0; top: calc(100% + var(--space-2)); font-size: var(--type-small-size); white-space: nowrap; color: var(--color-success); }
+
+/* Layout: galería + datos + contenido a la izquierda, reserva sticky a la derecha */
+.tour-layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; grid-template-areas: "gallery booking" "facts booking" "content booking"; column-gap: var(--space-10); align-items: start; padding-bottom: var(--space-16); } /* aire antes del divisor de "Otras experiencias": el panel sticky llegaba pegado */
+.tour-layout__gallery { grid-area: gallery; }
+.tour-layout__booking { grid-area: booking; position: sticky; top: calc(var(--header-offset, 0px) + var(--space-6)); transition: top var(--motion-overlay); align-self: start; }
+.tour-layout__facts { grid-area: facts; }
+.tour-layout__content { grid-area: content; min-width: 0; }
+
+/* Galería: 1 grande + 4 */
+.tour-gallery { position: relative; display: grid; gap: var(--space-3); grid-template-columns: 2fr 1fr 1fr; grid-template-rows: repeat(2, minmax(0, 220px)); }
+.tour-gallery__item { position: relative; padding: 0; border: 0; border-radius: var(--radius-card); overflow: hidden; background: var(--color-surface-warm); cursor: zoom-in; }
+.tour-gallery__item:first-child { grid-row: span 2; }
+.tour-gallery__item img, .tour-gallery__item video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform var(--motion-card); }
+.tour-gallery__item:hover img { transform: scale(1.03); }
+.tour-gallery__item:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
+.tour-gallery[data-count="1"] { grid-template-columns: 1fr; grid-template-rows: minmax(0, 452px); }
+.tour-gallery[data-count="2"] { grid-template-columns: 2fr 1fr; }
+.tour-gallery[data-count="2"] .tour-gallery__item:nth-child(2) { grid-row: span 2; }
+.tour-gallery[data-count="3"] { grid-template-columns: 2fr 1fr; }
+.tour-gallery[data-count="4"] .tour-gallery__item:nth-child(4) { grid-column: span 2; }
+.tour-gallery--empty { aspect-ratio: 16 / 7; border-radius: var(--radius-card); overflow: hidden; }
+.tour-gallery__item--video { cursor: pointer; }
+.tour-gallery__play { position: absolute; inset: 0; display: grid; place-items: center; background: var(--color-overlay-dark); color: var(--color-surface-base); }
+.tour-gallery__play svg { width: 48px; height: 48px; padding: var(--space-3); border-radius: var(--radius-pill); background: var(--color-surface-base); color: var(--color-text-primary); fill: currentColor; }
+.tour-gallery__all { position: absolute; right: var(--space-4); bottom: var(--space-4); z-index: 1; min-height: var(--touch-target); padding: var(--space-2) var(--space-5); gap: var(--space-2); background: var(--color-surface-base); font-size: var(--type-small-size); }
+
+/* Datos clave */
+.tour-facts { list-style: none; padding-left: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-8); margin: var(--space-10) 0 0; padding-bottom: var(--space-8); border-bottom: var(--border-default); }
+.tour-facts__item { display: flex; gap: var(--space-4); align-items: flex-start; min-width: 0; overflow-wrap: anywhere; }
+.tour-facts__item--wide { grid-column: 1 / -1; }
+.tour-facts__item svg { color: var(--color-brand-primary); margin-top: 2px; }
+.tour-facts__label { display: block; font-size: var(--type-small-size); color: var(--color-text-secondary); }
+.tour-facts__value { display: block; font-weight: var(--font-weight-semibold); }
+
+/* Navegación a secciones (sticky) */
+.tour-nav { position: sticky; top: var(--header-offset, 0px); transition: top var(--motion-overlay); z-index: 5; margin: var(--space-8) 0 0; background: var(--color-surface-base); border-bottom: var(--border-default); }
+/* Secciones como chips para que se lean cliqueables: borde, hover y la actual en naranja (revisión cliente #1, T5). */
+.tour-nav ul { list-style: none; margin: 0; padding: var(--space-3) 0; display: flex; gap: var(--space-2); overflow-x: auto; scrollbar-width: none; }
+.tour-nav a { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--touch-target); padding: 0 var(--space-4); border: var(--border-default); border-radius: var(--radius-pill); background: var(--color-surface-base); white-space: nowrap; font-weight: var(--font-weight-semibold); color: var(--color-text-primary); text-decoration: none; transition: background-color var(--motion-control), border-color var(--motion-control); }
+.tour-nav a:hover { background: var(--color-surface-warm); border-color: var(--color-text-secondary); }
+.tour-nav a:focus-visible { outline: var(--focus-ring); outline-offset: calc(-1 * var(--focus-offset) - 2px); } /* adentro: la lista recorta el borde */
+.tour-nav a[aria-current="true"] { background: var(--color-brand-primary); border-color: var(--color-brand-primary); color: var(--color-on-brand, var(--color-text-primary)); } /* texto oscuro sobre naranja: AA */
+.tour-nav svg { width: 18px; height: 18px; }
+/* Cuando la fila no entra: el borde se desvanece del lado donde hay más chips (tour.js marca has-more-start/end). En una máscara el color solo define la opacidad. */
+.tour-nav ul.has-more-end { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent); }
+.tour-nav ul.has-more-start { -webkit-mask-image: linear-gradient(to right, transparent, #000 48px); mask-image: linear-gradient(to right, transparent, #000 48px); }
+.tour-nav ul.has-more-start.has-more-end { -webkit-mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent); }
+
+/* Secciones */
+.tour-section { padding-block: var(--space-12); border-bottom: var(--border-default); scroll-margin-top: 72px; }
+.tour-section:last-child { border-bottom: 0; }
+.tour-intro { padding-top: var(--space-10); }
+.tour-intro .prose { font-size: var(--type-body-large-size); line-height: 1.75; color: var(--color-text-secondary); max-width: none; }
+.tour-section__head { margin-bottom: var(--space-8); }
+.tour-section__head h2 { font-size: var(--type-h2-size); line-height: var(--type-h2-line); letter-spacing: -.03em; margin: var(--space-3) 0 0; }
+.tour-section .prose { max-width: none; }
+
+.inclusion-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--space-5); align-items: start; }
+.inclusion { padding: var(--space-8); border-radius: var(--radius-card); border: var(--border-default); }
+.inclusion--in { background: var(--color-surface-warm); border-color: transparent; }
+.inclusion h3 { font-size: var(--type-card-title-size); margin: 0 0 var(--space-5); }
+.check-list, .info-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
+.check-list li, .info-list li { display: flex; gap: var(--space-3); align-items: flex-start; color: var(--color-text-secondary); }
+.check-list__mark { display: inline-grid; place-items: center; flex: 0 0 20px; width: 20px; height: 20px; margin-top: 2px; border-radius: var(--radius-pill); background: var(--color-surface-base); color: var(--color-success); }
+.check-list__mark svg { width: 12px; height: 12px; stroke-width: 2.4; }
+.check-list--out .check-list__mark { color: var(--color-error); background: var(--color-surface-warm); }
+.info-list li { padding: var(--space-4) var(--space-5); border-radius: var(--radius-control); background: var(--color-surface-warm); color: var(--color-text-primary); }
+.info-list .check-list__mark { color: var(--color-brand-primary); }
+
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-6); position: relative; }
+.timeline__step { display: grid; grid-template-columns: 44px 1fr; gap: var(--space-5); align-items: start; position: relative; }
+.timeline__step:not(:last-child)::after { content: ""; position: absolute; left: 21px; top: 48px; bottom: calc(-1 * var(--space-6) + 4px); width: 1px; background: var(--color-border-default); }
+.timeline__n { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius-pill); background: var(--color-surface-warm); font-size: var(--type-small-size); font-weight: var(--font-weight-bold); }
+.timeline__text { margin: 10px 0 0; font-weight: var(--font-weight-semibold); font-size: var(--type-body-large-size); }
+
+.review-list { list-style: none; margin: 0; padding: 0; }
+.review { padding-block: var(--space-6); border-bottom: var(--border-default); }
+.review:first-child { padding-top: 0; }
+.review__stars { display: flex; gap: var(--space-1); margin: 0 0 var(--space-3); color: var(--color-brand-primary); }
+.review__stars svg { width: 20px; height: 20px; }
+.review__text { margin: 0 0 var(--space-4); color: var(--color-text-secondary); }
+.review__author { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); margin: 0; font-weight: var(--font-weight-semibold); }
+.review-summary { display: flex; align-items: center; gap: var(--space-2); margin: calc(-1 * var(--space-2)) 0 var(--space-4); font-weight: var(--font-weight-semibold); }
+.review-summary svg { width: 20px; height: 20px; color: var(--color-brand-primary); }
+.review__meta { color: var(--color-text-secondary); font-size: var(--type-small-size); font-weight: var(--font-weight-regular); }
+.review__avatar { width: 32px; height: 32px; border-radius: var(--radius-pill); object-fit: cover; }
+
+/* "Ver más" (tour.js) */
+[data-more-hidden] { display: none !important; }
+.more-toggle { margin-top: var(--space-3); padding: 0; border: 0; background: none; color: var(--color-text-primary); }
+[data-collapse].is-collapsed { max-height: 160px; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent); mask-image: linear-gradient(to bottom, #000 55%, transparent); }
+
+/* Panel de reserva */
+.booking-panel { padding: var(--space-6); border: var(--border-default); border-radius: var(--radius-card); background: var(--color-surface-base); box-shadow: var(--shadow-raised); }
+.booking-panel > .eyebrow { margin: 0 0 var(--space-3); }
+.booking-panel__price { display: grid; margin: 0 0 var(--space-5); }
+.booking-panel__price:has(+ .guarantee-chip) { margin-bottom: var(--space-2); } /* la garantía va pegada al precio (pedido 2026-10-28) */
+.booking-panel__price-label { font-size: var(--type-small-size); color: var(--color-text-secondary); }
+.booking-panel__price strong { font-size: var(--type-h3-size); line-height: var(--type-h3-line); font-weight: var(--font-weight-extrabold); }
+.booking-panel__note { color: var(--color-text-secondary); margin: var(--space-4) 0 0; }
+.booking-panel__payments { margin: var(--space-5) 0 0; padding-top: var(--space-5); border-top: var(--border-default); text-align: center; overflow: hidden; } /* T3: logos y popup de medios de pago. */
+.booking-panel__consult { color: var(--color-text-secondary); margin: 0 0 var(--space-5); }
+.button--block { width: 100%; }
+
+/* Formulario YITH dentro del panel (se conserva su marcado y JS; solo se viste) */
+.booking-panel form.cart { margin: 0; }
+/* YITH fija anchos mínimos (~318px): se ajusta al panel para no desbordar a 320px */
+.booking-panel .yith-wcbk-booking-form { display: grid; gap: var(--space-4); min-width: 0; }
+.booking-panel .yith-wcbk-booking-form :is(div, table) { min-width: 0; max-width: 100%; }
+.booking-panel .yith-wcbk-booking-form .ui-datepicker { width: 100% !important; box-sizing: border-box; }
+.booking-panel .yith-booking-meta { flex-wrap: wrap; gap: var(--space-1) var(--space-6); }
+.booking-panel .yith-booking-meta { display: flex; gap: var(--space-6); font-size: var(--type-small-size); color: var(--color-text-secondary); }
+.booking-panel .yith-booking-meta__label { margin-right: var(--space-1); }
+.booking-panel .yith-booking-meta__value { color: var(--color-text-primary); font-weight: var(--font-weight-semibold); }
+.booking-panel .yith-wcbk-form-section { margin: 0; padding: 0; }
+.booking-panel .yith-wcbk-form-section > label { display: block; margin-bottom: var(--space-2); font-weight: var(--font-weight-semibold); font-size: var(--type-small-size); }
+.booking-panel .yith-wcbk-form-section-duration { display: none; } /* "Duración: 1 día" de YITH: el dato ya está en la ficha */
+.booking-panel .yith-wcbk-date-picker--inline .ui-datepicker { width: 100%; padding: var(--space-3); border: var(--border-default); border-radius: var(--radius-control); background: var(--color-surface-base); font-family: inherit; }
+.booking-panel .ui-datepicker-header { display: flex; align-items: center; justify-content: space-between; padding-bottom: var(--space-2); background: none; border: 0; font-weight: var(--font-weight-bold); }
+.booking-panel .ui-datepicker table { width: 100%; border-collapse: collapse; font-size: var(--type-small-size); }
+.booking-panel .ui-datepicker th { padding: var(--space-1); font-size: 11px; color: var(--color-text-secondary); font-weight: var(--font-weight-semibold); }
+.booking-panel .ui-datepicker td { padding: 2px; text-align: center; }
+.booking-panel .ui-datepicker td a, .booking-panel .ui-datepicker td span { display: grid; place-items: center; min-height: 34px; border-radius: var(--radius-pill); text-decoration: none; color: var(--color-text-primary); background: none; border: 0; }
+/* Días no disponibles: grises pero legibles (antes la opacidad de jQuery UI + la propia los dejaba en 1,3:1, casi
+   invisibles). WCAG exime a los controles deshabilitados del contraste mínimo; igual se leen y se distinguen. */
+.booking-panel .ui-datepicker td.ui-state-disabled, .booking-panel .ui-datepicker td.ui-datepicker-unselectable { opacity: 1; }
+.booking-panel .ui-datepicker td.ui-state-disabled span, .booking-panel .ui-datepicker td.ui-datepicker-unselectable span { color: color-mix(in srgb, var(--color-text-secondary) 70%, var(--color-surface-base)); opacity: 1; }
+.booking-panel .ui-datepicker td a:hover { background: var(--color-surface-warm); }
+/* Día elegido: texto oscuro sobre naranja (como los botones). `body` para ganarle a YITH, que lo pone blanco (2:1). */
+body .booking-panel .ui-datepicker td.ui-datepicker-current-day a, body .booking-panel .ui-datepicker td a.ui-state-active { background: var(--color-brand-primary); color: var(--color-on-brand, var(--color-text-primary)); font-weight: var(--font-weight-bold); }
+/* Selector de viajeros (YITH). Prefijo `body .booking-panel`: people-selector.css de YITH carga después y con la misma
+   especificidad pisaba estas reglas (pastilla naranja, botones de distinto tamaño; revisión cliente #1, T8).
+   Filas en grilla: etiqueta | – n +, con los steppers alineados en columna y botones iguales de 44 px (§9). */
+body .booking-panel .yith-wcbk-people-selector__toggle-handler { display: flex; flex-direction: row; align-items: center; justify-content: center; min-height: var(--control-height); padding: 0 var(--space-10) 0 var(--space-4); border: var(--border-default); border-radius: var(--radius-control); background: var(--color-surface-base); box-shadow: none; cursor: pointer; }
+body .booking-panel .yith-wcbk-people-selector--opened .yith-wcbk-people-selector__toggle-handler { border-color: var(--color-text-secondary); }
+body .booking-panel .yith-wcbk-people-selector__totals, body .booking-panel .yith-wcbk-people-selector--opened .yith-wcbk-people-selector__totals { padding: 0; border-radius: 0; background: none; font-variant-numeric: tabular-nums; }
+body .booking-panel .yith-wcbk-people-selector__fields-container { left: 0; right: 0; width: 100%; min-width: 0; margin-top: var(--space-3); padding: var(--space-3) var(--space-4); border: var(--border-default); border-radius: var(--radius-card); background: var(--color-surface-base); box-sizing: border-box; }
+/* Flecha del popover centrada con el campo. */
+body .booking-panel .yith-wcbk-people-selector__fields-container::before, body .booking-panel .yith-wcbk-people-selector__fields-container::after { left: 50%; right: auto; margin-right: 0; transform: translateX(-50%); }
+body .booking-panel .yith-wcbk-people-selector__field { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding-block: var(--space-2); }
+body .booking-panel .yith-wcbk-people-selector__field::before, body .booking-panel .yith-wcbk-people-selector__field::after { content: none; } /* clearfix de YITH: sus pseudo ocupaban celdas */
+body .booking-panel .yith-wcbk-people-selector__field + .yith-wcbk-people-selector__field { border-top: var(--border-default); }
+body .booking-panel .yith-wcbk-people-selector__field__title { float: none; line-height: var(--type-small-line); text-align: left; }
+body .booking-panel .yith-wcbk-people-selector__field__totals { float: none; display: grid; grid-template-columns: var(--touch-target) 3ch var(--touch-target); align-items: center; gap: var(--space-2); }
+body .booking-panel .yith-wcbk-people-selector__field__minus, body .booking-panel .yith-wcbk-people-selector__field__plus { display: grid; place-items: center; width: var(--touch-target); height: var(--touch-target); padding: 0; border: 1px solid var(--color-brand-primary); border-radius: var(--radius-pill); background: var(--color-surface-base); color: var(--color-text-primary); cursor: pointer; }
+body .booking-panel .yith-wcbk-people-selector__field__minus-wrap, body .booking-panel .yith-wcbk-people-selector__field__plus-wrap { position: static; transform: none; color: currentColor; line-height: 1; }
+body .booking-panel .yith-wcbk-people-selector__field__total { display: block; width: auto; text-align: center; line-height: 1; font-weight: var(--font-weight-semibold); font-variant-numeric: tabular-nums; }
+body .booking-panel .yith-wcbk-people-selector__toggle-handler::after, body .booking-panel .yith-wcbk-people-selector--opened .yith-wcbk-people-selector__toggle-handler::after { color: var(--color-text-secondary); opacity: 1; }
+body .booking-panel .yith-wcbk-people-selector__fields-container__footer .yith-wcbk-people-selector__close-handler { color: var(--color-text-primary); font-size: var(--type-small-size); font-weight: var(--font-weight-semibold); text-decoration: underline; } /* naranja 12px: 2:1 */
+body .booking-panel .yith-wcbk-people-selector [role="button"]:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); } /* teclado (tour.js) */
+/* "–" en el mínimo: gris y sin acción aparente (antes naranja al 20 %). */
+body .booking-panel .yith-wcbk-people-selector__field__button--disabled { opacity: 1; border-color: var(--color-border-default); background: var(--color-surface-warm); color: var(--color-text-secondary); cursor: not-allowed; }
+.booking-panel .yith-wcbk-people-selector__close-handler { display: inline-block; margin-top: var(--space-2); font-weight: var(--font-weight-semibold); text-decoration: underline; cursor: pointer; }
+.booking-panel .yith-wcbk-form-section-services-wrapper label.yith-wcbk-checkbox { display: inline-flex; align-items: center; gap: var(--space-2); }
+.booking-panel .yith-wcbk-booking-form-totals { font-size: var(--type-small-size); }
+.booking-panel .yith-wcbk-booking-form-totals table { width: 100%; }
+.booking-panel .yith-wcbk-booking-form-message:empty { display: none; }
+.booking-panel .yith-wcbk-booking-form-message { font-size: var(--type-small-size); color: var(--color-error); }
+.booking-panel .single_add_to_cart_button { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: var(--button-height); margin-top: var(--space-4); padding: 14px 23px; border: 0; border-radius: var(--radius-pill); background: var(--color-brand-primary); color: var(--color-on-brand, var(--color-text-primary)); font: inherit; font-weight: var(--font-weight-bold); cursor: pointer; transition: background-color var(--motion-control); }
+.booking-panel .single_add_to_cart_button:hover { background: var(--color-brand-hover); }
+.booking-panel .single_add_to_cart_button:disabled, .booking-panel .single_add_to_cart_button.disabled { opacity: .5; cursor: not-allowed; }
+
+/* Relacionados */
+.tour-related { border-top: var(--border-default); }
+
+/* Modales (galería y sugerencias) */
+.gallery-dialog, .upsell-dialog { border: 0; padding: 0; max-width: none; max-height: none; }
+.gallery-dialog::backdrop, .upsell-dialog::backdrop { background: var(--color-overlay-dark); }
+.gallery-dialog { width: 100vw; height: 100dvh; margin: 0; background: var(--color-text-primary); color: var(--color-surface-base); }
+.gallery-dialog[open] { display: grid; grid-template-rows: auto 1fr; }
+.gallery-dialog__bar { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-3) var(--space-5); }
+.gallery-dialog__title { font-size: var(--type-body-size); margin: 0 auto 0 0; }
+.gallery-dialog__count { margin: 0; font-size: var(--type-small-size); }
+.gallery-dialog .icon-button { color: var(--color-surface-base); }
+.gallery-dialog .icon-button:focus-visible { outline-color: var(--color-surface-base); }
+.gallery-dialog__stage { display: grid; grid-template-columns: auto 1fr auto; align-items: center; min-height: 0; padding: 0 var(--space-3) var(--space-5); }
+.gallery-dialog__slides { list-style: none; margin: 0; padding: 0; height: 100%; min-height: 0; }
+.gallery-dialog__slide { height: 100%; display: grid; place-items: center; }
+/* Video de YouTube en el visor: 16:9, lo más grande que entre sin pasar el alto disponible. */
+.gallery-dialog__video { width: min(100%, calc((100dvh - 110px) * 16 / 9)); aspect-ratio: 16 / 9; }
+.gallery-dialog__video iframe { display: block; width: 100%; height: 100%; border: 0; border-radius: var(--radius-control); background: var(--color-text-primary); }
+.gallery-dialog__slide img, .gallery-dialog__slide video { max-width: 100%; max-height: calc(100dvh - 110px); width: auto; height: auto; object-fit: contain; border-radius: var(--radius-control); }
+
+.upsell-dialog { width: min(1080px, calc(100vw - 2 * var(--layout-gutter))); margin: auto; padding: var(--space-12); border-radius: var(--radius-feature); background: var(--color-surface-warm); color: var(--color-text-primary); }
+.upsell-dialog h2 { font-size: var(--type-h2-size); line-height: var(--type-h2-line); letter-spacing: -.03em; margin: var(--space-3) 0; }
+.upsell-dialog .lead { max-width: 60ch; margin: 0 0 var(--space-8); }
+.upsell-dialog__close { position: absolute; top: var(--space-5); right: var(--space-5); }
+.upsell-grid { list-style: none; margin: 0 0 var(--space-8); padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+.upsell-grid .tour-card__media { aspect-ratio: 16 / 9; } /* tarjeta estándar (T11), más baja para que el modal entre en pantalla */
+.upsell-dialog { max-height: calc(100dvh - 2 * var(--space-6)); overflow-y: auto; }
+.upsell-dialog__actions { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; }
+.upsell-dialog__actions .text-link { border: 0; background: none; padding: 0; }
+
+/* Responsive */
+@media (max-width: 1150px) {
+	.tour-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "gallery" "booking" "facts" "content"; }
+	.tour-layout__booking { position: static; margin-top: var(--space-8); }
+	.tour-gallery { grid-template-rows: repeat(2, minmax(0, 180px)); }
+}
+@media (max-width: 700px) {
+	.tour-heading { flex-direction: column; align-items: flex-start; }
+	.tour-gallery { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: 120px; }
+	/* La foto principal ocupa dos filas de 120px (≈240px); con alto fijo en una sola fila se superponía a las siguientes. */
+	.tour-gallery__item:first-child { grid-column: 1 / -1; grid-row: span 2; }
+	.tour-gallery[data-count="1"] { grid-template-rows: none; grid-auto-rows: auto; } /* una foto: la fila toma su alto (240px), no la de 452px de desktop */
+	.tour-gallery[data-count="1"] .tour-gallery__item:first-child { grid-row: auto; height: 240px; }
+	.tour-gallery[data-count="2"] .tour-gallery__item:nth-child(2) { grid-row: auto; grid-column: 1 / -1; }
+	.tour-gallery[data-count="4"] .tour-gallery__item:nth-child(4) { grid-column: auto; }
+	.tour-gallery__all { right: var(--space-3); bottom: var(--space-3); }
+	.tour-facts { grid-template-columns: 1fr 1fr; }
+	.inclusion-grid { grid-template-columns: 1fr; }
+	.inclusion { padding: var(--space-6); }
+	.booking-panel { padding: var(--space-5) var(--space-4); }
+	.upsell-dialog { padding: var(--space-8) var(--space-5); width: calc(100vw - 2 * var(--space-3)); max-height: calc(100dvh - 2 * var(--space-3)); overflow-y: auto; }
+	.upsell-grid { grid-template-columns: 1fr; }
+	.gallery-dialog__stage { grid-template-columns: 1fr; }
+	.gallery-dialog__nav { display: none; }
+}
+@media (max-width: 420px) {
+	.tour-facts { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+	.tour-gallery__item img, .faq__icon { transition: none; }
+}
+
+/* Barra fija "Reservar Ahora" (solo mobile; Figma "Ficha mobile scroll"). tour.js la oculta cuando el panel se ve. */
+.booking-bar { display: none; }
+.booking-panel:focus { outline: none; }
+@media (max-width: 700px) {
+	.booking-bar { position: fixed; inset: auto 0 0; z-index: 20; display: block; padding: var(--space-3) var(--layout-gutter) calc(var(--space-3) + env(safe-area-inset-bottom)); background: var(--color-surface-warm); border-top: var(--border-default); transition: transform var(--motion-overlay); }
+	.booking-bar.is-hidden { transform: translateY(110%); visibility: hidden; }
+	.booking-bar__button { width: 100%; justify-content: space-between; }
+	.booking-bar:has(.booking-bar__price) { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+	.booking-bar__price { display: grid; min-width: 0; margin: 0; line-height: 1.25; } /* precios largos (rangos de gift cards) no empujan el botón */
+	.booking-bar__price strong { overflow-wrap: anywhere; }
+	.booking-bar__price span { color: var(--color-text-secondary); font-size: var(--type-small-size); }
+	.booking-bar__price strong { font-size: var(--type-body-large-size); }
+	.booking-bar:has(.booking-bar__price) .booking-bar__button { width: auto; flex: none; gap: var(--space-3); }
+	.tour-page:has(.booking-bar) { padding-bottom: calc(var(--button-height) + var(--space-8)); }
+}
+
+/* Gift cards (YITH, layout 2.0): el monto libre no puede ser más ancho que el panel (en celular desbordaba). */
+.ywgc-manual-amount-container { max-width: 100%; box-sizing: border-box; }
+.ywgc-manual-amount-container input.ywgc-manual-amount { max-width: 100%; box-sizing: border-box; }
+
+/* Selector de viajeros de YITH: el total sin elegir quedaba #B0AEAF (2,2:1). Gris secundario del sistema (5,9:1). */
+body .booking-panel .yith-wcbk-people-selector__totals { color: var(--color-text-secondary); }
+body .booking-panel .yith-wcbk-people-selector--has-people .yith-wcbk-people-selector__totals, body .booking-panel .yith-wcbk-people-selector__totals:not(:empty) { color: var(--color-text-primary); }
+
+/* Gift cards: monto elegido en texto oscuro sobre naranja (el plugin lo fuerza blanco con !important: 2,1:1). */
+body .gift-cards-list .ywgc-amount-buttons.selected_button, body .gift-cards-list .ywgc-amount-buttons.selected_button * { color: var(--color-text-primary) !important; }
+
+/* Garantía del precio más bajo (revisión del cliente #1, T2): chip en el panel y popup informativo. */
+.guarantee-chip { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 32px; margin: 0 0 var(--space-4); padding: var(--space-1) var(--space-3); border: 0; border-radius: var(--radius-pill); background: var(--color-surface-warm); color: var(--color-text-primary); font: inherit; font-size: var(--type-small-size); font-weight: var(--font-weight-semibold); cursor: pointer; transition: background-color var(--motion-control); }
+.guarantee-chip:hover { background: color-mix(in srgb, var(--color-surface-warm) 70%, var(--color-border-default)); }
+.guarantee-chip:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+.guarantee-chip svg { width: 16px; height: 16px; color: var(--color-brand-primary); }
+.info-dialog { width: min(520px, calc(100vw - 2 * var(--layout-gutter))); max-height: calc(100dvh - 2 * var(--space-6)); overflow-y: auto; margin: auto; padding: var(--space-10) var(--space-8) var(--space-8); border: 0; border-radius: var(--radius-feature); background: var(--color-surface-base); color: var(--color-text-primary); }
+.info-dialog::backdrop { background: var(--color-overlay-dark); }
+.info-dialog__close { position: absolute; top: var(--space-4); right: var(--space-4); }
+.info-dialog h2 { margin: var(--space-4) 0 var(--space-3); font-size: var(--type-h3-size); line-height: var(--type-h3-line); }
+.info-dialog h3 { margin: var(--space-6) 0 var(--space-3); font-size: var(--type-body-size); }
+.info-dialog .lead { margin: 0; }
+.info-dialog__steps { margin: 0; padding-left: var(--space-5); display: grid; gap: var(--space-2); }
+.info-dialog__transfer { display: flex; align-items: center; gap: var(--space-2); margin: var(--space-6) 0 0; font-weight: var(--font-weight-semibold); }
+.info-dialog__transfer svg { width: 20px; height: 20px; flex: none; color: var(--color-brand-primary); }
+.info-dialog__terms { margin: var(--space-6) 0; color: var(--color-text-secondary); }
+@media (max-width: 700px) { .info-dialog { padding: var(--space-8) var(--space-5) var(--space-6); } }
+.info-dialog__icon { display: inline-grid; place-items: center; width: var(--touch-target); height: var(--touch-target); border-radius: var(--radius-control); background: var(--color-surface-warm); color: var(--color-brand-primary); }
+.info-dialog__icon svg { width: 22px; height: 22px; }
+
+.booking-panel__payments .payment-logos--marquee { margin: 0 calc(-1 * var(--space-2)); }
+.booking-panel__payments .payment-logos__list { display: flex; width: 100%; min-width: 0; padding: var(--space-2); gap: var(--space-2); overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+.booking-panel__payments .payment-logos__list::-webkit-scrollbar { display: none; }
+.booking-panel__payments .payment-logos__item { flex: 0 0 84px; height: 44px; padding: var(--space-2); }
+.booking-panel__payments .payment-logos__item img { max-height: 24px; }
+.booking-panel__payments-link { margin-top: var(--space-3); padding: 0; border: 0; background: none; color: var(--color-text-secondary); font: inherit; font-size: var(--type-small-size); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.booking-panel__payments-link:hover { color: var(--color-text-primary); }
+.info-dialog--wide { width: min(680px, calc(100vw - 2 * var(--layout-gutter))); }
+
+/* ---------- Gift card (/tours/gift-cards/; plantilla propia, sin Figma — aprobado 2026-11-05) ---------- */
+.giftcard__head { padding-block: var(--space-6) var(--space-8); }
+.giftcard__head h1 { margin: var(--space-4) 0 0; }
+.giftcard__head .lead { margin: var(--space-3) 0 0; max-width: 60ch; color: var(--color-text-secondary); }
+.giftcard__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-8); align-items: start; padding-bottom: var(--section-padding); }
+.giftcard__media { margin: 0; border-radius: var(--radius-card); overflow: hidden; background: var(--color-surface-warm); }
+.giftcard__media img { display: block; width: 100%; height: auto; }
+.giftcard__benefits .benefits__list { border-bottom: 0; padding: 0; }
+.giftcard__benefits .benefit__title { margin: 0; font-size: var(--type-body-large-size); }
+.giftcard__faq .faq { max-width: 800px; margin-inline: auto; }
+@media (max-width: 960px) {
+	.giftcard__grid { grid-template-columns: 1fr; gap: var(--space-6); }
+	.giftcard__media { max-width: 560px; }
+}
+
+/* Formulario de YITH dentro del panel: montos en fila de botones, campos con el estilo de .form-field. */
+.giftcard__panel .gift-cards-list { font-size: var(--type-body-size); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); margin: 0 0 var(--space-6); } /* 2×2: "Personalizado" y montos largos (ARS) entran enteros */
+.giftcard__panel :is(.ywgc_select_amount_title, .ywgc_delivery_info_title) { grid-column: 1 / -1; margin: 0 0 var(--space-2); font-size: var(--type-body-large-size); }
+.giftcard__panel .gift-cards-list input[type="hidden"] { display: none; }
+.giftcard__panel .gift-cards-list .ywgc-amount-buttons { display: flex; align-items: center; justify-content: center; min-width: 0; min-height: var(--control-height); margin: 0; padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border-default); border-radius: var(--radius-control); background: var(--color-surface-base); color: var(--color-text-primary); font: inherit; font-size: inherit; font-weight: var(--font-weight-semibold); white-space: nowrap; width: 100%; max-width: none; height: auto; border-radius: var(--radius-control) !important; cursor: pointer; transition: border-color var(--motion-control), background-color var(--motion-control); }
+.giftcard__panel .gift-cards-list .ywgc-amount-buttons:hover { border-color: var(--color-brand-primary); }
+.giftcard__panel .gift-cards-list .ywgc-amount-buttons.selected_button { border-color: var(--color-brand-primary); background: var(--color-brand-primary); }
+.giftcard__panel .gift-cards-list .ywgc-manual-amount-container { padding: 0; }
+.giftcard__panel .ywgc-manual-amount-container #ywgc-manual-amount-div-wrapper { display: flex; align-items: center; width: 100%; height: 100%; }
+.giftcard__panel input.ywgc-manual-amount { width: 100%; height: calc(var(--control-height) - 2px) !important; padding: 0 var(--space-4); border: 0; border-radius: var(--radius-control); background: transparent; font: inherit; text-align: center; }
+.giftcard__panel input.ywgc-manual-amount:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
+.giftcard__panel .gift-card-content-editor { display: grid; gap: var(--space-4); }
+.giftcard__panel .clearfix::before, .giftcard__panel .clearfix::after { display: none; } /* clearfix del plugin: en grid serían filas vacías */
+.giftcard__panel .ywgc-label-above-input label { margin: 0; }
+.giftcard__panel .ywgc-single-recipient { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.giftcard__panel .ywgc-label-above-input { display: grid; gap: var(--space-2); margin: 0; float: none; width: auto; }
+.giftcard__panel .ywgc-label-above-input label { font-weight: var(--font-weight-semibold); font-size: var(--type-small-size); }
+.giftcard__panel .ywgc-label-above-input :is(input, textarea) { margin: 0 !important; width: 100%; box-sizing: border-box; min-height: var(--control-height); padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border-default); border-radius: var(--radius-control); background: var(--color-surface-base); color: var(--color-text-primary); font: inherit; }
+.giftcard__panel .ywgc-label-above-input textarea { min-height: 120px; resize: vertical; }
+.giftcard__panel .ywgc-label-above-input :is(input, textarea):focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
+.giftcard__panel .ywgc-send-and-delivery-container:not(:has(*)) { display: none; }
+.giftcard__panel .gift_card_template_button .quantity { display: none; } /* una tarjeta por compra, como en producción */
+.giftcard__panel .gift_card_template_button { margin-top: var(--space-2); }
+@media (max-width: 520px) {
+	.giftcard__panel .ywgc-single-recipient { grid-template-columns: 1fr; }
+}
+
+/* Gift card: elegir la entrega (email o imprimirla; pedido del cliente 2026-11-06). Opciones como tarjetas seleccionables. */
+.giftcard__panel .giftcard-delivery { display: grid; gap: var(--space-2); margin: 0 0 var(--space-4); padding: 0; border: 0; }
+.giftcard__panel .giftcard-delivery legend { margin: 0 0 var(--space-2); padding: 0; font-weight: var(--font-weight-bold); font-size: var(--type-body-large-size); }
+.giftcard-delivery__option { display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border-default); border-radius: var(--radius-control); background: var(--color-surface-base); cursor: pointer; transition: border-color var(--motion-control), background-color var(--motion-control); }
+.giftcard-delivery__option:hover { border-color: var(--color-brand-primary); }
+.giftcard-delivery__option:has(input:checked) { border-color: var(--color-brand-primary); background: var(--color-surface-warm); }
+.giftcard-delivery__option input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--color-text-primary); }
+.giftcard-delivery__option span { display: grid; gap: 2px; }
+.giftcard-delivery__option small { color: var(--color-text-secondary); font-size: var(--type-small-size); }
+.giftcard__panel .ywgc-single-recipient:has([data-gift-email][hidden]) { grid-template-columns: 1fr; }
+.giftcard__panel .giftcard__help { color: var(--color-text-secondary); font-size: var(--type-small-size); }
+.giftcard__panel #ywgc-delivery-date { cursor: pointer; background: var(--color-surface-base); }
+
+/* Gift card: calendario de "Fecha de envío" (jQuery UI + timepicker de YITH, se agrega al final del body). Mismo lenguaje
+   que el calendario de reservas: días redondos, elegido en naranja, flechas para cambiar de mes. */
+body #ui-datepicker-div.ywgc-date-picker { box-sizing: border-box; width: min(340px, calc(100vw - 2 * var(--space-4))) !important; max-width: none; padding: var(--space-4); border: var(--border-default); border-radius: var(--radius-card); background: var(--color-surface-base); box-shadow: var(--shadow-raised); font-family: inherit; font-size: var(--type-small-size); color: var(--color-text-primary); z-index: 30 !important; }
+body .ywgc-date-picker .ui-datepicker-header { position: relative; display: flex; align-items: center; justify-content: center; min-height: 40px; margin: 0 0 var(--space-2); padding: 0; border: 0; border-radius: 0; background: none; }
+body .ywgc-date-picker .ui-datepicker-title { margin: 0; font-weight: var(--font-weight-bold); font-size: var(--type-body-size); line-height: 1.2; text-transform: capitalize; }
+body .ywgc-date-picker :is(.ui-datepicker-prev, .ui-datepicker-next) { position: absolute; top: 0; display: grid; place-items: center; width: 40px; height: 40px; border: var(--border-default); border-radius: var(--radius-pill); background: var(--color-surface-base); cursor: pointer; }
+body .ywgc-date-picker .ui-datepicker-prev { left: 0; }
+body .ywgc-date-picker .ui-datepicker-next { right: 0; }
+body .ywgc-date-picker :is(.ui-datepicker-prev, .ui-datepicker-next):hover { border-color: var(--color-brand-primary); }
+body .ywgc-date-picker .ui-state-disabled:is(.ui-datepicker-prev, .ui-datepicker-next) { opacity: .35; cursor: default; }
+body .ywgc-date-picker :is(.ui-datepicker-prev, .ui-datepicker-next) .ui-icon { position: static; display: block; width: 8px; height: 8px; margin: 0; overflow: hidden; text-indent: 100%; white-space: nowrap; background: none; border: solid var(--color-text-primary); border-width: 0 2px 2px 0; }
+body .ywgc-date-picker .ui-datepicker-prev .ui-icon { transform: translateX(2px) rotate(135deg); }
+body .ywgc-date-picker .ui-datepicker-next .ui-icon { transform: translateX(-2px) rotate(-45deg); }
+body .ywgc-date-picker table.ui-datepicker-calendar { width: 100%; margin: 0; border-collapse: collapse; font-size: var(--type-small-size); }
+body .ywgc-date-picker .ui-datepicker-calendar th { padding: var(--space-1); border: 0; font-size: 11px; color: var(--color-text-secondary); font-weight: var(--font-weight-semibold); }
+body .ywgc-date-picker .ui-datepicker-calendar td { padding: 2px; border: 0; text-align: center; }
+body .ywgc-date-picker .ui-datepicker-calendar td :is(a, span) { display: grid; place-items: center; min-height: 36px; padding: 0; border: 0; border-radius: var(--radius-pill); background: none; color: var(--color-text-primary); text-align: center; text-decoration: none; }
+body .ywgc-date-picker .ui-datepicker-calendar td a:hover { background: var(--color-surface-warm); }
+body .ywgc-date-picker .ui-datepicker-calendar td.ui-state-disabled { opacity: 1; }
+body .ywgc-date-picker .ui-datepicker-calendar td.ui-state-disabled span { color: color-mix(in srgb, var(--color-text-secondary) 70%, var(--color-surface-base)); }
+body .ywgc-date-picker .ui-datepicker-calendar td.ui-datepicker-today a { box-shadow: inset 0 0 0 1px var(--color-border-default); }
+body .ywgc-date-picker .ui-datepicker-calendar td.ui-datepicker-current-day a, body .ywgc-date-picker .ui-datepicker-calendar td a.ui-state-active { background: var(--color-brand-primary); color: var(--color-on-brand, var(--color-text-primary)); font-weight: var(--font-weight-bold); }
+body .ywgc-date-picker .ui-timepicker-div dl { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: var(--space-3) 0 0; }
+body .ywgc-date-picker .ui-timepicker-div :is(dt, dd) { margin: 0; }
+body .ywgc-date-picker .ui-timepicker-div :is(.ui_tpicker_time_label, .ui_tpicker_time, .ui_tpicker_minute_label, .ui_tpicker_second_label, .ui_tpicker_millisec_label, .ui_tpicker_microsec_label, .ui_tpicker_timezone_label) { display: none; }
+body .ywgc-date-picker .ui-timepicker-div .ui_tpicker_hour_label { font-weight: var(--font-weight-semibold); }
+body .ywgc-date-picker .ui-timepicker-select { min-height: 36px; padding: 0 var(--space-2); border: var(--border-default); border-radius: var(--radius-control); background: var(--color-surface-base); font: inherit; }
+body .ywgc-date-picker .ywgc-today-date-selected-message { margin: var(--space-3) 0 0; color: var(--color-text-secondary); font-size: var(--type-small-size); line-height: 1.4; }
+body .ywgc-date-picker .ui-datepicker-buttonpane { display: flex; gap: var(--space-2); margin: var(--space-3) 0 0; padding: 0; border: 0; background: none; }
+body .ywgc-date-picker .ui-datepicker-buttonpane button { flex: 1; min-height: 40px; margin: 0; padding: 0 var(--space-4); border: 0; border-radius: var(--radius-pill); background: var(--color-brand-primary); color: var(--color-on-brand, var(--color-text-primary)); font: inherit; font-weight: var(--font-weight-bold); cursor: pointer; opacity: 1; }
+body .ywgc-date-picker .ui-datepicker-buttonpane button.ui-datepicker-current { background: none; box-shadow: inset 0 0 0 1px var(--color-border-default); color: var(--color-text-primary); }
+body .ywgc-date-picker .ui-timepicker-div :is(dt, dd) { float: none !important; }
+body #ui-datepicker-div.ywgc-date-picker .ui-datepicker-buttonpane.ui-widget-content { margin-top: var(--space-3) !important; } /* YITH lo sube con -1.5em y tapa la hora */
+body .ywgc-date-picker .ui-datepicker-buttonpane button { float: none !important; border-radius: var(--radius-pill) !important; }
